@@ -85,8 +85,8 @@ test('mot d’accueil : une action principale selon le moment', async ({ page })
   await expect(hello).toBeVisible();
   await expect(hello).toContainText('Par où commencer');
   await expect(hello.getByRole('button', { name: /Créer ma première séance/ })).toBeVisible();
-  // Placé avant l'échauffement express.
-  const order = await page.evaluate(() => ['#apBonjour', '.home-actions'].map(q => document.querySelector(q).getBoundingClientRect().top));
+  // Placé juste après l'échauffement express, qui reste en haut (28/11).
+  const order = await page.evaluate(() => ['.home-actions', '#apBonjour'].map(q => document.querySelector(q).getBoundingClientRect().top));
   expect(order[0]).toBeLessThan(order[1]);
   await hello.getByRole('button', { name: /Créer ma première séance/ }).click();
   await expect(page.locator('#seance')).toBeVisible();

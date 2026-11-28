@@ -260,7 +260,8 @@
       box = el('article', 'ap-bonjour'); box.id = 'apBonjour';
       box.setAttribute('aria-label', 'Par où commencer');
       var ancre = $('.home-actions', home);
-      home.insertBefore(box, ancre || home.firstChild);
+      // 28/11 : l'échauffement express reste en haut, le mot d'accueil vient juste après.
+      home.insertBefore(box, ancre ? ancre.nextSibling : home.firstChild);
     }
     var nb = sur(function () { return typeof planCards === 'function' ? planCards().length : 0; }) || 0;
     var hist = sur(function () { return typeof readHistory === 'function' ? readHistory() : []; }) || [];
