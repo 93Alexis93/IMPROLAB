@@ -1,4 +1,4 @@
-/* IMPRO LAB : « Accueil plus » (D44, 18 novembre 2026).
+/* IMPRO LAB : « Accueil plus » (D44, 18 novembre 2026 ; rangé dans js/ et branché par crochets, D49).
    Prise en main et défi du jour, écrit en clair pour rester lisible et facile à retirer :
    1. Défi du jour : en changer, le cocher « relevé », la série de jours, les familles, tes propres défis, le partager.
    2. Mot d'accueil en haut de l'Accueil : une seule action principale selon le moment.

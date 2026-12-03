@@ -1,9 +1,8 @@
-/* IMPRO LAB : refonte « écrans légers » (D36, 13 novembre 2026), allégée le 18 novembre (D40) :
-   la barre du bas, l'en-tête réduit, les fiches courtes de la Bibliothèque, le défi du jour et le tirage de
-   l'Accueil sont maintenant dans index.html et styles.css (D37 à D39).
+/* IMPRO LAB : effets et replis (ancien refonte.js : D36, 13 novembre 2026 ; D40 ; D48 ; rangé dans js/ par D49).
+   Il s'abonne aux crochets d'01-socle-accueil.js (onglet, entree, seanceEnregistree) au lieu de remplacer des fonctions.
    Ce fichier ne touche ni aux données ni au générateur de séance : il range
    l'affichage (en-tête compact, barre en bas, replis) et ajoute un peu de vie.
-   Écrit en clair, non minifié, pour rester lisible et facile à retirer. */
+   Écrit en clair, non minifié, pour rester lisible. */
 (function () {
   'use strict';
   var doc = document, body = doc.body;
