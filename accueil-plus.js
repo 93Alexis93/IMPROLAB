@@ -481,7 +481,7 @@
     var e = lireEtat();
     var df = tousLesDefis(e).filter(function (d) { return correspond(mots, d.titre + ' ' + d.texte); })
       .sort(function (a, b) { return (correspond(mots, b.titre) ? 1 : 0) - (correspond(mots, a.titre) ? 1 : 0); }).slice(0, 5);
-    if (df.length) groupes.push({ nom: '🎯 Défis', items: df.map(function (d) { return { titre: d.titre, sous: (FAMILLES[d.famille] || {}).nom || 'Défi', action: function () { var s = lireEtat(); s.jour = jourLocal(); s.choix = d.titre; ecrireEtat(s); fermerRecherche(); tab('home'); rendreDefi(true); var b = doc.getElementById('homeChallenge'); if (b) b.scrollIntoView({ block: 'center' }); } }; }) });
+    if (df.length) groupes.push({ nom: '🎯 Défis', items: df.map(function (d) { return { titre: d.titre, sous: (FAMILLES[d.famille] || {}).nom || 'Défi', action: function () { var s = lireEtat(); s.jour = jourLocal(); s.choix = d.titre; ecrireEtat(s); fermerRecherche(); tab('home'); rendreDefi(true); if (window.homeCardOpen) homeCardOpen('homeChallenge'); var b = doc.getElementById('homeChallenge'); if (b) b.scrollIntoView({ block: 'center' }); } }; }) });
     if (!groupes.length) { out.innerHTML = '<p class="ap-cherche-aide">Rien trouvé pour « ' + esc(q.trim()) + ' ». Essaie un mot plus court.</p>'; return; }
     out.innerHTML = '';
     groupes.forEach(function (g) {

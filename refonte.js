@@ -22,6 +22,7 @@
       var r = tabOrigine.apply(this, arguments);
       body.dataset.tab = id;
       if (avant !== id) {
+        $$('.home-repliable.rf-open').forEach(fermer); // comme les fiches : tout se referme en changeant d'écran (D37)
         var s = doc.getElementById(id);
         if (s && !calme) { s.classList.remove('rf-arrive'); void s.offsetWidth; s.classList.add('rf-arrive'); }
         window.scrollTo(0, 0);
@@ -33,8 +34,9 @@
   body.dataset.tab = ongletVisible();
 
   /* ---------- Cartes repliables (Bibliothèque, Cahier de coach) ---------- */
-  function ouvrir(carte) { carte.classList.add('rf-open'); var t = carte.firstElementChild; if (t) t.setAttribute('aria-expanded', 'true'); }
-  function fermer(carte) { carte.classList.remove('rf-open'); var t = carte.firstElementChild; if (t) t.setAttribute('aria-expanded', 'false'); }
+  function titreDe(carte) { return $(':scope > [aria-expanded]', carte) || carte.firstElementChild; }
+  function ouvrir(carte) { carte.classList.add('rf-open'); var t = titreDe(carte); if (t) t.setAttribute('aria-expanded', 'true'); }
+  function fermer(carte) { carte.classList.remove('rf-open'); var t = titreDe(carte); if (t) t.setAttribute('aria-expanded', 'false'); }
   function preparerTitre(t) { t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-expanded', 'false'); }
   function brancher(conteneur, selCarte, selTitre, auChangement) {
     function basculer(ev) {
@@ -56,6 +58,22 @@
     new MutationObserver(rangerCahier).observe(cahier, { childList: true, subtree: true });
     rangerCahier();
   }
+
+  /* ---------- Accueil : principe et défi du jour repliés, leur titre reste visible (D48) ---------- */
+  // Même geste que le Cahier de coach : toucher le titre déplie la carte. Les cartes sont
+  // réécrites à chaque rendu : le titre retrouve son rôle de bouton à chaque fois.
+  ['homePrinciple', 'homeChallenge'].forEach(function (id) {
+    var carte = doc.getElementById(id); if (!carte) return;
+    carte.classList.add('home-repliable');
+    brancher(carte, '.home-repliable', '.home-repliable > h3');
+    var ranger = function () {
+      var t = $(':scope > h3', carte); if (!t) return;
+      preparerTitre(t); t.setAttribute('aria-expanded', carte.classList.contains('rf-open') ? 'true' : 'false');
+    };
+    new MutationObserver(ranger).observe(carte, { childList: true });
+    ranger();
+  });
+  window.homeCardOpen = function (id) { var c = doc.getElementById(id); if (c) ouvrir(c); };
 
   /* ---------- Préparer : actions masquées tant que la séance est vide, aide sur demande ---------- */
   var plan = doc.getElementById('plan');
@@ -125,11 +143,20 @@
   }
 
   // À l'ouverture : après « Entrer dans IMPRO LAB », ou tout de suite si l'accueil a déjà été vu.
+  // Une seule fois par jour (D48) : les ouvertures suivantes de la journée sont immédiates.
+  var MASQUE_JOUR = 'improlab-masque-jour';
+  function masqueDuJour() {
+    var d = new Date(), jour = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    var deja = sur(function () { return localStorage.getItem(MASQUE_JOUR); });
+    if (deja === jour) return;
+    sur(function () { localStorage.setItem(MASQUE_JOUR, jour); });
+    masqueQuiEclate();
+  }
   var entrerOrigine = window.enterApp;
   if (typeof entrerOrigine === 'function') {
-    window.enterApp = function () { var la = !!doc.getElementById('welcomeScreen'); var r = entrerOrigine.apply(this, arguments); if (la) masqueQuiEclate(); return r; };
+    window.enterApp = function () { var la = !!doc.getElementById('welcomeScreen'); var r = entrerOrigine.apply(this, arguments); if (la) masqueDuJour(); return r; };
   }
-  if (!doc.getElementById('welcomeScreen')) masqueQuiEclate();
+  if (!doc.getElementById('welcomeScreen')) masqueDuJour();
 
   // Chrono de la Régie à zéro : confettis, et le chrono bat quatre fois.
   sur(function () {
