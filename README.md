@@ -1,6 +1,6 @@
 # IMPRO LAB
 
-Application locale de préparation et d’animation d’exercices d’improvisation. Le fichier `library.json` contient les fiches et leurs données pédagogiques ; `index.html` fournit l’interface ; `sw.js` gère le mode hors ligne.
+Application locale de préparation et d’animation d’exercices d’improvisation. Le fichier `library.json` contient les fiches et leurs données pédagogiques ; `index.html` fournit la page, `styles.css` les styles et le dossier `js/` le code ; `sw.js` gère le mode hors ligne. Le rôle de chaque fichier est décrit dans [`ETAT.md`](ETAT.md).
 
 ## Licence et droits
 
