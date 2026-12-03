@@ -243,8 +243,7 @@
     setTimeout(function () { zone.remove(); }, 1300);
   }
 
-  // Remplace l'affichage du défi (index.html appelle homeChallengeRender depuis homeRender).
-  window.homeChallengeRender = function () { sur(function () { rendreDefi(false); }); };
+  // Affichage du défi : à chaque passage sur l'Accueil (crochet « accueil », branché en section 7).
 
   /* ======================================================================
      2. Mot d'accueil : une seule action principale selon le moment
@@ -372,14 +371,9 @@
   };
   // Premier lancement : la visite démarre après l'écran d'entrée (pas pendant les tests automatiques).
   function visiteVue() { var v = null; sur(function () { v = localStorage.getItem(CLE_VISITE); }); return v === '1'; }
-  if (typeof window.enterApp === 'function') {
-    var enterOrigine = window.enterApp;
-    window.enterApp = function () {
-      var r = enterOrigine.apply(this, arguments);
-      if (!visiteVue() && !navigator.webdriver) setTimeout(function () { if (body.dataset.tab === 'home' || !body.dataset.tab) window.apVisite(); }, 700);
-      return r;
-    };
-  }
+  crochet('entree', function () {
+    if (!visiteVue() && !navigator.webdriver) setTimeout(function () { if (body.dataset.tab === 'home' || !body.dataset.tab) window.apVisite(); }, 700);
+  });
   // « Revoir la visite » dans le menu « Plus ».
   sur(function () {
     var menu = $('nav[aria-label="Navigation principale"] .more-navigation-menu'); if (!menu || $('.ap-menu-visite', menu)) return;
@@ -409,14 +403,8 @@
     }
     aide.hidden = list.children.length > 0;
   }
-  if (typeof window.renderHistory === 'function') {
-    var histOrigine = window.renderHistory;
-    window.renderHistory = function () { var r = histOrigine.apply(this, arguments); sur(videHistorique); return r; };
-  }
-  if (typeof window.rosterRender === 'function') {
-    var rosterOrigine = window.rosterRender;
-    window.rosterRender = function () { var r = rosterOrigine.apply(this, arguments); sur(videJoueurs); return r; };
-  }
+  crochet('historique', function () { sur(videHistorique); });
+  crochet('joueurs', function () { sur(videJoueurs); });
 
   /* ======================================================================
      6. Recherche globale
@@ -520,14 +508,8 @@
   /* ======================================================================
      7. Branchements : l'Accueil se met à jour à chaque passage
      ====================================================================== */
-  if (typeof window.homeRender === 'function') {
-    var homeOrigine = window.homeRender;
-    window.homeRender = function () { var r = homeOrigine.apply(this, arguments); sur(rendreBonjour); sur(rendreSauvegarde); return r; };
-  }
-  if (typeof window.backupReminderRender === 'function') {
-    var sauveOrigine = window.backupReminderRender;
-    window.backupReminderRender = function () { var r = sauveOrigine.apply(this, arguments); sur(rendreSauvegarde); return r; };
-  }
+  crochet('accueil', function () { sur(function () { rendreDefi(false); }); sur(rendreBonjour); sur(rendreSauvegarde); });
+  crochet('sauvegarde', function () { sur(rendreSauvegarde); });
   // Retour léger au toucher sur les boutons principaux (Android ; iPhone ignore la vibration).
   doc.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('button.btn-primary'); if (b) vibre(8); }, true);
 

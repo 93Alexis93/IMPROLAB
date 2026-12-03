@@ -14,13 +14,8 @@
   function sur(fn) { try { return fn(); } catch (e) { console.warn('refonte.js', e); } }
 
   /* ---------- Onglet courant : sert à l'en-tête compact et à l'entrée des pages ---------- */
-  var tabOrigine = window.tab;
   function ongletVisible() { var s = $$('main > section, body > section').filter(function (x) { return !x.hidden; })[0]; return s ? s.id : 'home'; }
-  if (typeof tabOrigine === 'function') {
-    window.tab = function (id) {
-      var avant = body.dataset.tab;
-      var r = tabOrigine.apply(this, arguments);
-      body.dataset.tab = id;
+  crochet('onglet', function (id, avant) {
       if (avant !== id) {
         $$('.home-repliable.rf-open').forEach(fermer); // comme les fiches : tout se referme en changeant d'écran (D37)
         var s = doc.getElementById(id);
@@ -28,9 +23,7 @@
         window.scrollTo(0, 0);
       }
       if (id === 'groupes' && avant !== id) sur(function () { majAjoutJoueurs(); });
-      return r;
-    };
-  }
+  });
   body.dataset.tab = ongletVisible();
 
   /* ---------- Cartes repliables (Bibliothèque, Cahier de coach) ---------- */
@@ -152,10 +145,7 @@
     sur(function () { localStorage.setItem(MASQUE_JOUR, jour); });
     masqueQuiEclate();
   }
-  var entrerOrigine = window.enterApp;
-  if (typeof entrerOrigine === 'function') {
-    window.enterApp = function () { var la = !!doc.getElementById('welcomeScreen'); var r = entrerOrigine.apply(this, arguments); if (la) masqueDuJour(); return r; };
-  }
+  crochet('entree', function (etaitLa) { if (etaitLa) masqueDuJour(); });
   if (!doc.getElementById('welcomeScreen')) masqueDuJour();
 
   // Chrono de la Régie à zéro : confettis, et le chrono bat quatre fois.
@@ -197,15 +187,9 @@
   });
 
   // Séance enregistrée : un coup de tampon.
-  var enregistrerOrigine = window.saveSession;
-  if (typeof enregistrerOrigine === 'function') {
-    window.saveSession = function () {
-      var n = sur(function () { return planCards().length; }) || 0;
-      var r = enregistrerOrigine.apply(this, arguments);
-      if (n > 0 && !calme) scene(1500).appendChild(el('div', 'rf-tampon', 'Séance enregistrée'));
-      return r;
-    };
-  }
+  crochet('seanceEnregistree', function (n) {
+    if (n > 0 && !calme) scene(1500).appendChild(el('div', 'rf-tampon', 'Séance enregistrée'));
+  });
 
   window.improLabRefonte = { masque: masqueQuiEclate, confettis: confettis, pluie: pluieDeMasques };
 })();
