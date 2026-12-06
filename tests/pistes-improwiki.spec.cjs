@@ -205,7 +205,7 @@ test('principes : six nouveaux principes avec un lien « Pour aller plus loin »
   await openApp(page);
   await page.evaluate(() => { tab('principes'); openPrincipesView('principesContent'); });
   const root = page.locator('#principesContent');
-  await expect(root.locator('.principle-card')).toHaveCount(13);
+  await expect(root.locator('.principle-card')).toHaveCount(14);
   for (const title of ['Le statut', 'Le blocage', 'Les routines', 'L’arc narratif', 'La tension', 'La présence']) {
     await expect(root.locator('.principle-title', { hasText: title })).toHaveCount(1);
   }
@@ -215,7 +215,7 @@ test('principes : six nouveaux principes avec un lien « Pour aller plus loin »
   expect((await links.first().boundingBox()).height).toBeGreaterThanOrEqual(44);
   await expect(root.locator('.principle-draft')).toHaveCount(6);
   // Les sept principes validés gardent leur formulation originale.
-  await expect(root.locator('.principle-source:not(.principle-draft)')).toHaveCount(7);
+  await expect(root.locator('.principle-source:not(.principle-draft)')).toHaveCount(8);
   const levels = await root.locator('.principle-level').allTextContents();
   expect(levels).toEqual([...levels].sort((a, b) => ['Débutant', 'Moyen', 'Pro'].indexOf(a) - ['Débutant', 'Moyen', 'Pro'].indexOf(b)));
 });
