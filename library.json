@@ -5087,6 +5087,78 @@
       "principes_travailles": [
         "Le game dans le jeu : la méthode DRE"
       ]
+    },
+    {
+      "id": "3-21",
+      "titre": "Un comédien, tous les personnages",
+      "section": "Saison 3",
+      "numero_source": null,
+      "texte_original": "Impro à deux. Un comédien joue tous les personnages. L’autre joue un seul personnage, qui a forcément un rôle prépondérant, par exemple le chef de restaurant ou la mère qui organise Noël. Si on prend la mère qui organise Noël, elle s’adresse à plein de personnes de sa famille, et c’est l’autre comédien qui joue tous ces personnages. Astuces pour bien jouer les personnages : les marquer à différents endroits géographiques de la scène, leur attribuer des caractères suffisamment marqués pour les reconnaître, éventuellement des voix particulières ou autres.",
+      "regle_clarifiee": "Impro à deux. Un comédien joue tous les personnages. L’autre ne joue qu’un seul personnage, qui a forcément un rôle prépondérant (exemples : le chef de restaurant, la mère qui organise Noël). Avec la mère qui organise Noël, elle s’adresse à plein de personnes de sa famille, et c’est l’autre comédien qui les joue toutes. Astuces pour bien jouer les personnages : les marquer à différents endroits de la scène, leur donner des caractères assez marqués pour les reconnaître, éventuellement des voix particulières ou autres.",
+      "statut": "clarifié",
+      "eligible_generateur": true,
+      "duree_minutes": 8,
+      "origine": "notes_personnelles",
+      "objectif_pedagogique": "Scène",
+      "niveau": "★",
+      "effectif_conseille": "2 joueurs",
+      "contact_physique": "aucun",
+      "qualite_fiche": "clarifiée",
+      "conseils_animation": {
+        "consigne_courte": "Impro à deux. Un comédien joue tous les personnages. L’autre ne joue qu’un seul personnage, qui a forcément un rôle prépondérant (exemples : le chef de restaurant, la mère qui organise Noël). Avec la mère qui organise Noël, elle s’adresse à plein de personnes de sa famille, et c’est l’autre comédien qui les joue toutes. Astuces pour bien jouer les personnages : les marquer à différents endroits de la scène, leur donner des caractères assez marqués pour les reconnaître, éventuellement des voix particulières ou autres.",
+        "variante_facile": "Commencez avec deux ou trois personnages seulement, chacun à un endroit bien distinct de la scène.",
+        "variante_difficile": "Le personnage principal fait entrer de nouveaux personnages au fil de la scène ; chacun reçoit sa place, son caractère et sa voix.",
+        "points_vigilance": "Éviter les personnages caricaturaux blessants et les scènes trop longues.",
+        "statut": "Proposition générique de l’assistant, à valider par Alexis : Alexis n’a pas encore rempli ces champs ; règle et notes originales conservées.",
+        "auteur_variantes": "Assistant d’Alexis"
+      },
+      "categories_secondaires": [],
+      "accompagnement_pedagogique": {
+        "consigne": "Impro à deux. Un comédien joue tous les personnages. L’autre ne joue qu’un seul personnage, qui a forcément un rôle prépondérant (exemples : le chef de restaurant, la mère qui organise Noël). Avec la mère qui organise Noël, elle s’adresse à plein de personnes de sa famille, et c’est l’autre comédien qui les joue toutes. Astuces pour bien jouer les personnages : les marquer à différents endroits de la scène, leur donner des caractères assez marqués pour les reconnaître, éventuellement des voix particulières ou autres.",
+        "variante": "Le personnage principal fait entrer de nouveaux personnages au fil de la scène ; chacun reçoit sa place, son caractère et sa voix.",
+        "objectif_prof": "Faire émerger des personnages lisibles et explorer l’effet des émotions ou des relations sur la scène.",
+        "objectif_eleves": "J’apprends à préciser mon personnage et à jouer les relations avec mon partenaire.",
+        "auteur": "assistant",
+        "statut": "Proposition générique de l’assistant, à valider par Alexis ; règle et notes originales du créateur conservées.",
+        "auteur_variante": "Assistant d’Alexis"
+      },
+      "auteur_consigne_courte": "Assistant d’Alexis"
+    },
+    {
+      "id": "3-22",
+      "titre": "Pousser l’autre à faire ce qu’il ne sait pas faire",
+      "section": "Saison 3",
+      "numero_source": null,
+      "texte_original": "Impro à deux, quelle qu’elle soit. Le but est de mettre l’autre dans la merde, c’est-à-dire de le pousser à faire quelque chose qu’il ne sait pas faire. Par exemple, faire un salto. Au milieu d’une impro, ça peut donner : « Ah tiens, Patrick, toi qui nous fais tout le temps des triples saltos en famille parce que tu sais les faire excellemment bien et que tu as été médaillé aux Jeux Olympiques, tu peux nous en refaire un là, parce que j’ai besoin d’envoyer une vidéo absolument à maman parce qu’elle est triste. »",
+      "regle_clarifiee": "Impro à deux, sur n’importe quelle impro. Le but : mettre l’autre dans la merde, c’est-à-dire le pousser à faire quelque chose qu’il ne sait pas faire (par exemple, un salto). Exemple en pleine impro : « Ah tiens, Patrick, toi qui nous fais tout le temps des triples saltos en famille parce que tu sais les faire excellemment bien et que tu as été médaillé aux Jeux Olympiques, tu peux nous en refaire un là, parce que j’ai besoin d’envoyer une vidéo absolument à maman parce qu’elle est triste. »",
+      "statut": "clarifié",
+      "eligible_generateur": true,
+      "duree_minutes": 8,
+      "origine": "notes_personnelles",
+      "objectif_pedagogique": "Scène",
+      "niveau": "★",
+      "effectif_conseille": "2 joueurs",
+      "contact_physique": "aucun",
+      "qualite_fiche": "clarifiée",
+      "conseils_animation": {
+        "consigne_courte": "Impro à deux, sur n’importe quelle impro. Le but : mettre l’autre dans la merde, c’est-à-dire le pousser à faire quelque chose qu’il ne sait pas faire (par exemple, un salto). Exemple en pleine impro : « Ah tiens, Patrick, toi qui nous fais tout le temps des triples saltos en famille parce que tu sais les faire excellemment bien et que tu as été médaillé aux Jeux Olympiques, tu peux nous en refaire un là, parce que j’ai besoin d’envoyer une vidéo absolument à maman parce qu’elle est triste. »",
+        "variante_facile": "Une seule demande par scène, lancée clairement à l’autre.",
+        "variante_difficile": "Les deux comédiens peuvent, chacun leur tour, pousser l’autre à faire ce qu’il ne sait pas faire.",
+        "points_vigilance": "Proposé par l’assistant, à relire : la demande se joue dans la fiction ; on mime le salto, on ne le tente pas pour de vrai.",
+        "statut": "Proposition générique de l’assistant, à valider par Alexis : Alexis n’a pas encore rempli ces champs ; règle et notes originales conservées.",
+        "auteur_variantes": "Assistant d’Alexis"
+      },
+      "categories_secondaires": [],
+      "accompagnement_pedagogique": {
+        "consigne": "Impro à deux, sur n’importe quelle impro. Le but : mettre l’autre dans la merde, c’est-à-dire le pousser à faire quelque chose qu’il ne sait pas faire (par exemple, un salto). Exemple en pleine impro : « Ah tiens, Patrick, toi qui nous fais tout le temps des triples saltos en famille parce que tu sais les faire excellemment bien et que tu as été médaillé aux Jeux Olympiques, tu peux nous en refaire un là, parce que j’ai besoin d’envoyer une vidéo absolument à maman parce qu’elle est triste. »",
+        "variante": "Les deux comédiens peuvent, chacun leur tour, pousser l’autre à faire ce qu’il ne sait pas faire.",
+        "objectif_prof": "Développer l’adaptation immédiate à une contrainte tout en gardant une scène lisible.",
+        "objectif_eleves": "J’apprends à m’adapter à une consigne nouvelle sans bloquer la scène.",
+        "auteur": "assistant",
+        "statut": "Proposition générique de l’assistant, à valider par Alexis ; règle et notes originales du créateur conservées.",
+        "auteur_variante": "Assistant d’Alexis"
+      },
+      "auteur_consigne_courte": "Assistant d’Alexis"
     }
   ],
   "regles_pedagogiques": [
