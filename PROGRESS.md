@@ -284,3 +284,14 @@ Branche `claude/sleepy-lovelace-8weied` depuis `main` (`424eedb`). Entretien ave
 ### 2026-12-06 : fusion de `plans-duree-corrections` dans `main` (D55)
 - Branche `fusion-plans-duree` depuis `main` (`8849cb1`), réadaptée au découpage en `js/` et à la feuille unique. Journal des séances et plans dans la durée réelle désormais dans `main`.
 - Tests locaux : `check.cjs` OK, `integrity.cjs` OK (120 fiches), suite complète iPhone-Chromium 206/207 (échec connu « plein écran… paysage »), dont les 12 tests de la branche. Captures iPhone 13 (plan, clôture, écran « Clore la séance ») sans erreur JavaScript. WebKit non disponible ici.
+
+### 2026-11-24 : « Séance plus » (D45)
+- Branche `claude/gallant-allen-dprhgv`. Ajout à la séance depuis la Bibliothèque et la recherche globale, recherche et filtre dans l'ajout à la main, fiche coach imprimable en PDF.
+- Tests locaux : `check.cjs` OK, `integrity.cjs` OK (116 fiches), Playwright iPhone-Chromium 173/174. Le test « plein écran de séance… paysage » (`features.spec.cjs:238`) échouait déjà avant la modification dans cet environnement (Chromium 1.63 refuse de redimensionner une fenêtre en plein écran) ; WebKit non disponible ici, à vérifier par la CI.
+- Vérifié à l'œil : captures iPhone 13 clair et sombre (Bibliothèque, recherche, ajout à la main, pas de débordement horizontal, 0 erreur JavaScript) et PDF A4 généré par Chromium (3 pages pour 5 jeux).
+- À valider par Alexis : les phrases « Avec ce groupe » de la fiche coach.
+- À tester sur iPhone : impression de la fiche coach et enregistrement en PDF depuis Safari, bouton « ＋ Séance » dans la loupe, recherche dans l'ajout à la main.
+
+### 2026-12-06 : fusion de « Séance plus » dans `main` (D56)
+- Branche `fusion-seance-plus` depuis `main` (`502f658`). Ajout à la séance depuis la Bibliothèque et la loupe, recherche dans l’ajout à la main, fiche coach imprimable ; ajouts placés avant la Clôture.
+- Plus aucune branche du dépôt n’a de contenu hors de `main`, sauf l’archive `backup-avant-audit` (ancien historique, sans ancêtre commun).

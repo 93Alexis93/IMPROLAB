@@ -2,6 +2,14 @@
 
 Les changements antérieurs sont décrits dans `DECISIONS.md` (D1 à D47) et `PROGRESS.md`.
 
+## 2026-12-06 — Séance plus (branche `claude/gallant-allen-dprhgv` du 24/11, fusionnée dans `main`, D56)
+### Ajouté
+- « ＋ Ajouter à la séance » sur les fiches de la Bibliothèque et « ＋ Séance » dans la loupe.
+- Recherche et filtre par objectif dans « Ajouter un exercice à la main » ; durée proposée d’après la fiche.
+- « 🖨 Fiche coach (PDF) » : jeux, consignes, conseils pour coacher et conseils du groupe.
+### Adapté
+- Les ajouts se placent avant la Clôture ; la fiche coach compte les exercices sans la clôture et signale l’exercice « à sauter si retard ».
+
 ## 2026-11-27 — Plans dans la durée réelle (branche `plans-duree-corrections`, fusionnée dans `main` le 6 décembre 2026, D55)
 ### Ajouté
 - Installation et rangement (5 min) et clôture (3 min), réglables, déduits de la durée choisie.
