@@ -21,7 +21,7 @@ function luminance(rgb) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
-test('données : deux fiches et un principe ajoutés, un seul lien vers un principe', () => {
+test('données : deux fiches et un principe ajoutés, liens vers la méthode DRE (3-20, puis 3-22 le 02/12)', () => {
   const ids = library.exercices.map(e => e.id);
   expect(new Set(ids).size).toBe(ids.length);
   const chaises = library.exercices.find(e => e.id === '3-19');
@@ -40,7 +40,7 @@ test('données : deux fiches et un principe ajoutés, un seul lien vers un princ
   expect(dre).toHaveLength(1);
   expect(dre[0].titre).toBe('Le game dans le jeu : la méthode DRE');
   const linked = library.exercices.filter(e => 'principes_travailles' in e);
-  expect(linked.map(e => e.id)).toEqual(['3-20']);
+  expect(linked.map(e => e.id)).toEqual(['3-20', '3-22']);
   expect(expert.principes_travailles).toEqual([dre[0].titre]);
 });
 
@@ -80,9 +80,9 @@ test('une fiche sans lien n’affiche pas la section, et un titre inconnu n’af
   const card = await openFiche(page, 'Le jeu des chaises');
   await expect(card.locator('.fiche-more-body')).toBeVisible();
   await expect(card.locator('.worked-principles')).toHaveCount(0);
-  // Sur toute la bibliothèque, une seule fiche produit la section.
+  // Sur toute la bibliothèque, seules les fiches reliées produisent la section (3-22 depuis le 02/12).
   const withSection = await page.evaluate(() => data.filter(g => workedPrinciplesHtml(g[0])).map(g => g[0]));
-  expect(withSection).toEqual(['L’expert et ses fans']);
+  expect(withSection).toEqual(['L’expert et ses fans', 'Du game dans une impro']);
   // Titre de principe inconnu : pas de pastille, pas d’erreur.
   const unknown = await page.evaluate(() => {
     const ex = libraryPayload.exercices.find(e => e.id === '3-20');

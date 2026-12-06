@@ -59,9 +59,10 @@ test('principe : « Exercices liés » ouvre la fiche, seulement sous la méthod
   await notes.locator(':scope > summary').click();
   await expect(notes.locator('.linked-exercises')).toHaveCount(1);
   const article = notes.locator('article', { has: page.locator('h3', { hasText: DRE }) });
-  const pill = article.locator('.linked-exercises button');
-  await expect(pill).toHaveCount(1);
-  await expect(pill).toHaveText('L’expert et ses fans');
+  // 3-20 (25/11) et 3-22 (02/12) sont reliées à la méthode DRE.
+  await expect(article.locator('.linked-exercises button')).toHaveCount(2);
+  await expect(article.locator('.linked-exercises button', { hasText: 'Du game dans une impro' })).toHaveCount(1);
+  const pill = article.locator('.linked-exercises button', { hasText: 'L’expert et ses fans' });
   expect((await pill.boundingBox()).height).toBeGreaterThanOrEqual(44);
   await pill.click();
   await expect(page.locator('#jeux')).toBeVisible();
@@ -81,8 +82,9 @@ test('Bibliothèque : le filtre par principe ne garde que les exercices liés', 
   await expect(sel.locator('option').nth(1)).toHaveText(DRE);
   const value = await sel.locator('option').nth(1).getAttribute('value');
   await sel.selectOption(value);
-  await expect(page.locator('#games .card')).toHaveCount(1);
-  await expect(page.locator('#games .card')).toContainText('L’expert et ses fans');
+  await expect(page.locator('#games .card')).toHaveCount(2);
+  await expect(page.locator('#games .card', { hasText: 'L’expert et ses fans' })).toHaveCount(1);
+  await expect(page.locator('#games .card', { hasText: 'Du game dans une impro' })).toHaveCount(1);
   await expect(page.locator('#filtersActive')).toHaveText('1 actif');
   await sel.selectOption('');
   await expect(page.locator('#filtersActive')).toHaveText('aucun');

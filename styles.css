@@ -918,6 +918,7 @@ body.regie-full,body.stage-open{padding-bottom:0!important}
 .worked-principle-target{outline:3px solid var(--curtain,#9b303b);outline-offset:2px}
 /* 26/11 — Variantes nommées (champ « variantes ») et exercices liés à un principe */
 .exercise-variant{margin:6px 0}
+.exercise-tips{margin:6px 0}.exercise-tips ul{margin:4px 0 0;padding-left:1.2em}
 .linked-exercises{margin-top:10px}
 
 /* ===================== Ancien refonte.css (fusionné le 3 décembre 2026, D50) ===================== */
