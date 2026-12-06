@@ -2956,7 +2956,14 @@
         "statut": "Proposition de l’assistant ; règle et notes originales du créateur conservées.",
         "auteur_variante": "Assistant d’Alexis"
       },
-      "auteur_consigne_courte": "Assistant d’Alexis"
+      "auteur_consigne_courte": "Assistant d’Alexis",
+      "variantes": [
+        {
+          "nom": "Avec du game",
+          "texte_original": "Variante avec du game : le mime que tu donnes à faire à l’autre doit être particulièrement difficile. Par exemple, cirer ses échasses au lieu de cirer ses chaussures.",
+          "origine": "notes_personnelles"
+        }
+      ]
     },
     {
       "id": "2-7",
