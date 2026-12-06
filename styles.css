@@ -1100,7 +1100,10 @@ main>section>h2::after{content:"";display:block;width:52px;height:4px;margin-top
 .ap-vide.ap-vide-court>span{font-size:20px}
 
 /* ---------- Loupe de l'en-tête ---------- */
-body>header .ap-loupe{position:absolute;top:max(8px,env(safe-area-inset-top));right:12px;z-index:3;width:46px;height:46px;min-height:46px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line,#d9cdbd);background:var(--paper-raised,#fffdf8);color:var(--ink,#25231f);box-shadow:0 4px 14px rgba(0,0,0,.12);cursor:pointer}
+body>header .ap-loupe{position:fixed;top:max(8px,env(safe-area-inset-top));right:12px;z-index:800;width:46px;height:46px;min-height:46px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line,#d9cdbd);background:var(--paper-raised,#fffdf8);color:var(--ink,#25231f);box-shadow:0 4px 14px rgba(0,0,0,.12);cursor:pointer}
+/* 06/12 : la loupe reste fixée en haut à droite pour rester atteignable ; cachée en plein écran. */
+body.regie-full .ap-loupe,body.stage-open .ap-loupe{display:none}
+body[data-tab="live"]>header .ap-loupe{position:absolute;z-index:3} /* Régie : le chrono collé en haut garde sa place */
 body>header .ap-loupe:focus-visible{outline:3px solid var(--focus-ring,#205f78);outline-offset:2px}
 
 /* ---------- Recherche globale ---------- */

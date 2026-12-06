@@ -21,21 +21,23 @@ test('données : DRE ajoutée en fin de principes-impro.json, texte identique à
   expect(p.id).toBe(14);
   expect(p.titre).toBe(note.titre);
   expect(p.formulation_originale).toBe(note.texte_original);
-  expect(p.principe).toBe(note.detail);
+  expect(p.niveau_difficulte).toBe('Pro');
+  expect(p.principe).toContain('La méthode DRE en donne trois familles');
+  expect(p.exemple).toContain('sortir d’une pièce');
   expect(p.conseils).toBeUndefined();
-  expect(p.exemple).toBeUndefined();
 });
 
-test('Principes : carte DRE dans la liste, sans niveau ni conseils vides', async ({ page }) => {
+test('Principes : carte DRE dans la liste, niveau Pro, sans conseils vides', async ({ page }) => {
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await openApp(page);
   await openPrinciples(page);
   const card = page.locator('#principesContent .principle-card', { has: page.locator('.principle-title', { hasText: DRE }) });
   await expect(card).toHaveCount(1);
-  await expect(card).toContainText('D comme déclenchement, R comme règlement, E comme empêchement');
+  await expect(card).toContainText('La méthode DRE en donne trois familles');
   await expect(card).toContainText('pétanque');
-  await expect(card.locator('.principle-level')).toHaveCount(0);
+  await expect(card.locator('.principle-level')).toHaveText('Pro');
+  await expect(card.locator('.principle-example')).toContainText('sortir d’une pièce');
   await expect(card.locator('.principle-advice-group')).toHaveCount(0);
   await expect(card.locator('.principle-draft')).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -74,4 +76,41 @@ test('Bibliothèque : la carte IAO montre « 🔀 Variante : Avec du game » san
   await expect(page.locator('#games .card', { hasText: 'Le jeu des chaises' }).first().locator('.exercise-variant-names')).toHaveCount(0);
   await page.locator('#search').fill('');
   await expect(page.locator('#games .exercise-variant-names')).toHaveCount(1);
+});
+
+test('Principes : la recherche « game » trouve la méthode DRE', async ({ page }) => {
+  await openApp(page);
+  await openTab(page, 'Principes et conseils');
+  await page.locator('#principesSearch').fill('game');
+  await expect(page.locator('#principesSearchCount')).toContainText('résultat');
+  const match = page.locator('#principesSearchResults .search-match', { hasText: DRE });
+  await expect(match).toHaveCount(1);
+  await expect(match).toContainText('Principe · Pro');
+});
+
+test('loupe : un appui sur la méthode DRE ouvre Principes avec 1 résultat', async ({ page }) => {
+  await openApp(page);
+  await page.locator('.ap-loupe').click();
+  await page.locator('#apChercheChamp').fill('game');
+  await page.locator('.ap-cherche-item', { hasText: DRE }).first().click();
+  await expect(page.locator('#principesSearchCount')).toHaveText(/^1 résultat pour/);
+  await expect(page.locator('#principesSearchResults .search-match', { hasText: DRE })).toHaveCount(1);
+});
+
+test('loupe : reste visible et atteignable après une recherche et un défilement', async ({ page }) => {
+  await openApp(page);
+  await page.locator('.ap-loupe').click();
+  await page.locator('#apChercheChamp').fill('chaises');
+  await page.locator('.ap-cherche-item', { hasText: 'Le jeu des chaises' }).first().click();
+  await expect(page.locator('#apCherche')).toBeHidden();
+  expect(await page.evaluate(() => document.body.classList.contains('ap-cherche-ouverte'))).toBe(false);
+  expect(await page.evaluate(() => document.activeElement && document.activeElement.id)).not.toBe('apChercheChamp');
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  const loupe = page.locator('.ap-loupe');
+  await expect(loupe).toBeInViewport();
+  const box = await loupe.boundingBox();
+  expect(box.y).toBeGreaterThanOrEqual(0);
+  expect(box.height).toBeGreaterThanOrEqual(44);
+  await loupe.click();
+  await expect(page.locator('#apChercheChamp')).toBeVisible();
 });

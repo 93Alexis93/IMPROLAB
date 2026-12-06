@@ -440,9 +440,12 @@
     setTimeout(function () { c.focus(); }, 30);
   }
   function fermerRecherche() {
+    // 06/12 : fermer le clavier avant de cacher le panneau. Sinon Safari sur iPhone peut garder l'écran décalé
+    // et ramener la page vers le bas quand on remonte. La loupe reprend le focus sans faire défiler la page.
+    var a = doc.activeElement; if (a && a.blur && a.id === 'apChercheChamp') a.blur();
     var d = doc.getElementById('apCherche'); if (d) d.hidden = true;
     body.classList.remove('ap-cherche-ouverte');
-    var l = $('.ap-loupe'); if (l) l.focus();
+    var l = $('.ap-loupe'); if (l) { try { l.focus({ preventScroll: true }); } catch (e) { l.focus(); } }
   }
   window.apRecherche = ouvrirRecherche;
 

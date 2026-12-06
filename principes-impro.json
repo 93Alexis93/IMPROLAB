@@ -380,8 +380,10 @@
       "id": 14,
       "titre": "Le game dans le jeu : la méthode DRE",
       "statut": "validé",
+      "niveau_difficulte": "Pro",
+      "couleur": "#805AD5",
       "formulation_originale": "Le game, c’est le jeu qu’il y a entre les comédiens pendant l’impro. La méthode DRE donne les différents types de games. Déclenchement : à chaque fois qu’il se passe quelque chose (une action ou un mot dit), l’autre réagit d’une certaine manière. Par exemple, à chaque fois qu’il se passe quelque chose de positif, tout le monde se serre la main. Règlement : un règlement s’installe entre les personnages. Par exemple, les deux ne peuvent jamais se regarder en même temps. Empêchement : empêcher quelqu’un de faire quelque chose. Par exemple, on joue à la pétanque et quelqu’un est empêché de jouer sa boule, à chaque fois, pour plein de raisons différentes. Ou deux personnes veulent sortir d’une pièce et sont empêchées de sortir. Le game se passe entre les comédiens, donc entre les personnages, mais ce sont les comédiens qui le mettent en place.",
-      "principe": "Le game, c’est le jeu entre les comédiens pendant l’impro. Méthode DRE, trois types de games : D comme déclenchement, R comme règlement, E comme empêchement.",
+      "principe": "Le game, c’est le jeu que les comédiens installent entre eux pendant la scène : un motif qui revient, que le public reconnaît et finit par attendre. Les personnages le vivent, mais ce sont les comédiens qui le repèrent, le posent et le font grandir. La méthode DRE en donne trois familles. Déclenchement : un événement précis provoque toujours la même réaction. Règlement : une règle s’impose entre les personnages. Empêchement : quelqu’un est sans cesse empêché de faire ce qu’il veut. Une fois le game trouvé, répète-le en le faisant monter, au lieu d’en chercher un autre.",
       "categories_titre": [
         {
           "nom": "Scène",
@@ -399,7 +401,8 @@
           "nom": "Amusement",
           "couleur": "#ffe16b"
         }
-      ]
+      ],
+      "exemple": "Deux personnages veulent sortir d’une pièce. À chaque tentative, un nouvel obstacle surgit : la porte est fermée à clé, puis la clé casse dans la serrure, puis le voisin bloque le couloir avec son piano. Le public attend le prochain empêchement et rit avant même qu’il arrive."
     }
   ]
 }
