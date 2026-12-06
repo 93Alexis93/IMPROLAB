@@ -4,10 +4,21 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 
-const html = fs.readFileSync('index.html', 'utf8');
+const indexHtml = fs.readFileSync('index.html', 'utf8');
 const lib = JSON.parse(fs.readFileSync('library.json', 'utf8'));
 const baseline = JSON.parse(fs.readFileSync('tests/library.baseline.json', 'utf8'));
-const script = html.split('<script>')[1]?.split('</script>')[0];
+// D49 : le script vit dans js/, chargé dans l'ordre des balises <script src> d'index.html.
+const scriptFiles = [...indexHtml.matchAll(/<script src="(js\/[^"?]+)(?:\?[^"]*)?"><\/script>/g)].map(m => m[1]);
+assert.ok(scriptFiles.length >= 11, 'Scripts js/ absents de index.html');
+for (const file of scriptFiles) assert.ok(fs.existsSync(file), 'Script manquant : ' + file);
+assert.ok(!indexHtml.includes('<script>'), 'Plus de script écrit dans index.html : il vit dans js/');
+const script = scriptFiles.map(file => fs.readFileSync(file, 'utf8')).join('\n');
+// Les contrôles ci-dessous portent, comme avant le découpage, sur la page et son script réunis.
+const html = indexHtml + '\n' + script;
+// Plus aucune fonction remplacée par-dessus (« const x = window.f; window.f = function… ») : les ajouts passent par crochet().
+for (const file of scriptFiles) assert.ok(!/=\s*window\.[A-Za-z]+;\s*\n?\s*(?:if[^\n]*\n\s*)?window\.[A-Za-z]+\s*=\s*function/.test(fs.readFileSync(file, 'utf8')), 'Fonction remplacée par-dessus dans ' + file);
+const swSource = fs.readFileSync('sw.js', 'utf8');
+for (const file of scriptFiles) assert.ok(swSource.includes("'./" + file + "'"), 'Script absent du cache hors ligne : ' + file);
 
 assert.ok(script, 'Script absent');
 new Function(script);

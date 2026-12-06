@@ -252,3 +252,17 @@ Branche `refonte/navigation-sombre` depuis `refonte/seance-dabord`.
 - Dans `main` directement. 2-9 = IAO (validé par Alexis) : variante « Avec du game » et « IAO » en aussi appelé. Section « Exercices liés » sous les notes de principe, filtre « Principe » dans la Bibliothèque.
 - Tests locaux : `check.cjs` OK, `integrity.cjs` OK (118 fiches), Playwright iPhone-Chromium 179/180 (échec connu « plein écran… paysage », Chromium 1.63 local).
 - À tester sur iPhone : chercher « IAO » dans la Bibliothèque ; Principes → Autres notes personnelles → méthode DRE → « L’expert et ses fans » ; filtre « Principe ».
+
+## Lot du 2026-12-03 : audit, puis axes 3, 2 et 1 (D48 à D50)
+Branche `claude/sleepy-lovelace-8weied` depuis `main` (`424eedb`). Entretien avec Alexis, puis plan validé (« Go »).
+
+| Axe | Objet | État |
+|---|---|---|
+| Référence | 56 captures (SE et 13, clair et sombre, 14 états), deux passages identiques | fait |
+| 3 | Masque une fois par jour, principe et défi du jour repliés (D48) | fait : Accueil 2,4 → 1,6 écran ; 2 tests ajoutés |
+| 2 | Crochets à la place des fonctions remplacées, script sorti en 13 fichiers `js/` (D49) | fait : captures identiques |
+| 1 | Une seule feuille, 300 déclarations mortes et 161 `!important` retirés (D50) | fait : styles calculés identiques (22 pages × 25 états), captures identiques |
+
+- Chaque étape : `check.cjs` OK, `integrity.cjs` OK (118 fiches, `library.json` inchangé), Playwright iPhone-Chromium 181/182. L’échec restant est « plein écran de séance… paysage », connu (Playwright 1.63 local ; la CI en 1.56 le passe).
+- Une fois, pendant l’axe 3 : « Régie : 👍 et note rapide » a échoué dans une suite complète (clic intercepté). Non reproduit sur 12 relances ni sur les suites suivantes. À surveiller.
+- Non vérifié ici : WebKit (pas installé : la CI de la PR le teste), vrai iPhone.

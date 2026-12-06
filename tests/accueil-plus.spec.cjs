@@ -6,6 +6,7 @@ const { openApp, openTab } = require('./helpers.cjs');
 test('défi du jour : en changer, le relever, revenir à celui de la date', async ({ page }) => {
   await openApp(page);
   const box = page.locator('#homeChallenge');
+  await box.locator(':scope > h3').click(); // replié sur l'Accueil (D48)
   const first = (await box.locator('h3').textContent()).trim();
   await box.getByRole('button', { name: /Un autre défi/ }).click();
   const second = (await box.locator('h3').textContent()).trim();
@@ -15,6 +16,7 @@ test('défi du jour : en changer, le relever, revenir à celui de la date', asyn
   await expect(box.locator('h3')).toHaveText(second);
   await page.reload();
   await expect(box.locator('h3')).toHaveText(second);
+  await box.locator(':scope > h3').click();
   // Relever : compteur, série, bouton coché.
   await box.getByRole('button', { name: /Je l’ai relevé/ }).click();
   await expect(box.getByRole('button', { name: /Relevé/ })).toHaveAttribute('aria-pressed', 'true');
@@ -38,6 +40,7 @@ test('défi du jour : en changer, le relever, revenir à celui de la date', asyn
 test('défi du jour : familles et défis personnels, compris dans la sauvegarde', async ({ page }) => {
   await openApp(page);
   const box = page.locator('#homeChallenge');
+  await box.locator(':scope > h3').click(); // replié sur l'Accueil (D48)
   await box.locator('.ap-defi-plus > summary').click();
   await box.getByRole('button', { name: 'Audace', exact: true }).click();
   await expect(box.locator('.ap-famille')).toHaveText('Audace');
@@ -152,6 +155,7 @@ test('recherche globale : exercices, défis, et ouverture du résultat', async (
 
 test('cibles tactiles des nouveautés : au moins 44 px', async ({ page }) => {
   await openApp(page);
+  await page.locator('#homeChallenge > h3').click(); // replié sur l'Accueil (D48)
   await page.locator('#homeChallenge .ap-defi-plus > summary').click();
   const small = await page.evaluate(() => [...document.querySelectorAll('#apBonjour button, #homeChallenge .ap-defi-actions button, #homeChallenge .ap-familles button, #homeChallenge .ap-defi-form button, .ap-loupe')]
     .filter(b => b.getClientRects().length).map(b => [b.textContent.trim().slice(0, 20), Math.round(b.getBoundingClientRect().height)]).filter(x => x[1] < 44));

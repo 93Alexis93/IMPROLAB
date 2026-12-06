@@ -1,9 +1,8 @@
-/* IMPRO LAB : refonte « écrans légers » (D36, 13 novembre 2026), allégée le 18 novembre (D40) :
-   la barre du bas, l'en-tête réduit, les fiches courtes de la Bibliothèque, le défi du jour et le tirage de
-   l'Accueil sont maintenant dans index.html et styles.css (D37 à D39).
+/* IMPRO LAB : effets et replis (ancien refonte.js : D36, 13 novembre 2026 ; D40 ; D48 ; rangé dans js/ par D49).
+   Il s'abonne aux crochets d'01-socle-accueil.js (onglet, entree, seanceEnregistree) au lieu de remplacer des fonctions.
    Ce fichier ne touche ni aux données ni au générateur de séance : il range
    l'affichage (en-tête compact, barre en bas, replis) et ajoute un peu de vie.
-   Écrit en clair, non minifié, pour rester lisible et facile à retirer. */
+   Écrit en clair, non minifié, pour rester lisible. */
 (function () {
   'use strict';
   var doc = document, body = doc.body;
@@ -14,27 +13,22 @@
   function sur(fn) { try { return fn(); } catch (e) { console.warn('refonte.js', e); } }
 
   /* ---------- Onglet courant : sert à l'en-tête compact et à l'entrée des pages ---------- */
-  var tabOrigine = window.tab;
   function ongletVisible() { var s = $$('main > section, body > section').filter(function (x) { return !x.hidden; })[0]; return s ? s.id : 'home'; }
-  if (typeof tabOrigine === 'function') {
-    window.tab = function (id) {
-      var avant = body.dataset.tab;
-      var r = tabOrigine.apply(this, arguments);
-      body.dataset.tab = id;
+  crochet('onglet', function (id, avant) {
       if (avant !== id) {
+        $$('.home-repliable.rf-open').forEach(fermer); // comme les fiches : tout se referme en changeant d'écran (D37)
         var s = doc.getElementById(id);
         if (s && !calme) { s.classList.remove('rf-arrive'); void s.offsetWidth; s.classList.add('rf-arrive'); }
         window.scrollTo(0, 0);
       }
       if (id === 'groupes' && avant !== id) sur(function () { majAjoutJoueurs(); });
-      return r;
-    };
-  }
+  });
   body.dataset.tab = ongletVisible();
 
   /* ---------- Cartes repliables (Bibliothèque, Cahier de coach) ---------- */
-  function ouvrir(carte) { carte.classList.add('rf-open'); var t = carte.firstElementChild; if (t) t.setAttribute('aria-expanded', 'true'); }
-  function fermer(carte) { carte.classList.remove('rf-open'); var t = carte.firstElementChild; if (t) t.setAttribute('aria-expanded', 'false'); }
+  function titreDe(carte) { return $(':scope > [aria-expanded]', carte) || carte.firstElementChild; }
+  function ouvrir(carte) { carte.classList.add('rf-open'); var t = titreDe(carte); if (t) t.setAttribute('aria-expanded', 'true'); }
+  function fermer(carte) { carte.classList.remove('rf-open'); var t = titreDe(carte); if (t) t.setAttribute('aria-expanded', 'false'); }
   function preparerTitre(t) { t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-expanded', 'false'); }
   function brancher(conteneur, selCarte, selTitre, auChangement) {
     function basculer(ev) {
@@ -56,6 +50,22 @@
     new MutationObserver(rangerCahier).observe(cahier, { childList: true, subtree: true });
     rangerCahier();
   }
+
+  /* ---------- Accueil : principe et défi du jour repliés, leur titre reste visible (D48) ---------- */
+  // Même geste que le Cahier de coach : toucher le titre déplie la carte. Les cartes sont
+  // réécrites à chaque rendu : le titre retrouve son rôle de bouton à chaque fois.
+  ['homePrinciple', 'homeChallenge'].forEach(function (id) {
+    var carte = doc.getElementById(id); if (!carte) return;
+    carte.classList.add('home-repliable');
+    brancher(carte, '.home-repliable', '.home-repliable > h3');
+    var ranger = function () {
+      var t = $(':scope > h3', carte); if (!t) return;
+      preparerTitre(t); t.setAttribute('aria-expanded', carte.classList.contains('rf-open') ? 'true' : 'false');
+    };
+    new MutationObserver(ranger).observe(carte, { childList: true });
+    ranger();
+  });
+  window.homeCardOpen = function (id) { var c = doc.getElementById(id); if (c) ouvrir(c); };
 
   /* ---------- Préparer : actions masquées tant que la séance est vide, aide sur demande ---------- */
   var plan = doc.getElementById('plan');
@@ -125,11 +135,17 @@
   }
 
   // À l'ouverture : après « Entrer dans IMPRO LAB », ou tout de suite si l'accueil a déjà été vu.
-  var entrerOrigine = window.enterApp;
-  if (typeof entrerOrigine === 'function') {
-    window.enterApp = function () { var la = !!doc.getElementById('welcomeScreen'); var r = entrerOrigine.apply(this, arguments); if (la) masqueQuiEclate(); return r; };
+  // Une seule fois par jour (D48) : les ouvertures suivantes de la journée sont immédiates.
+  var MASQUE_JOUR = 'improlab-masque-jour';
+  function masqueDuJour() {
+    var d = new Date(), jour = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    var deja = sur(function () { return localStorage.getItem(MASQUE_JOUR); });
+    if (deja === jour) return;
+    sur(function () { localStorage.setItem(MASQUE_JOUR, jour); });
+    masqueQuiEclate();
   }
-  if (!doc.getElementById('welcomeScreen')) masqueQuiEclate();
+  crochet('entree', function (etaitLa) { if (etaitLa) masqueDuJour(); });
+  if (!doc.getElementById('welcomeScreen')) masqueDuJour();
 
   // Chrono de la Régie à zéro : confettis, et le chrono bat quatre fois.
   sur(function () {
@@ -170,15 +186,9 @@
   });
 
   // Séance enregistrée : un coup de tampon.
-  var enregistrerOrigine = window.saveSession;
-  if (typeof enregistrerOrigine === 'function') {
-    window.saveSession = function () {
-      var n = sur(function () { return planCards().length; }) || 0;
-      var r = enregistrerOrigine.apply(this, arguments);
-      if (n > 0 && !calme) scene(1500).appendChild(el('div', 'rf-tampon', 'Séance enregistrée'));
-      return r;
-    };
-  }
+  crochet('seanceEnregistree', function (n) {
+    if (n > 0 && !calme) scene(1500).appendChild(el('div', 'rf-tampon', 'Séance enregistrée'));
+  });
 
   window.improLabRefonte = { masque: masqueQuiEclate, confettis: confettis, pluie: pluieDeMasques };
 })();

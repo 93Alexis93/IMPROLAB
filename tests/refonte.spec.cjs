@@ -34,6 +34,7 @@ test('masque d’ouverture : apparaît, ne bloque aucun toucher, disparaît en d
   const scene = page.locator('.rf-scene');
   await expect(scene.locator('.rf-masque')).toHaveCount(1);
   expect(await scene.evaluate(el => getComputedStyle(el).pointerEvents)).toBe('none');
+  await page.locator('#homePrinciple h3').click();
   await page.getByRole('button', { name: 'Tous les principes' }).click();
   await expect(page.locator('#principes')).toBeVisible();
   await expect(scene).toHaveCount(0, { timeout: 4000 });
