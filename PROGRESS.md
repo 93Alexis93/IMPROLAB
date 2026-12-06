@@ -266,3 +266,21 @@ Branche `claude/sleepy-lovelace-8weied` depuis `main` (`424eedb`). Entretien ave
 - Chaque étape : `check.cjs` OK, `integrity.cjs` OK (118 fiches, `library.json` inchangé), Playwright iPhone-Chromium 181/182. L’échec restant est « plein écran de séance… paysage », connu (Playwright 1.63 local ; la CI en 1.56 le passe).
 - Une fois, pendant l’axe 3 : « Régie : 👍 et note rapide » a échoué dans une suite complète (clic intercepté). Non reproduit sur 12 relances ni sur les suites suivantes. À surveiller.
 - Non vérifié ici : WebKit (pas installé : la CI de la PR le teste), vrai iPhone.
+
+### 2026-11-27 : journal des séances (D48)
+- Branche `journal-seances` depuis `main` (`642f12e`). Bouton « Clore la séance », écran de clôture, journal en tête de l’Historique (modifier, supprimer avec confirmation), clé `impro-session-log-v1` comprise dans la sauvegarde.
+- Tests locaux : `check.cjs` OK, `integrity.cjs` OK (118 fiches), nouveau `tests/journal-seances.spec.cjs` 5/5 en iPhone-Chromium ; suite complète iPhone-Chromium 184/185 (échec connu « plein écran… paysage », Chromium 1.63 local). WebKit non disponible ici : à vérifier par la CI.
+- Contrôle visuel iPhone SE (Chromium, clair et sombre) : aucune cible < 44 px, pas de débordement, aucune erreur JavaScript.
+- À décider par Alexis : relier le journal aux présences de Groupes et au bilan du trimestre.
+- À tester sur iPhone : clore une séance, le sélecteur de date de Safari, cocher les présents au doigt, le clavier sur les commentaires, Modifier / Supprimer dans l’Historique, sauvegarde puis restauration via Fichiers.
+
+### 2026-11-27 : plans dans la durée réelle et corrections (D49, D50)
+- Branche `plans-duree-corrections` depuis `journal-seances` (`812965c`). Installation et clôture déduites, clôture verrouillée, « à sauter si retard », horaires, alerte de dépassement, déroulé fidèle, impression du plan, jeux récents dédoublonnés, titres sans espaces en mémoire.
+- Tests locaux : `check.cjs` OK, `integrity.cjs` OK (118 fiches), `library.json` inchangé. Nouveau `tests/plans-duree.spec.cjs` (7 tests). Suite complète iPhone-Chromium 191/192 (échec connu « plein écran… paysage »). Plans, journal, régression, sécurité et fonctions rejoués 4 fois : 256/256. WebKit non disponible ici.
+- Impression vérifiée en PDF A4 (Chromium) : horaires, badge, clôture, total et déroulé présents.
+- En attente d’Alexis : doublons des listes de tirage (D50), correction éventuelle des 7 titres dans `library.json`, choix de l’exercice « à sauter » par défaut.
+- À tester sur iPhone : réglages d’installation et de clôture, badge au toucher, Régie puis « Clore la séance », impression depuis Safari.
+
+### 2026-12-06 : fusion de `plans-duree-corrections` dans `main` (D55)
+- Branche `fusion-plans-duree` depuis `main` (`8849cb1`), réadaptée au découpage en `js/` et à la feuille unique. Journal des séances et plans dans la durée réelle désormais dans `main`.
+- Tests locaux : `check.cjs` OK, `integrity.cjs` OK (120 fiches), suite complète iPhone-Chromium 206/207 (échec connu « plein écran… paysage »), dont les 12 tests de la branche. Captures iPhone 13 (plan, clôture, écran « Clore la séance ») sans erreur JavaScript. WebKit non disponible ici.
