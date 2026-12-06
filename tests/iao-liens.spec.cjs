@@ -7,14 +7,15 @@ const { openApp, openTab, openSeance, library } = require('./helpers.cjs');
 const IAO = 'Iya ! L’énergie passe, les règles s’empilent';
 const DRE = /Le game dans le jeu\s*:\s*la méthode DRE/;
 
-test('données : seule 2-9 porte des variantes nommées', () => {
+test('données : 2-9 (et 2-6 depuis le 02/12) portent des variantes nommées', () => {
   const withVariants = library.exercices.filter(e => 'variantes' in e);
-  expect(withVariants.map(e => e.id)).toEqual(['2-9']);
-  const v = withVariants[0].variantes;
+  expect(withVariants.map(e => e.id)).toEqual(['2-6', '2-9']);
+  const iao = withVariants.find(e => e.id === '2-9');
+  const v = iao.variantes;
   expect(v).toHaveLength(1);
   expect(v[0].nom).toBe('Avec du game');
   expect(v[0].texte_original.startsWith('IAO classique')).toBe(true);
-  expect(withVariants[0].aussi_appele).toEqual(['IAO']);
+  expect(iao.aussi_appele).toEqual(['IAO']);
 });
 
 test('Bibliothèque : « IAO » trouve 2-9, qui montre la variante « Avec du game »', async ({ page }) => {
