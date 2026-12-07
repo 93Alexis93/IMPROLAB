@@ -516,3 +516,15 @@ Demande d'Alexis : ajouter un exercice trouvé dans la Bibliothèque à la séan
 - **Réordonner la séance** : déjà présent (↑ / ↓ sur chaque exercice de Préparer), rien ajouté.
 - Les phrases « Avec ce groupe » (« montre-le une fois avec deux volontaires… », « rappelle la règle en une phrase… », « commence par la version facile… ») sont rédigées par l'assistant, **à relire par Alexis**.
 - Cache : service worker `v68-seance-plus`. Nouveau test `seance-plus.spec.cjs` (5 tests).
+
+### D57. Entraînement solo : deux roulettes (verbe d’action + nom commun) (7 décembre 2026)
+Demande d’une camarade d’impro d’Alexis : s’entraîner seule. Plus petite version utile. Branche `entrainement-solo` depuis `main` (`7d2870d`, qui porte l’interface : `refonte-ux-ui-impro-lab` y est fusionnée). Non fusionnée.
+- **Point d’entrée** : un bouton « 🎯 Entraînement solo » à la fin du menu « Plus ». Écran à part `#solo` ; aucun autre écran ne change.
+- **Moteur** (`js/16-entrainement-solo.js`) : configuré par la liste `SOLO_ROULETTES`. Une roulette a une ou plusieurs lignes ; une ligne tire dans une ou plusieurs listes de `solo-mots.json`, avec deux réglages possibles : `option` (ligne tirée seulement si sa case est cochée, ex. verbe d’émotion) et `choix` (cases pour choisir les listes, ex. catégories de noms). Ajouter une roulette « adjectif » = une entrée dans `SOLO_ROULETTES` et une liste `adjectifs` dans `solo-mots.json`, sans autre changement.
+- **Tirage** : jamais deux fois de suite le même mot sur une ligne (sauf liste d’un seul mot). « Tirer » relance tout ; « ↻ Verbe » et « ↻ Nom commun » relancent une roulette. Ces petits boutons servent aussi de titre à chaque roulette : une ligne de moins, pour que « Tirer » reste visible avec le résultat sur iPhone SE.
+- **Cas limites** : aucune catégorie cochée → message « Coche au moins une catégorie pour tirer un nom. », « Tirer » et « ↻ Nom commun » désactivés, le verbe reste relançable ; liste vide → message, roulette désactivée ; fichier introuvable ou de forme incorrecte → message et « Réessayer ».
+- **Rien n’est enregistré** sur l’appareil : réglages par défaut à chaque lancement (pas de nouvelle clé de stockage, rien dans la sauvegarde).
+- **Mots** : `solo-mots.json`, 40 verbes d’action, 15 verbes d’émotion, 25 noms par catégorie, avec article (« une baguette »). **Brouillon générique de l’assistant, à relire et valider par Alexis.** `library.json` n’est pas touché.
+- **Accessibilité** : cibles de 44 px au moins, contraste de 4,5 au moins (mesuré en clair et en sombre, contre la couleur la moins favorable du dégradé des cartes), animation de 0,22 s coupée si l’iPhone demande moins de mouvements, résultat annoncé au lecteur d’écran (« Cacher + une baguette »).
+- **Hors périmètre** (demande) : roulette adjectif, banque de personnages, jeu en ligne.
+- Tests : nouveau `entrainement-solo.spec.cjs` (13 tests). Cache : scripts `?v=20261207`, `styles.css?v=27`, service worker `v82-entrainement-solo` (avec `js/16-entrainement-solo.js` et `solo-mots.json`).

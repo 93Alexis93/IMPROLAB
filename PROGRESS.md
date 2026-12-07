@@ -295,3 +295,9 @@ Branche `claude/sleepy-lovelace-8weied` depuis `main` (`424eedb`). Entretien ave
 ### 2026-12-06 : fusion de « Séance plus » dans `main` (D56)
 - Branche `fusion-seance-plus` depuis `main` (`502f658`). Ajout à la séance depuis la Bibliothèque et la loupe, recherche dans l’ajout à la main, fiche coach imprimable ; ajouts placés avant la Clôture.
 - Plus aucune branche du dépôt n’a de contenu hors de `main`, sauf l’archive `backup-avant-audit` (ancien historique, sans ancêtre commun).
+
+### 2026-12-07 : entraînement solo (D57)
+- Branche `entrainement-solo` depuis `main` (`7d2870d`). Nouvel écran « Entraînement solo » (menu « Plus »), moteur de roulettes configurable, mots dans `solo-mots.json` (brouillon à valider).
+- Tests locaux : `check.cjs` OK (le contrôle « Tutoriel d’accueil absent » passe), `integrity.cjs` OK (120 fiches, `library.json` identique à `main`), `app.spec.cjs` 24/24, `entrainement-solo.spec.cjs` 13/13 (39/39 sur 3 passages), suite complète iPhone-Chromium 225/226 (échec connu « plein écran… paysage »). WebKit non installé ici.
+- Captures iPhone 13 et SE, clair et sombre : « Tirer » visible avec le résultat sans défiler (sur SE, sauf avec la ligne « Émotion »), 0 erreur JavaScript.
+- À valider par Alexis : les listes de mots. À tester sur iPhone : lisibilité de loin, tirages rapides, cases au doigt.

@@ -2,7 +2,7 @@
 
 Une page pour savoir ce qui existe aujourd'hui et où le trouver. L'historique des choix est dans `DECISIONS.md`, le journal des lots dans `PROGRESS.md`.
 
-Mise à jour : 3 décembre 2026 (D48 à D50).
+Mise à jour : 7 décembre 2026 (D48 à D50, fichiers 14 à 16 de D55 à D57).
 
 ## Les fichiers de l'appli
 
@@ -10,11 +10,12 @@ Pas d'outil de construction : GitHub Pages sert les fichiers tels quels.
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | La page : en-tête, barre d'onglets, les dix écrans. Plus aucun script écrit dedans. |
+| `index.html` | La page : en-tête, barre d'onglets, les écrans (un `<section>` chacun). Plus aucun script écrit dedans. |
 | `styles.css` | La seule feuille de styles (thème clair, thème sombre automatique, impression). |
-| `js/01-socle-accueil.js` … `js/13-accueil-plus.js` | Le JavaScript, chargé dans l'ordre des numéros (voir plus bas). |
+| `js/01-socle-accueil.js` … `js/16-entrainement-solo.js` | Le JavaScript, chargé dans l'ordre des numéros (voir plus bas). |
 | `library.json` | Les fiches d'exercices. Protégée par `tests/library.baseline.json`. |
 | `principes-impro.json`, `schemas.json` | Principes du jeu, schémas des fiches. |
+| `solo-mots.json` | Mots des roulettes de l’entraînement solo (brouillon à valider). |
 | `sw.js` | Le mode hors ligne : ouvre la copie déjà sur le téléphone, met à jour en arrière-plan. |
 
 ## Le JavaScript, fichier par fichier
@@ -36,6 +37,9 @@ Les fichiers 01 à 11 sont l'ancien script d'`index.html`, coupé en morceaux qu
 | `11-profils-demarrage.js` | Profils de groupe, jeux écartés, partage, puis démarrage |
 | `12-effets-replis.js` | Masque d'ouverture, confettis, replis (Accueil, Cahier de coach, Groupes) |
 | `13-accueil-plus.js` | Défi du jour complet, mot d'accueil, visite guidée, recherche globale |
+| `14-journal.js` | Journal des séances : « Clore la séance », journal dans l’Historique (D55) |
+| `15-seance-plus.js` | Ajout à la séance depuis la Bibliothèque et la loupe, recherche dans l’ajout à la main, fiche coach (D56) |
+| `16-entrainement-solo.js` | Entraînement solo : roulettes verbe + nom, configurées par `SOLO_ROULETTES` (D57) |
 
 ### Les crochets
 

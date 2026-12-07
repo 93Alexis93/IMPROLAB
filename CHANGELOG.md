@@ -2,6 +2,14 @@
 
 Les changements antérieurs sont décrits dans `DECISIONS.md` (D1 à D47) et `PROGRESS.md`.
 
+## 2026-12-07 — Entraînement solo (branche `entrainement-solo`, non fusionnée, D57)
+### Ajouté
+- Écran « 🎯 Entraînement solo », ouvert depuis le menu « Plus » : deux roulettes tirent un verbe d’action et un nom commun (« Cacher + une baguette »), en grand.
+- Case « Ajouter un verbe d’émotion » (décochée par défaut) : seconde ligne sous le verbe.
+- Cases des catégories de noms : aliments, lieux, animaux, objets (toutes cochées par défaut).
+- Gros bouton « 🎲 Tirer » ; un petit bouton par roulette pour ne relancer qu’elle. Jamais deux fois de suite le même mot.
+- Listes de mots dans `solo-mots.json` (brouillon à valider par Alexis), séparées de `library.json`.
+
 ## 2026-12-06 — Séance plus (branche `claude/gallant-allen-dprhgv` du 24/11, fusionnée dans `main`, D56)
 ### Ajouté
 - « ＋ Ajouter à la séance » sur les fiches de la Bibliothèque et « ＋ Séance » dans la loupe.
