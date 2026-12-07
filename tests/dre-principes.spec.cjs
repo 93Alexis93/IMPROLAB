@@ -15,8 +15,8 @@ async function openPrinciples(page) {
 
 test('données : DRE ajoutée en fin de principes-impro.json, texte identique à la note d’Alexis', () => {
   const coach = require('../principes-impro.json').principes;
-  expect(coach).toHaveLength(14);
-  const p = coach[13];
+  expect(coach).toHaveLength(15);
+  const p = coach.find(x => x.id === 14);
   const note = library.principes_improvisation.find(n => DRE.test(n.titre));
   expect(p.id).toBe(14);
   expect(p.titre).toBe(note.titre);
@@ -114,4 +114,23 @@ test('loupe : reste visible et atteignable après une recherche et un défilemen
   expect(box.height).toBeGreaterThanOrEqual(44);
   await loupe.click();
   await expect(page.locator('#apChercheChamp')).toBeVisible();
+});
+
+// 07/12 : principe « L’enjeu interne et l’enjeu externe », rédigé d’après les mots d’Alexis, à valider.
+test('Principes : carte « L’enjeu interne et l’enjeu externe », niveau Pro, marquée à relire', async ({ page }) => {
+  const p = require('../principes-impro.json').principes.find(x => x.id === 15);
+  expect(p.titre).toBe('L’enjeu interne et l’enjeu externe');
+  expect(p.statut).not.toBe('validé');
+  expect(p.formulation_originale).toContain('météorite');
+  await openApp(page);
+  await openPrinciples(page);
+  const card = page.locator('#principesContent .principle-card', { has: page.locator('.principle-title', { hasText: 'L’enjeu interne et l’enjeu externe' }) });
+  await expect(card).toHaveCount(1);
+  await expect(card.locator('.principle-level')).toHaveText('Pro');
+  await expect(card.locator('.principle-draft')).toHaveCount(1);
+  await expect(card).toContainText('celui que le public préfère');
+  // Aussi trouvée par la recherche des principes.
+  await page.evaluate(() => { tab('principes'); });
+  await page.locator('#principesSearch').fill('enjeu interne');
+  await expect(page.locator('#principesSearchResults')).toContainText('L’enjeu interne et l’enjeu externe');
 });

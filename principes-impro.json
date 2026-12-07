@@ -403,6 +403,26 @@
         }
       ],
       "exemple": "Deux personnages veulent sortir d’une pièce. À chaque tentative, un nouvel obstacle surgit : la porte est fermée à clé, puis la clé casse dans la serrure, puis le voisin bloque le couloir avec son piano. Le public attend le prochain empêchement et rit avant même qu’il arrive."
+    },
+    {
+      "id": 15,
+      "titre": "L’enjeu interne et l’enjeu externe",
+      "statut": "à valider",
+      "niveau_difficulte": "Pro",
+      "couleur": "#805AD5",
+      "formulation_originale": "Quand on fait une impro, pour ne pas rester bloqué sur une situation assez banale, on rajoute un enjeu. L’enjeu peut être externe ou interne. Un enjeu externe, c’est un enjeu qui ne dépend pas des personnages, par exemple une météorite qui arrive et qui écrase tout. Un enjeu interne, c’est un enjeu qui dépend des personnages, par exemple l’un veut annoncer à l’autre qu’il est amoureux de lui, ou l’un veut absolument savoir ce que l’autre a pensé de sa dernière présentation au travail. C’est un joueur qui l’ajoute en cours de jeu quand la scène s’enlise, mais ça peut être les deux. L’enjeu, c’est ce qui donne de l’intérêt à la scène, c’est ce qui permet de ne pas être bloqué. Le game, c’est pour s’amuser pendant la scène. L’enjeu interne, c’est le plus difficile, mais c’est en même temps celui que le public préfère.",
+      "principe": "L’enjeu, c’est ce qui donne de l’intérêt à la scène et l’empêche de tourner en rond dans une situation banale. Il est souvent ajouté par un joueur en cours de jeu, quand la scène s’enlise ; il peut aussi être donné avant. L’enjeu externe ne dépend pas des personnages : un événement fait irruption et les force à réagir. L’enjeu interne vient des personnages eux-mêmes : ce qu’ils veulent, cachent ou n’osent pas dire. L’interne est le plus difficile à jouer, mais c’est celui que le public préfère. À ne pas confondre avec le game : l’enjeu donne de l’intérêt à la scène, le game sert à s’amuser pendant la scène.",
+      "categories_titre": [
+        {
+          "nom": "Scène",
+          "couleur": "#ff7caa"
+        },
+        {
+          "nom": "Construction",
+          "couleur": "#b59aff"
+        }
+      ],
+      "exemple": "Deux collègues attendent l’ascenseur et parlent de la pluie : la scène s’enlise. L’un lâche : « Au fait, tu as pensé quoi de ma présentation ce matin ? » L’autre ne veut pas répondre : c’est un enjeu interne. Si une alarme incendie s’était déclenchée à la place, l’enjeu aurait été externe."
     }
   ]
 }

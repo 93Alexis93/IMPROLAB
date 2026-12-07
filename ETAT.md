@@ -39,7 +39,7 @@ Les fichiers 01 à 11 sont l'ancien script d'`index.html`, coupé en morceaux qu
 | `13-accueil-plus.js` | Défi du jour complet, mot d'accueil, visite guidée, recherche globale |
 | `14-journal.js` | Journal des séances : « Clore la séance », journal dans l’Historique (D55) |
 | `15-seance-plus.js` | Ajout à la séance depuis la Bibliothèque et la loupe, recherche dans l’ajout à la main, fiche coach (D56) |
-| `16-entrainement-solo.js` | Entraînement solo : roulettes verbe + nom, configurées par `SOLO_ROULETTES` (D57) |
+| `16-entrainement-solo.js` | Entraînement solo : roulettes verbe + nom (+ enjeu facultatif), configurées par `SOLO_ROULETTES` (D57, D57-c) |
 
 ### Les crochets
 

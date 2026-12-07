@@ -1,6 +1,6 @@
 {
   "statut": "Brouillon générique rédigé par l’assistant, à relire et valider par Alexis.",
-  "version": 1,
+  "version": 2,
   "listes": {
     "verbes_action": [
       "Cacher",
@@ -168,6 +168,50 @@
       "un appareil photo",
       "une montre",
       "un arrosoir"
+    ],
+    "enjeux_internes": [
+      "Tu veux avouer à l’autre que tu es amoureux de lui.",
+      "Tu veux absolument savoir ce que l’autre a pensé de ta présentation au travail.",
+      "Tu caches un secret que l’autre ne doit surtout pas découvrir.",
+      "Tu dois annoncer une mauvaise nouvelle.",
+      "Tu veux te faire pardonner quelque chose.",
+      "Tu as menti hier et ton mensonge est en train de se voir.",
+      "Tu veux emprunter de l’argent sans oser le demander.",
+      "Tu veux quitter ton travail et tu n’oses pas le dire.",
+      "Tu soupçonnes l’autre de t’avoir trahi.",
+      "Tu veux à tout prix être choisi.",
+      "Tu as peur de décevoir quelqu’un que tu admires.",
+      "Tu veux qu’on reconnaisse enfin ton talent.",
+      "Tu as cassé un objet qui appartient à l’autre.",
+      "Tu veux réconcilier deux amis fâchés.",
+      "Tu dois annoncer que tu déménages très loin.",
+      "Tu as oublié un anniversaire important.",
+      "Tu dois refuser une demande sans blesser l’autre.",
+      "Tu veux savoir si l’autre t’a vraiment pardonné.",
+      "Tu as gagné au loto et personne ne doit le savoir.",
+      "Tu veux que l’autre te dise enfin la vérité."
+    ],
+    "enjeux_externes": [
+      "Une météorite fonce vers la Terre.",
+      "Une coupure de courant plonge tout dans le noir.",
+      "L’eau commence à monter dans la pièce.",
+      "L’alarme incendie se déclenche.",
+      "Un orage éclate et le toit se met à fuir.",
+      "Un animal sauvage entre par la fenêtre.",
+      "La porte se bloque : impossible de sortir.",
+      "Le sol se met à trembler.",
+      "Une tempête de neige coupe toutes les routes.",
+      "Tous les téléphones cessent de fonctionner.",
+      "Une foule envahit soudain les lieux.",
+      "Une odeur de brûlé envahit la pièce.",
+      "Le bâtiment doit être évacué dans cinq minutes.",
+      "La police frappe à la porte.",
+      "Le dernier train part dans deux minutes.",
+      "Un essaim d’abeilles entre dans la pièce.",
+      "L’ascenseur tombe en panne entre deux étages.",
+      "Le chauffage s’emballe : il fait 45 degrés.",
+      "Un camion de déménagement bloque la seule sortie.",
+      "Une sirène retentit dans toute la ville."
     ]
   }
 }

@@ -1,5 +1,5 @@
 /* IMPRO LAB : « Entraînement solo » (D57, 7 décembre 2026).
-   Deux roulettes tirent au hasard un verbe d'action et un nom commun (« Cacher + une baguette »),
+   Deux roulettes (plus une roulette « Enjeu » facultative, D57-c) tirent au hasard un verbe d'action et un nom commun (« Cacher + une baguette »),
    pour improviser seul une courte scène. Écran à part (#solo), ouvert depuis le menu « Plus ».
    Les mots viennent de solo-mots.json (brouillon à valider par Alexis), jamais de library.json.
    Le moteur ne connaît que la liste SOLO_ROULETTES : pour ajouter une roulette, on ajoute une entrée
@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   var doc = document;
-  var FICHIER = 'solo-mots.json?v=20261207';
+  var FICHIER = 'solo-mots.json?v=20261207c';
 
   /* ---------- Configuration des roulettes ---------- */
   // Une roulette = une ou plusieurs lignes. Une ligne tire dans une ou plusieurs listes de solo-mots.json.
@@ -22,6 +22,13 @@
     { id: 'nom', titre: 'Nom commun', lignes: [
       { id: 'nom', listes: ['aliments', 'lieux', 'animaux', 'objets'],
         choix: { legende: 'Catégories de noms', libelles: { aliments: 'Aliments', lieux: 'Lieux', animaux: 'Animaux', objets: 'Objets' } } }
+    ] },
+    // D57-c : l'enjeu (principe « L’enjeu interne et l’enjeu externe »). Facultatif, une phrase entière, préfixée selon sa liste.
+    { id: 'enjeu', titre: 'Enjeu', lignes: [
+      { id: 'enjeu', listes: ['enjeux_internes', 'enjeux_externes'], phrase: true,
+        prefixes: { enjeux_internes: 'Enjeu interne : ', enjeux_externes: 'Enjeu externe : ' },
+        option: { libelle: 'Ajouter un enjeu (interne ou externe)', defaut: false },
+        choix: { legende: 'Types d’enjeu', libelles: { enjeux_internes: 'Interne', enjeux_externes: 'Externe' }, vide: 'Coche au moins un type d’enjeu.' } }
     ] }
   ];
   window.SOLO_ROULETTES = SOLO_ROULETTES;
@@ -43,6 +50,16 @@
 
   /* ---------- Moteur ---------- */
   function ligneActive(l) { return !l.option || !!etat.options[l.id]; }
+  function rouletteVisible(r) { return r.lignes.some(ligneActive); }
+  // Préfixe affiché devant un mot : celui de sa liste (prefixes), sinon celui de la ligne (prefixe).
+  function prefixeDe(l, m) {
+    if (l.prefixes && mots) for (var i = 0; i < l.listes.length; i++) {
+      var n = l.listes[i], liste = mots[n];
+      if (l.prefixes[n] && Array.isArray(liste) && liste.some(function (x) { return typeof x === 'string' && x.trim() === m; })) return l.prefixes[n];
+    }
+    return l.prefixe || '';
+  }
+  function avecPrefixe(l, m) { return m ? prefixeDe(l, m) + m : ''; }
   function listesUtilisees(l) { return l.choix ? l.listes.filter(function (n) { return etat.choix[l.id][n]; }) : l.listes.slice(); }
   function reserve(l) {
     var vus = {}, out = [];
@@ -54,7 +71,7 @@
   }
   // Ce qui empêche une ligne active de tirer : '' si elle peut tirer.
   function probleme(l) {
-    if (l.choix && !listesUtilisees(l).length) return 'Coche au moins une catégorie pour tirer un nom.';
+    if (l.choix && !listesUtilisees(l).length) return l.choix.vide || 'Coche au moins une catégorie pour tirer un nom.';
     if (!reserve(l).length) return 'Aucun mot à tirer : ' + (l.choix ? 'les catégories cochées sont vides' : 'la liste est vide') + ' dans solo-mots.json.';
     return '';
   }
@@ -77,11 +94,11 @@
 
   /* ---------- Affichage ---------- */
   function htmlTirage() {
-    return SOLO_ROULETTES.map(function (r, i) {
+    return SOLO_ROULETTES.filter(rouletteVisible).map(function (r, i) {
       var p = problemeRoulette(r);
       var lignes = r.lignes.filter(ligneActive).map(function (l, k) {
         var v = p ? '' : etat.valeurs[l.id];
-        return '<p class="' + (k ? 'solo-mot-sec' : 'solo-mot') + '" data-ligne="' + esc(l.id) + '">' + esc((l.prefixe || '') + (v || '—')) + '</p>';
+        return '<p class="' + (k || l.phrase ? 'solo-mot-sec' : 'solo-mot') + (l.phrase ? ' solo-phrase' : '') + '" data-ligne="' + esc(l.id) + '">' + esc(v ? avecPrefixe(l, v) : (l.prefixe || '') + '—') + '</p>';
       }).join('');
       return (i ? '<p class="solo-plus" aria-hidden="true">+</p>' : '') +
         // Le bouton de relance sert aussi de titre à la roulette (une ligne de moins : « Tirer » reste visible sur iPhone SE).
@@ -90,9 +107,15 @@
     }).join('');
   }
   function texteTirage() {
-    var morceaux = SOLO_ROULETTES.map(function (r) { var l = r.lignes[0]; return problemeRoulette(r) ? '' : (etat.valeurs[l.id] || ''); }).filter(Boolean);
-    var sec = [];
-    SOLO_ROULETTES.forEach(function (r) { r.lignes.slice(1).forEach(function (l) { if (ligneActive(l) && !problemeRoulette(r) && etat.valeurs[l.id]) sec.push((l.prefixe || '') + etat.valeurs[l.id]); }); });
+    // Les mots principaux (première ligne non facultative) sont reliés par « + », le reste suit en phrases.
+    var morceaux = [], sec = [];
+    SOLO_ROULETTES.forEach(function (r) {
+      if (problemeRoulette(r)) return;
+      r.lignes.forEach(function (l, k) {
+        if (!ligneActive(l) || !etat.valeurs[l.id]) return;
+        if (!k && !l.option) morceaux.push(etat.valeurs[l.id]); else sec.push(avecPrefixe(l, etat.valeurs[l.id]));
+      });
+    });
     return morceaux.join(' + ') + (sec.length ? '. ' + sec.join('. ') : '');
   }
   function htmlReglages() {
@@ -142,7 +165,7 @@
       r.lignes.filter(ligneActive).forEach(function (l) {
         var el = box.querySelector('[data-ligne="' + l.id + '"]');
         var res = reserve(l);
-        if (el && etat.valeurs[l.id] && res.length > 1) bobines.push({ el: el, l: l, res: res, fin: (l.prefixe || '') + etat.valeurs[l.id] });
+        if (el && etat.valeurs[l.id] && res.length > 1) bobines.push({ el: el, l: l, res: res, fin: avecPrefixe(l, etat.valeurs[l.id]) });
       });
     });
     if (!bobines.length) return;
@@ -171,8 +194,8 @@
           return;
         }
         var m;
-        do { m = b.res[Math.floor(Math.random() * b.res.length)]; } while ((b.l.prefixe || '') + m === dernier && b.res.length > 1);
-        dernier = (b.l.prefixe || '') + m;
+        do { m = b.res[Math.floor(Math.random() * b.res.length)]; } while (avecPrefixe(b.l, m) === dernier && b.res.length > 1);
+        dernier = avecPrefixe(b.l, m);
         b.el.textContent = dernier;
         b.el.classList.remove('solo-defile'); void b.el.offsetWidth; b.el.classList.add('solo-defile');
         var t = ecoule / duree; // de 45 ms à 245 ms entre deux mots : la roulette ralentit

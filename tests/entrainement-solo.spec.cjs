@@ -276,3 +276,56 @@ test('« Tirer » et le résultat tiennent dans le premier écran (iPhone 13)', 
   expect(t.y + t.height).toBeLessThanOrEqual(nav.y);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
 });
+
+// D57-c : roulette « Enjeu » facultative (principe « L’enjeu interne et l’enjeu externe »).
+const enjeu = page => page.locator('#solo .solo-roulette[data-roulette="enjeu"] .solo-phrase');
+const INTERNES = L.enjeux_internes.map(x => 'Enjeu interne : ' + x);
+const EXTERNES = L.enjeux_externes.map(x => 'Enjeu externe : ' + x);
+
+test('données : deux listes d’enjeux (internes, externes), 20 phrases chacune, sans doublon', () => {
+  expect(L.enjeux_internes).toHaveLength(20);
+  expect(L.enjeux_externes).toHaveLength(20);
+  expect(L.enjeux_internes.join(' ')).toContain('amoureux');
+  expect(L.enjeux_externes.join(' ')).toContain('météorite');
+});
+
+test('enjeu : absent par défaut, la case l’ajoute avec son type, Interne/Externe filtrent', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await openApp(page);
+  await openSolo(page);
+  await expect(page.locator('#solo .solo-roulette[data-roulette="enjeu"]')).toHaveCount(0);
+  await expect(page.locator('#solo .solo-plus')).toHaveCount(1);
+  await ouvrirReglages(page);
+  await page.locator('#solo [data-option="enjeu"]').check();
+  await expect(enjeu(page)).toHaveCount(1);
+  expect([...INTERNES, ...EXTERNES]).toContain((await enjeu(page).textContent()).trim());
+  // L'annonce garde « verbe + nom », l'enjeu suit en phrase.
+  const annonce = (await page.locator('#solo .solo-annonce').textContent()).trim();
+  expect(annonce).toBe((await verbe(page).textContent()).trim() + ' + ' + (await nom(page).textContent()).trim() + '. ' + (await enjeu(page).textContent()).trim());
+  // Seulement les internes.
+  await page.locator('#solo [data-choix="enjeu"][value="enjeux_externes"]').uncheck();
+  for (let i = 0; i < 8; i++) { await tirerEtAttendre(page); expect(INTERNES).toContain((await enjeu(page).textContent()).trim()); }
+  // Aucun type coché : message clair, « Tirer » bloqué.
+  await page.locator('#solo [data-choix="enjeu"][value="enjeux_internes"]').uncheck();
+  await expect(page.locator('#soloMessage')).toHaveText('Coche au moins un type d’enjeu.');
+  await expect(tirer(page)).toBeDisabled();
+  // Décocher l'enjeu : tout redevient normal.
+  await page.locator('#solo [data-option="enjeu"]').uncheck();
+  await expect(tirer(page)).toBeEnabled();
+  await expect(page.locator('#solo .solo-roulette[data-roulette="enjeu"]')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test('enjeu : la roulette tourne aussi et s’arrête sur une phrase entière, sans débordement', async ({ page }) => {
+  await openApp(page);
+  await openSolo(page);
+  await ouvrirReglages(page);
+  await page.locator('#solo [data-option="enjeu"]').check();
+  await page.getByRole('button', { name: 'Relancer seulement : Enjeu' }).click();
+  await expect(page.locator('#solo .solo-tirage[aria-busy="true"]')).toHaveCount(1);
+  await fin(page);
+  expect([...INTERNES, ...EXTERNES]).toContain((await enjeu(page).textContent()).trim());
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});

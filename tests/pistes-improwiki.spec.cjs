@@ -205,7 +205,7 @@ test('principes : six nouveaux principes avec un lien « Pour aller plus loin »
   await openApp(page);
   await page.evaluate(() => { tab('principes'); openPrincipesView('principesContent'); });
   const root = page.locator('#principesContent');
-  await expect(root.locator('.principle-card')).toHaveCount(14);
+  await expect(root.locator('.principle-card')).toHaveCount(15);
   for (const title of ['Le statut', 'Le blocage', 'Les routines', 'L’arc narratif', 'La tension', 'La présence']) {
     await expect(root.locator('.principle-title', { hasText: title })).toHaveCount(1);
   }
@@ -213,9 +213,9 @@ test('principes : six nouveaux principes avec un lien « Pour aller plus loin »
   await expect(links).toHaveCount(6);
   for (const href of await links.evaluateAll(els => els.map(a => a.href))) expect(href).toMatch(/^https:\/\/improwiki\.com\/fr\/wiki\/[a-z-]+$/);
   expect((await links.first().boundingBox()).height).toBeGreaterThanOrEqual(44);
-  await expect(root.locator('.principle-draft')).toHaveCount(6);
+  await expect(root.locator('.principle-draft')).toHaveCount(7); // + l’enjeu (07/12), à relire
   // Les sept principes validés gardent leur formulation originale.
-  await expect(root.locator('.principle-source:not(.principle-draft)')).toHaveCount(8);
+  await expect(root.locator('.principle-source:not(.principle-draft)')).toHaveCount(9);
   const levels = await root.locator('.principle-level').allTextContents();
   expect(levels).toEqual([...levels].sort((a, b) => ['Débutant', 'Moyen', 'Pro'].indexOf(a) - ['Débutant', 'Moyen', 'Pro'].indexOf(b)));
 });
