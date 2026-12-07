@@ -1312,6 +1312,11 @@ body.rf-plan-vide #seance .journal-close{display:none!important}
 #solo .solo-case{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;cursor:pointer}
 #solo .solo-case input{width:22px;height:22px;margin:0;flex:none}
 #solo .solo-erreur p{margin:0 0 10px}
-#solo .solo-anime .solo-mot,#solo .solo-anime .solo-mot-sec{animation:solo-pop .22s ease-out}
-@keyframes solo-pop{from{opacity:.2;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: reduce){#solo .solo-anime .solo-mot,#solo .solo-anime .solo-mot-sec{animation:none}}
+/* Roulette : chaque mot qui passe glisse de haut en bas, puis le mot tiré s'arrête avec un petit rebond */
+#solo .solo-tourne{opacity:.75;white-space:nowrap;overflow:hidden;max-width:100%}
+#solo .solo-defile{animation:solo-defile .08s linear}
+#solo .solo-arret{animation:solo-arret .25s ease-out}
+@keyframes solo-defile{from{transform:translateY(-45%);opacity:.3}to{transform:none;opacity:.75}}
+@keyframes solo-arret{0%{transform:translateY(-12%)}60%{transform:translateY(4%)}100%{transform:none}}
+#solo .solo-tirage[aria-busy="true"] .solo-roulette{overflow:hidden}
+@media (prefers-reduced-motion: reduce){#solo .solo-defile,#solo .solo-arret{animation:none}#solo .solo-tourne{opacity:1}}

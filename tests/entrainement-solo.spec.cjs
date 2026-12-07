@@ -9,14 +9,21 @@ const MOTS = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'solo-mots.js
 const L = MOTS.listes;
 const NOMS = [...L.aliments, ...L.lieux, ...L.animaux, ...L.objets];
 
+// La roulette tourne environ 1,5 s : on attend qu'elle soit arrêtée avant de lire le tirage.
+async function fin(page) {
+  await expect(page.locator('#solo .solo-tirage, #solo .solo-erreur').first()).toBeVisible();
+  await expect(page.locator('#solo .solo-tirage[aria-busy="true"]')).toHaveCount(0, { timeout: 5000 });
+}
 async function openSolo(page) {
   await openTab(page, 'Entraînement solo');
   await expect(page.locator('#solo')).toBeVisible();
+  await fin(page);
 }
 const verbe = page => page.locator('#solo .solo-roulette[data-roulette="verbe"] .solo-mot');
 const nom = page => page.locator('#solo .solo-roulette[data-roulette="nom"] .solo-mot');
 const emotion = page => page.locator('#solo .solo-roulette[data-roulette="verbe"] .solo-mot-sec');
 const tirer = page => page.locator('#solo .solo-tirer');
+async function tirerEtAttendre(page) { await tirer(page).click(); await fin(page); }
 async function ouvrirReglages(page) { await page.locator('#solo details.solo-reglages').evaluate(d => { d.open = true; }); }
 
 test('données : solo-mots.json est un brouillon séparé, aux tailles demandées, sans doublon', () => {
@@ -48,11 +55,13 @@ test('navigation : « Plus » → Entraînement solo ouvre l’écran avec un pr
 });
 
 test('« Tirer » relance les deux roulettes, sans jamais répéter le mot qui vient de sortir', async ({ page }) => {
+  // 25 tirages : sans animation, pour tester le tirage lui-même (la roulette a ses propres tests plus bas).
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await openApp(page);
   await openSolo(page);
   let v = (await verbe(page).textContent()).trim(), n = (await nom(page).textContent()).trim();
   for (let i = 0; i < 25; i++) {
-    await tirer(page).click();
+    await tirerEtAttendre(page);
     const v2 = (await verbe(page).textContent()).trim(), n2 = (await nom(page).textContent()).trim();
     expect(v2).not.toBe(v);
     expect(n2).not.toBe(n);
@@ -66,10 +75,12 @@ test('le petit bouton ne relance qu’une roulette', async ({ page }) => {
   const n = (await nom(page).textContent()).trim();
   const v = (await verbe(page).textContent()).trim();
   await page.getByRole('button', { name: 'Relancer seulement : Verbe' }).click();
+  await fin(page);
   await expect(verbe(page)).not.toHaveText(v);
   await expect(nom(page)).toHaveText(n);
   const v2 = (await verbe(page).textContent()).trim();
   await page.getByRole('button', { name: 'Relancer seulement : Nom commun' }).click();
+  await fin(page);
   await expect(nom(page)).not.toHaveText(n);
   await expect(verbe(page)).toHaveText(v2);
 });
@@ -80,16 +91,18 @@ test('la case « verbe d’émotion » ajoute une seconde ligne, tirée dans la 
   await ouvrirReglages(page);
   await page.locator('#solo [data-option="emotion"]').check();
   await expect(emotion(page)).toHaveCount(1);
+  await fin(page);
   const e = (await emotion(page).textContent()).replace(/^Émotion : /, '');
   expect(L.verbes_emotion).toContain(e);
   await expect(page.locator('#solo .solo-annonce')).toContainText('Émotion : ' + e);
-  await tirer(page).click();
+  await tirerEtAttendre(page);
   await expect(emotion(page)).not.toHaveText('Émotion : ' + e);
   await page.locator('#solo [data-option="emotion"]').uncheck();
   await expect(emotion(page)).toHaveCount(0);
 });
 
 test('catégories : aucune cochée → message clair et tirage du nom désactivé ; une seule → noms de cette catégorie', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await openApp(page);
   await openSolo(page);
   await ouvrirReglages(page);
@@ -105,7 +118,7 @@ test('catégories : aucune cochée → message clair et tirage du nom désactiv�
   await expect(tirer(page)).toBeEnabled();
   for (let i = 0; i < 15; i++) {
     expect(L.animaux).toContain((await nom(page).textContent()).trim());
-    await tirer(page).click();
+    await tirerEtAttendre(page);
   }
 });
 
@@ -122,6 +135,7 @@ test.describe('fichier de mots indisponible ou incomplet', () => {
     await expect(page.locator('#solo .solo-tirer')).toHaveCount(0);
     refuse = false;
     await page.getByRole('button', { name: '↻ Réessayer' }).click();
+    await fin(page);
     await expect(verbe(page)).toHaveText(new RegExp('^(' + L.verbes_action.join('|') + ')$'));
   });
 
@@ -146,6 +160,7 @@ test.describe('fichier de mots indisponible ou incomplet', () => {
     const n = (await nom(page).textContent()).trim();
     expect(NOMS).toContain(n);
     await page.getByRole('button', { name: 'Relancer seulement : Nom commun' }).click();
+    await fin(page);
     await expect(nom(page)).not.toHaveText(n);
   });
 });
@@ -177,6 +192,7 @@ for (const colorScheme of ['light', 'dark']) {
     await openSolo(page);
     await ouvrirReglages(page);
     await page.locator('#solo [data-option="emotion"]').check();
+    await fin(page);
     for (const b of await page.locator('#solo button, #solo .solo-case').all()) {
       const box = await b.boundingBox();
       expect(box.height, await b.textContent()).toBeGreaterThanOrEqual(44);
@@ -188,16 +204,67 @@ for (const colorScheme of ['light', 'dark']) {
   });
 }
 
-test('animation courte, coupée quand l’iPhone demande moins de mouvements', async ({ page }) => {
+test('roulette : les mots défilent puis s’arrêtent sur le tirage, verbe puis nom, en moins de 2 s', async ({ page }) => {
+  await openApp(page);
+  await openSolo(page);
+  // Relevé des textes affichés pendant le tour, toutes les 30 ms, à partir de l'appui sur « Tirer ».
+  await page.evaluate(() => {
+    window.__vus = { verbe: [], nom: [] }; window.__debut = Date.now();
+    window.__releve = setInterval(() => {
+      const v = document.querySelector('#solo [data-roulette="verbe"] .solo-mot'), n = document.querySelector('#solo [data-roulette="nom"] .solo-mot');
+      if (v) window.__vus.verbe.push([Date.now() - window.__debut, v.textContent]);
+      if (n) window.__vus.nom.push([Date.now() - window.__debut, n.textContent]);
+    }, 30);
+    document.querySelector('#solo .solo-tirer').click();
+  });
+  // Pendant le tour : occupé, boutons en attente, rien d'annoncé.
+  await expect(page.locator('#solo .solo-tirage')).toHaveAttribute('aria-busy', 'true');
+  await expect(tirer(page)).toBeDisabled();
+  await expect(page.locator('#solo .solo-annonce')).toHaveText('');
+  await fin(page);
+  const { vus, duree } = await page.evaluate(() => { clearInterval(window.__releve); return { vus: window.__vus, duree: Date.now() - window.__debut }; });
+  expect(duree).toBeLessThan(2000);
+  const v = (await verbe(page).textContent()).trim(), n = (await nom(page).textContent()).trim();
+  // Plusieurs mots différents sont passés, tous tirés des bonnes listes.
+  expect(new Set(vus.verbe.map(x => x[1])).size).toBeGreaterThan(3);
+  expect(new Set(vus.nom.map(x => x[1])).size).toBeGreaterThan(3);
+  for (const [, m] of vus.verbe) expect(L.verbes_action).toContain(m);
+  for (const [, m] of vus.nom) expect(NOMS).toContain(m);
+  // Le verbe s'arrête avant le nom (dernier instant où chacun montrait encore un autre mot).
+  const arret = (liste, final) => { let t = 0; for (const [ms, m] of liste) if (m !== final) t = ms; return t; };
+  expect(arret(vus.verbe, v)).toBeLessThan(arret(vus.nom, n));
+  // À l'arrêt : boutons rendus, résultat annoncé.
+  await expect(tirer(page)).toBeEnabled();
+  await expect(page.locator('#solo .solo-annonce')).toHaveText(v + ' + ' + n);
+});
+
+test('roulette coupée quand l’iPhone demande moins de mouvements : résultat immédiat', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await openApp(page);
   await openSolo(page);
   await tirer(page).click();
-  const anim = await verbe(page).evaluate(el => ({ nom: getComputedStyle(el).animationName, duree: parseFloat(getComputedStyle(el).animationDuration) }));
-  expect(anim.nom).toBe('solo-pop');
-  expect(anim.duree).toBeLessThanOrEqual(0.3);
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await tirer(page).click();
+  await expect(page.locator('#solo .solo-tirage[aria-busy="true"]')).toHaveCount(0);
+  await expect(tirer(page)).toBeEnabled();
   expect(await verbe(page).evaluate(el => getComputedStyle(el).animationName)).toBe('none');
+  expect(L.verbes_action).toContain((await verbe(page).textContent()).trim());
+});
+
+test('changer une case pendant que la roulette tourne : elle s’arrête net, sans erreur', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await openApp(page);
+  await openSolo(page);
+  await ouvrirReglages(page);
+  await tirer(page).click();
+  await page.locator('#solo [data-option="emotion"]').check();
+  await expect(page.locator('#solo .solo-tirage[aria-busy="true"]')).toHaveCount(0);
+  await expect(tirer(page)).toBeEnabled();
+  const v = (await verbe(page).textContent()).trim();
+  expect(L.verbes_action).toContain(v);
+  // L'ancienne roulette ne reprend pas la main après coup.
+  await page.waitForTimeout(1600);
+  await expect(verbe(page)).toHaveText(v);
+  expect(errors).toEqual([]);
 });
 
 test('« Tirer » et le résultat tiennent dans le premier écran (iPhone 13)', async ({ page }) => {

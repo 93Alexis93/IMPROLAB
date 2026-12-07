@@ -107,7 +107,9 @@
     });
     return out.join('');
   }
+  var jeton = 0; // change à chaque affichage : une roulette en cours sur l'ancien affichage s'arrête d'elle-même
   function rendre(anime) {
+    jeton++;
     var box = $('soloApp'); if (!box) return;
     if (erreur) {
       box.innerHTML = '<div class="card solo-erreur" role="alert"><p>' + esc(erreur) + '</p><button type="button" data-solo="recharger">↻ Réessayer</button></div>';
@@ -122,9 +124,60 @@
       '<p id="soloMessage" class="solo-message" role="alert"' + (problemes.length ? '' : ' hidden') + '>' + esc(problemes[0] || '') + '</p>' +
       '<button type="button" class="btn-primary solo-tirer" data-solo="tirer"' + (problemes.length ? ' disabled' : '') + '>🎲 Tirer</button>' +
       '<details class="card solo-reglages"' + (reglagesOuverts ? ' open' : '') + '><summary>Réglages des roulettes</summary>' + htmlReglages() + '</details>';
-    if (anime) anime.forEach(function (id) {
-      var r = box.querySelector('.solo-roulette[data-roulette="' + id + '"]');
-      if (r) r.classList.add('solo-anime');
+    if (anime && anime.length) tourner(box, anime);
+  }
+
+  /* ---------- Roulette ---------- */
+  // Chaque mot tiré défile comme une roulette, ralentit puis s'arrête sur le mot déjà choisi :
+  // l'animation ne change pas le tirage. Les roulettes s'arrêtent l'une après l'autre (verbe, émotion, nom).
+  // Pendant ce temps (1,5 s au plus), les boutons attendent et le lecteur d'écran n'annonce que le résultat.
+  // Rien ne tourne si l'iPhone demande moins de mouvements.
+  var DUREE_PREMIERE = 900, DECALAGE = 300;
+  function moinsDeMouvement() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  function tourner(box, ids) {
+    if (moinsDeMouvement()) return;
+    var bobines = [];
+    SOLO_ROULETTES.forEach(function (r) {
+      if (ids.indexOf(r.id) < 0) return;
+      r.lignes.filter(ligneActive).forEach(function (l) {
+        var el = box.querySelector('[data-ligne="' + l.id + '"]');
+        var res = reserve(l);
+        if (el && etat.valeurs[l.id] && res.length > 1) bobines.push({ el: el, l: l, res: res, fin: (l.prefixe || '') + etat.valeurs[l.id] });
+      });
+    });
+    if (!bobines.length) return;
+    var monJeton = jeton, restantes = bobines.length;
+    var tirage = box.querySelector('.solo-tirage'), annonce = box.querySelector('.solo-annonce');
+    var texteFinal = annonce ? annonce.textContent : '';
+    var boutons = [].slice.call(box.querySelectorAll('button')).filter(function (b) { return !b.disabled; });
+    if (tirage) tirage.setAttribute('aria-busy', 'true');
+    if (annonce) annonce.textContent = '';
+    boutons.forEach(function (b) { b.disabled = true; });
+    bobines.forEach(function (b, k) {
+      var duree = DUREE_PREMIERE + k * DECALAGE, debut = Date.now(), dernier = b.el.textContent;
+      b.el.classList.add('solo-tourne');
+      (function pas() {
+        if (monJeton !== jeton) return;
+        var ecoule = Date.now() - debut;
+        if (ecoule >= duree) {
+          b.el.textContent = b.fin;
+          b.el.classList.remove('solo-tourne', 'solo-defile');
+          b.el.classList.add('solo-arret');
+          if (--restantes === 0) {
+            if (tirage) tirage.removeAttribute('aria-busy');
+            if (annonce) annonce.textContent = texteFinal;
+            boutons.forEach(function (x) { x.disabled = false; });
+          }
+          return;
+        }
+        var m;
+        do { m = b.res[Math.floor(Math.random() * b.res.length)]; } while ((b.l.prefixe || '') + m === dernier && b.res.length > 1);
+        dernier = (b.l.prefixe || '') + m;
+        b.el.textContent = dernier;
+        b.el.classList.remove('solo-defile'); void b.el.offsetWidth; b.el.classList.add('solo-defile');
+        var t = ecoule / duree; // de 45 ms à 245 ms entre deux mots : la roulette ralentit
+        setTimeout(pas, 45 + 200 * t * t);
+      })();
     });
   }
 
