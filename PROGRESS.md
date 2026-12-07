@@ -301,3 +301,4 @@ Branche `claude/sleepy-lovelace-8weied` depuis `main` (`424eedb`). Entretien ave
 - Tests locaux : `check.cjs` OK (le contrôle « Tutoriel d’accueil absent » passe), `integrity.cjs` OK (120 fiches, `library.json` identique à `main`), `app.spec.cjs` 24/24, `entrainement-solo.spec.cjs` 13/13 (39/39 sur 3 passages), suite complète iPhone-Chromium 225/226 (échec connu « plein écran… paysage »). WebKit non installé ici.
 - Captures iPhone 13 et SE, clair et sombre : « Tirer » visible avec le résultat sans défiler (sur SE, sauf avec la ligne « Émotion »), 0 erreur JavaScript.
 - À valider par Alexis : les listes de mots. À tester sur iPhone : lisibilité de loin, tirages rapides, cases au doigt.
+- 7/12, roulette (D57-b) : `entrainement-solo.spec.cjs` 15/15 (45/45 sur 3 passages), suite complète iPhone-Chromium 227/228 (échec connu « paysage »). Captures en plein tour et à l’arrêt, 0 erreur JavaScript. À juger sur iPhone : vitesse et durée de la roulette.

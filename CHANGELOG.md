@@ -9,6 +9,7 @@ Les changements antérieurs sont décrits dans `DECISIONS.md` (D1 à D47) et `PR
 - Cases des catégories de noms : aliments, lieux, animaux, objets (toutes cochées par défaut).
 - Gros bouton « 🎲 Tirer » ; un petit bouton par roulette pour ne relancer qu’elle. Jamais deux fois de suite le même mot.
 - Listes de mots dans `solo-mots.json` (brouillon à valider par Alexis), séparées de `library.json`.
+- Effet roulette au tirage : les mots défilent puis s’arrêtent, le verbe d’abord, le nom ensuite (1,5 s au plus ; aucun effet si l’iPhone demande moins de mouvements).
 
 ## 2026-12-06 — Séance plus (branche `claude/gallant-allen-dprhgv` du 24/11, fusionnée dans `main`, D56)
 ### Ajouté

@@ -528,3 +528,11 @@ Demande d’une camarade d’impro d’Alexis : s’entraîner seule. Plus petit
 - **Accessibilité** : cibles de 44 px au moins, contraste de 4,5 au moins (mesuré en clair et en sombre, contre la couleur la moins favorable du dégradé des cartes), animation de 0,22 s coupée si l’iPhone demande moins de mouvements, résultat annoncé au lecteur d’écran (« Cacher + une baguette »).
 - **Hors périmètre** (demande) : roulette adjectif, banque de personnages, jeu en ligne.
 - Tests : nouveau `entrainement-solo.spec.cjs` (13 tests). Cache : scripts `?v=20261207`, `styles.css?v=27`, service worker `v82-entrainement-solo` (avec `js/16-entrainement-solo.js` et `solo-mots.json`).
+
+### D57-b. Entraînement solo : la roulette tourne au tirage (7 décembre 2026)
+Alexis, le 7/12 : « que ça fasse une roulette quand ça tire les deux choses ». Même branche `entrainement-solo`.
+- **Effet** : au tirage (« Tirer », « ↻ Verbe », « ↻ Nom commun », et à l’ouverture de l’écran), chaque mot défile, grisé, en ralentissant (de 45 à 245 ms entre deux mots), puis s’arrête avec un petit rebond. Le verbe s’arrête après 0,9 s, la ligne « Émotion » 0,3 s plus tard, le nom encore 0,3 s plus tard (1,5 s au plus). Pendant le tour, les mots restent sur une ligne pour que la page ne saute pas.
+- **Le tirage ne dépend pas de l’animation** : le mot est choisi avant que la roulette tourne, elle s’arrête dessus. Les mots qui défilent viennent des mêmes listes (catégories cochées comprises).
+- **Pendant le tour** : boutons en attente, `aria-busy` sur la zone de tirage, rien d’annoncé au lecteur d’écran ; à l’arrêt, le résultat est annoncé. Changer une case pendant le tour l’arrête net sur le nouveau tirage.
+- **Moins de mouvements** demandé par l’iPhone : pas de roulette, résultat immédiat.
+- Tests : trois tests de roulette (défilement dans les bonnes listes, ordre d’arrêt, durée < 2 s, état pendant le tour ; mouvement réduit ; case changée pendant le tour). Les tests de 15 et 25 tirages passent sans animation : avec la roulette, 25 tirages dépassaient les 30 s permises à un test. Cache : `js/16…?v=20261207b`, `styles.css?v=28`, service worker `v83-solo-roulette`.
