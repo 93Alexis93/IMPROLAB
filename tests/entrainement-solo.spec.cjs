@@ -1,0 +1,211 @@
+'use strict';
+// D57 : « Entraînement solo » — deux roulettes (verbe d'action + nom commun), écran à part ouvert depuis « Plus ».
+const fs = require('node:fs');
+const path = require('node:path');
+const { test, expect } = require('@playwright/test');
+const { openApp, openTab } = require('./helpers.cjs');
+
+const MOTS = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'solo-mots.json'), 'utf8'));
+const L = MOTS.listes;
+const NOMS = [...L.aliments, ...L.lieux, ...L.animaux, ...L.objets];
+
+async function openSolo(page) {
+  await openTab(page, 'Entraînement solo');
+  await expect(page.locator('#solo')).toBeVisible();
+}
+const verbe = page => page.locator('#solo .solo-roulette[data-roulette="verbe"] .solo-mot');
+const nom = page => page.locator('#solo .solo-roulette[data-roulette="nom"] .solo-mot');
+const emotion = page => page.locator('#solo .solo-roulette[data-roulette="verbe"] .solo-mot-sec');
+const tirer = page => page.locator('#solo .solo-tirer');
+async function ouvrirReglages(page) { await page.locator('#solo details.solo-reglages').evaluate(d => { d.open = true; }); }
+
+test('données : solo-mots.json est un brouillon séparé, aux tailles demandées, sans doublon', () => {
+  expect(MOTS.statut).toMatch(/[Bb]rouillon.*Alexis/);
+  expect(L.verbes_action).toHaveLength(40);
+  expect(L.verbes_emotion).toHaveLength(15);
+  for (const c of ['aliments', 'lieux', 'animaux', 'objets']) expect(L[c]).toHaveLength(25);
+  for (const liste of Object.values(L)) expect(new Set(liste).size).toBe(liste.length);
+  // Noms avec leur article, pour lire « Cacher + une baguette ».
+  for (const n of NOMS) expect(n).toMatch(/^(un|une) /);
+});
+
+test('navigation : « Plus » → Entraînement solo ouvre l’écran avec un premier tirage', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await openApp(page);
+  await openSolo(page);
+  await expect(page.locator('main > section:visible')).toHaveCount(1);
+  await expect(verbe(page)).toHaveText(new RegExp('^(' + L.verbes_action.join('|') + ')$'));
+  expect(NOMS).toContain((await nom(page).textContent()).trim());
+  // Résultat annoncé au lecteur d'écran sous la forme « Verbe + nom ».
+  await expect(page.locator('#solo .solo-annonce')).toHaveText((await verbe(page).textContent()) + ' + ' + (await nom(page).textContent()));
+  // Verbe d'émotion désactivé par défaut, les quatre catégories cochées.
+  await expect(emotion(page)).toHaveCount(0);
+  await ouvrirReglages(page);
+  await expect(page.locator('#solo [data-option="emotion"]')).not.toBeChecked();
+  await expect(page.locator('#solo [data-choix="nom"]:checked')).toHaveCount(4);
+  expect(errors).toEqual([]);
+});
+
+test('« Tirer » relance les deux roulettes, sans jamais répéter le mot qui vient de sortir', async ({ page }) => {
+  await openApp(page);
+  await openSolo(page);
+  let v = (await verbe(page).textContent()).trim(), n = (await nom(page).textContent()).trim();
+  for (let i = 0; i < 25; i++) {
+    await tirer(page).click();
+    const v2 = (await verbe(page).textContent()).trim(), n2 = (await nom(page).textContent()).trim();
+    expect(v2).not.toBe(v);
+    expect(n2).not.toBe(n);
+    v = v2; n = n2;
+  }
+});
+
+test('le petit bouton ne relance qu’une roulette', async ({ page }) => {
+  await openApp(page);
+  await openSolo(page);
+  const n = (await nom(page).textContent()).trim();
+  const v = (await verbe(page).textContent()).trim();
+  await page.getByRole('button', { name: 'Relancer seulement : Verbe' }).click();
+  await expect(verbe(page)).not.toHaveText(v);
+  await expect(nom(page)).toHaveText(n);
+  const v2 = (await verbe(page).textContent()).trim();
+  await page.getByRole('button', { name: 'Relancer seulement : Nom commun' }).click();
+  await expect(nom(page)).not.toHaveText(n);
+  await expect(verbe(page)).toHaveText(v2);
+});
+
+test('la case « verbe d’émotion » ajoute une seconde ligne, tirée dans la liste des émotions', async ({ page }) => {
+  await openApp(page);
+  await openSolo(page);
+  await ouvrirReglages(page);
+  await page.locator('#solo [data-option="emotion"]').check();
+  await expect(emotion(page)).toHaveCount(1);
+  const e = (await emotion(page).textContent()).replace(/^Émotion : /, '');
+  expect(L.verbes_emotion).toContain(e);
+  await expect(page.locator('#solo .solo-annonce')).toContainText('Émotion : ' + e);
+  await tirer(page).click();
+  await expect(emotion(page)).not.toHaveText('Émotion : ' + e);
+  await page.locator('#solo [data-option="emotion"]').uncheck();
+  await expect(emotion(page)).toHaveCount(0);
+});
+
+test('catégories : aucune cochée → message clair et tirage du nom désactivé ; une seule → noms de cette catégorie', async ({ page }) => {
+  await openApp(page);
+  await openSolo(page);
+  await ouvrirReglages(page);
+  for (const c of ['aliments', 'lieux', 'animaux', 'objets']) await page.locator(`#solo [data-choix="nom"][value="${c}"]`).uncheck();
+  await expect(page.locator('#soloMessage')).toBeVisible();
+  await expect(page.locator('#soloMessage')).toHaveText('Coche au moins une catégorie pour tirer un nom.');
+  await expect(tirer(page)).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Relancer seulement : Nom commun' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Relancer seulement : Verbe' })).toBeEnabled();
+  await expect(nom(page)).toHaveText('—');
+  await page.locator('#solo [data-choix="nom"][value="animaux"]').check();
+  await expect(page.locator('#soloMessage')).toBeHidden();
+  await expect(tirer(page)).toBeEnabled();
+  for (let i = 0; i < 15; i++) {
+    expect(L.animaux).toContain((await nom(page).textContent()).trim());
+    await tirer(page).click();
+  }
+});
+
+test.describe('fichier de mots indisponible ou incomplet', () => {
+  // Sans service worker, pour que la route remplace vraiment le fichier.
+  test.use({ serviceWorkers: 'block' });
+
+  test('erreur de chargement : message et « Réessayer », qui recharge', async ({ page }) => {
+    let refuse = true;
+    await page.route('**/solo-mots.json*', route => refuse ? route.abort() : route.continue());
+    await openApp(page);
+    await openSolo(page);
+    await expect(page.locator('#solo .solo-erreur')).toContainText('n’ont pas pu être chargés');
+    await expect(page.locator('#solo .solo-tirer')).toHaveCount(0);
+    refuse = false;
+    await page.getByRole('button', { name: '↻ Réessayer' }).click();
+    await expect(verbe(page)).toHaveText(new RegExp('^(' + L.verbes_action.join('|') + ')$'));
+  });
+
+  test('fichier de forme incorrecte : message d’erreur, pas de plantage', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await page.route('**/solo-mots.json*', route => route.fulfill({ contentType: 'application/json', body: '{"mots":[1,2]}' }));
+    await openApp(page);
+    await openSolo(page);
+    await expect(page.locator('#solo .solo-erreur')).toContainText('format inattendu');
+    expect(errors).toEqual([]);
+  });
+
+  test('liste vide : message, « Tirer » désactivé, l’autre roulette reste utilisable', async ({ page }) => {
+    const listes = { ...L, verbes_action: [] };
+    await page.route('**/solo-mots.json*', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ listes }) }));
+    await openApp(page);
+    await openSolo(page);
+    await expect(page.locator('#soloMessage')).toContainText('la liste est vide');
+    await expect(tirer(page)).toBeDisabled();
+    await expect(page.getByRole('button', { name: 'Relancer seulement : Verbe' })).toBeDisabled();
+    const n = (await nom(page).textContent()).trim();
+    expect(NOMS).toContain(n);
+    await page.getByRole('button', { name: 'Relancer seulement : Nom commun' }).click();
+    await expect(nom(page)).not.toHaveText(n);
+  });
+});
+
+// Contraste : texte contre son fond opaque, ou contre la couleur la moins favorable du dégradé de la carte.
+async function contrastes(page) {
+  return page.evaluate(() => {
+    const rgb = s => (s.match(/[\d.]+/g) || []).map(Number);
+    const lum = ([r, g, b]) => { const f = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+    const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+    const fonds = el => {
+      for (let e = el; e; e = e.parentElement) {
+        const s = getComputedStyle(e), c = rgb(s.backgroundColor);
+        if (c.length >= 3 && (c[3] === undefined || c[3] > 0.95)) return [c];
+        const stops = [...s.backgroundImage.matchAll(/rgba?\([^)]*\)/g)].map(m => rgb(m[0]));
+        if (stops.length) return stops;
+      }
+      return [rgb(getComputedStyle(document.documentElement).backgroundColor)];
+    };
+    return [...document.querySelectorAll('#solo .solo-mot, #solo .solo-mot-sec, #solo .solo-plus, #solo .solo-relance, #solo .solo-tirer, #solo .solo-message:not([hidden]), #solo .solo-case, #solo legend, #solo .solo-reglages > summary')]
+      .map(el => ({ el: el.className || el.tagName, min: Math.min(...fonds(el).map(f => ratio(rgb(getComputedStyle(el).color), f))) }));
+  });
+}
+
+for (const colorScheme of ['light', 'dark']) {
+  test(`accessibilité (${colorScheme}) : cibles d’au moins 44 px et contraste d’au moins 4,5`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme });
+    await openApp(page);
+    await openSolo(page);
+    await ouvrirReglages(page);
+    await page.locator('#solo [data-option="emotion"]').check();
+    for (const b of await page.locator('#solo button, #solo .solo-case').all()) {
+      const box = await b.boundingBox();
+      expect(box.height, await b.textContent()).toBeGreaterThanOrEqual(44);
+    }
+    for (const c of await contrastes(page)) expect(c.min, c.el).toBeGreaterThanOrEqual(4.5);
+    // Message d'erreur (aucune catégorie) : même exigence.
+    for (const c of ['aliments', 'lieux', 'animaux', 'objets']) await page.locator(`#solo [data-choix="nom"][value="${c}"]`).uncheck();
+    for (const c of await contrastes(page)) if (c.el === 'solo-message') expect(c.min).toBeGreaterThanOrEqual(4.5);
+  });
+}
+
+test('animation courte, coupée quand l’iPhone demande moins de mouvements', async ({ page }) => {
+  await openApp(page);
+  await openSolo(page);
+  await tirer(page).click();
+  const anim = await verbe(page).evaluate(el => ({ nom: getComputedStyle(el).animationName, duree: parseFloat(getComputedStyle(el).animationDuration) }));
+  expect(anim.nom).toBe('solo-pop');
+  expect(anim.duree).toBeLessThanOrEqual(0.3);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await tirer(page).click();
+  expect(await verbe(page).evaluate(el => getComputedStyle(el).animationName)).toBe('none');
+});
+
+test('« Tirer » et le résultat tiennent dans le premier écran (iPhone 13)', async ({ page }) => {
+  await openApp(page);
+  await openSolo(page);
+  await page.evaluate(() => scrollTo(0, 0));
+  const t = await tirer(page).boundingBox();
+  const nav = await page.locator('nav[aria-label="Navigation principale"]').boundingBox();
+  expect(t.y + t.height).toBeLessThanOrEqual(nav.y);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+});
