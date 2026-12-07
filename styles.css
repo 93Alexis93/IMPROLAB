@@ -1294,3 +1294,24 @@ body.rf-plan-vide #seance .journal-close{display:none!important}
 .journal-note{font-style:italic}
 @media (prefers-color-scheme: dark){.journal-joue .journal-mark{color:#7fd8a6}}
 @media print{.journal-actions,.journal-actions-line,.journal-close{display:none!important}}
+/* D57 — Entraînement solo : deux roulettes, résultat lisible de loin */
+#solo .solo-intro{margin:4px 0 8px}
+#solo .solo-tirage{text-align:center;padding:12px 10px;margin:8px 0}
+#solo .solo-roulette{display:flex;flex-direction:column;align-items:center;gap:4px}
+#solo .solo-mot{margin:0;font-size:clamp(34px,10vw,52px);font-weight:850;line-height:1.1;color:var(--ink,#25231f);overflow-wrap:anywhere}
+#solo .solo-mot-sec{margin:2px 0 0;font-size:clamp(22px,6.5vw,30px);font-weight:750;line-height:1.15;color:var(--accent-text,var(--curtain,#9b303b));overflow-wrap:anywhere}
+#solo .solo-plus{margin:2px 0;font-size:clamp(30px,8vw,40px);font-weight:850;line-height:1;color:var(--accent-text,var(--curtain,#9b303b))}
+#solo .solo-relance{min-height:44px;min-width:44px;margin:0 0 2px;padding:6px 14px;font-size:14px;font-weight:750;letter-spacing:.04em;border-radius:999px}
+#solo .solo-annonce{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#solo .solo-tirer{display:block;width:100%;min-height:58px;margin:8px 0;font-size:24px;font-weight:850;border-radius:14px}
+#solo .solo-tirer:disabled,#solo .solo-relance:disabled{opacity:.55;cursor:not-allowed}
+#solo .solo-message{margin:8px 0;padding:10px 12px;border-radius:10px;border:2px solid var(--curtain,#9b303b);background:var(--paper-raised,#fffdf8);color:var(--accent-text,var(--curtain,#9b303b));font-weight:700}
+#solo .solo-reglages>summary{cursor:pointer;font-weight:750;min-height:44px;display:flex;align-items:center}
+#solo .solo-choix{border:1px solid var(--line,#d9cdbd);border-radius:10px;margin:8px 0;padding:6px 10px}
+#solo .solo-choix legend{font-weight:700;padding:0 4px}
+#solo .solo-case{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;cursor:pointer}
+#solo .solo-case input{width:22px;height:22px;margin:0;flex:none}
+#solo .solo-erreur p{margin:0 0 10px}
+#solo .solo-anime .solo-mot,#solo .solo-anime .solo-mot-sec{animation:solo-pop .22s ease-out}
+@keyframes solo-pop{from{opacity:.2;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){#solo .solo-anime .solo-mot,#solo .solo-anime .solo-mot-sec{animation:none}}
