@@ -74,8 +74,8 @@ assert.equal(manifest.display,'standalone','Manifest : champ « display » doit 
 assert.ok(fs.readFileSync('sw.js','utf8').includes('library.json'),'Service worker : bibliothèque absente du cache');
 assert.ok(fs.existsSync('schemas.json'), 'Schémas pédagogiques absents');
 const schemaData = JSON.parse(fs.readFileSync('schemas.json', 'utf8'));
-assert.equal(Object.keys(schemaData.fiches || {}).length, 13, 'Le premier lot doit contenir 13 schémas');
-const supportedSchemaTypes = new Set(['circle-transmission','circle-duel','circle-direction','diamond-leader','square-pairs','four-zones','two-lines','stage-entries','line-center-pair']);
+assert.equal(Object.keys(schemaData.fiches || {}).length, 14, 'Les schémas : 13 du premier lot, plus 3-23 (positions sur scène)');
+const supportedSchemaTypes = new Set(['circle-transmission','circle-duel','circle-direction','diamond-leader','square-pairs','four-zones','two-lines','stage-entries','line-center-pair','stage-grid-levels']);
 for (const [id, schema] of Object.entries(schemaData.fiches)) {
   assert.ok(lib.exercices.some(exercice => exercice.id === id), `Schéma sans fiche correspondante : ${id}`);
   assert.ok(schema && typeof schema.type === 'string' && supportedSchemaTypes.has(schema.type), `Type de schéma non rendu : ${id} (${schema?.type})`);

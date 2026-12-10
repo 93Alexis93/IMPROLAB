@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "nombre_fiches": 120,
-  "ordre_ids": "5850eded2e9320db46b1a106e502e1eba72e0300b9b47e6703de0c87984f503d",
+  "nombre_fiches": 122,
+  "ordre_ids": "d7efdb91442919f610c2ecd32cad8a1d3ff732bff03fdf9bded20a403364dd0c",
   "fiches": {
     "1-1": {
       "accompagnement_pedagogique": "2d7c38648082989ff2ab414e2d835c0dcd0c6074d7550ffaf7f042606a0e0d4e",
@@ -2624,6 +2624,49 @@
       "statut": "9db0fac96fcc6300ec872796a7d9aaa8804da1bb7f5486cc388c2a5341f913d7",
       "texte_original": "4894112273826c05a470cecd176989330a1811b200cde970815150c48a53dca7",
       "titre": "0ace09867febd8b44393a266c60e01ed5d72250eaae39fbe118c6444419d4d69"
+    },
+    "3-23": {
+      "accompagnement_pedagogique": "49d8c82c32b240669baf27abfac715181d1331ec9a8449574535294278d2da7c",
+      "auteur_consigne_courte": "177a27303de4a59a1caf22a4ad60df303f686341278fd2982bb7a94da0ce7b00",
+      "categories_secondaires": "7801e3d85a5e202f0172eadaa8d90fae5288d9d2177eed7ee97e01652468de9a",
+      "conseils_animation": "24240f770a46c025e83d57a106ed669545464edaf938cf76452d021000b1f7f2",
+      "contact_physique": "79f1ba2382e562a6040f8502548f8c4619d39c307c4f6f253d7fe52838719b30",
+      "duree_minutes": "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5",
+      "effectif_conseille": "d7186175357fdba3a8b736b6f3c8f77f30f772b5564fb67671f849343f47978a",
+      "eligible_generateur": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "id": "bc5798738cd23d4c6e010fc8d73b1f79ccd0cd2fd2e838cef0d9a0ab393c5b06",
+      "niveau": "83c7f12d6d52da902e125eca3be8735db2a36a8227f9ec2024ba31d19389a7b9",
+      "numero_source": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "objectif_pedagogique": "f36c1f1cbb34b972677565f346ebc511f63da2907280d6a73e6b3ed257233ae7",
+      "origine": "47d90db6e52c08a34169d5ef35f260056711c2b73027e38106841920ec5c8643",
+      "qualite_fiche": "c8c4ea63d2730b6e9e0a76fc1735a26a3f3a79b8d3e7ceb8804405ddf2f3f8bc",
+      "regle_clarifiee": "2b21d57271e70cf8775949cd89c30a2edfdc0a30d403ecc958c02948f4e45233",
+      "section": "f0769c5a9bb365fc0b26b9986daa3755c6f8622bb8a10b6b07c5aa5b6479777d",
+      "statut": "9db0fac96fcc6300ec872796a7d9aaa8804da1bb7f5486cc388c2a5341f913d7",
+      "texte_original": "77f72393c0997c0407003a7e91538b19ec1e8fc3366394cee1e602a72c460d9f",
+      "titre": "2bd1fb3a265dcd5b98fbaf299f27b57e4de87c778c363696e874b32f2bbec439",
+      "variantes": "45bf42db1a4b2c56efcae6754c195d9da6fc79371688bb8610b24ad61438d4be"
+    },
+    "3-24": {
+      "accompagnement_pedagogique": "66f8ec31f6d24e6281c1cf29a18a183246531a222d64ede776307153b0f8473e",
+      "auteur_consigne_courte": "177a27303de4a59a1caf22a4ad60df303f686341278fd2982bb7a94da0ce7b00",
+      "categories_secondaires": "2524eea29d980af47c0cf553f777b9b4b0b1ed0354d6dac12da30d40a467827c",
+      "conseils_animation": "b3b5e24a2d8677bf34e3e7da2f3b59d51a3c88d542b2fb703db78b7953bfa3a1",
+      "contact_physique": "79f1ba2382e562a6040f8502548f8c4619d39c307c4f6f253d7fe52838719b30",
+      "duree_minutes": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+      "effectif_conseille": "ceb45bfdace3db0210272c47b185eecd63047f621454ec561e34a0f104435b54",
+      "eligible_generateur": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "id": "ca61f7b137a2540d14641e6e17e531ab23e18b1dee042f26d8fb7853c496836e",
+      "niveau": "f976da3dc6ad5fcad9029b23b2791f39a629811be7e2af1f7fd6660147b3088c",
+      "numero_source": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "objectif_pedagogique": "2e0b35e792eb3aab60319d03dadace08a5544bbd7e1f34bd5c6e23f7fe9783cc",
+      "origine": "47d90db6e52c08a34169d5ef35f260056711c2b73027e38106841920ec5c8643",
+      "qualite_fiche": "c8c4ea63d2730b6e9e0a76fc1735a26a3f3a79b8d3e7ceb8804405ddf2f3f8bc",
+      "regle_clarifiee": "f1b9b424614249cb38590daa620113f31fa9fb720df0c22e248a3ab2f4b02b80",
+      "section": "f0769c5a9bb365fc0b26b9986daa3755c6f8622bb8a10b6b07c5aa5b6479777d",
+      "statut": "9db0fac96fcc6300ec872796a7d9aaa8804da1bb7f5486cc388c2a5341f913d7",
+      "texte_original": "f1b9b424614249cb38590daa620113f31fa9fb720df0c22e248a3ab2f4b02b80",
+      "titre": "62df7f83e9f1d1f511bac8e3ffbac37501eb08208451a57535ebee06b5854052"
     }
   },
   "sections_hors_fiches": {
@@ -2639,6 +2682,6 @@
   "comptages_origine": {
     "creation_improlab": 2,
     "interview_alexis": 4,
-    "notes_personnelles": 114
+    "notes_personnelles": 116
   }
 }

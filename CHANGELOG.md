@@ -2,6 +2,11 @@
 
 Les changements antérieurs sont décrits dans `DECISIONS.md` (D1 à D47) et `PROGRESS.md`.
 
+## 2026-12-10 — Séance du 09/12 avec Tim (D57)
+### Ajouté
+- Fiche 3-23 « Les positions sur scène » (Corps, ★★), avec la variante « Une position à justifier » et un schéma : scène en six cases, orientations N S E O, étages de 1 à −3.
+- Fiche 3-24 « Le lieu à deviner » (Écoute, secondaire Corps).
+
 ## 2026-12-06 — Séance plus (branche `claude/gallant-allen-dprhgv` du 24/11, fusionnée dans `main`, D56)
 ### Ajouté
 - « ＋ Ajouter à la séance » sur les fiches de la Bibliothèque et « ＋ Séance » dans la loupe.

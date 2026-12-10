@@ -75,8 +75,8 @@ test('Bibliothèque : la carte IAO montre « 🔀 Variante : Avec du game » san
   await page.locator('#search').fill('Le jeu des chaises');
   await expect(page.locator('#games .card', { hasText: 'Le jeu des chaises' }).first().locator('.exercise-variant-names')).toHaveCount(0);
   await page.locator('#search').fill('');
-  // 2-9 (IAO) et 2-6 (variante du 02/12).
-  await expect(page.locator('#games .exercise-variant-names')).toHaveCount(2);
+  // 2-9 (IAO), 2-6 (variante du 02/12) et 3-23 (positions sur scène, 09/12).
+  await expect(page.locator('#games .exercise-variant-names')).toHaveCount(3);
 });
 
 test('Principes : la recherche « game » trouve la méthode DRE', async ({ page }) => {

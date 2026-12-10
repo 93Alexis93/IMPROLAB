@@ -2,7 +2,7 @@
 
 Une page pour savoir ce qui existe aujourd'hui et où le trouver. L'historique des choix est dans `DECISIONS.md`, le journal des lots dans `PROGRESS.md`.
 
-Mise à jour : 3 décembre 2026 (D48 à D50).
+Mise à jour : 10 décembre 2026 (D57 : deux fiches et un schéma ajoutés ; le reste est décrit au 3 décembre, D48 à D50).
 
 ## Les fichiers de l'appli
 

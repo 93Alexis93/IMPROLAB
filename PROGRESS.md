@@ -295,3 +295,9 @@ Branche `claude/sleepy-lovelace-8weied` depuis `main` (`424eedb`). Entretien ave
 ### 2026-12-06 : fusion de « Séance plus » dans `main` (D56)
 - Branche `fusion-seance-plus` depuis `main` (`502f658`). Ajout à la séance depuis la Bibliothèque et la loupe, recherche dans l’ajout à la main, fiche coach imprimable ; ajouts placés avant la Clôture.
 - Plus aucune branche du dépôt n’a de contenu hors de `main`, sauf l’archive `backup-avant-audit` (ancien historique, sans ancêtre commun).
+
+### 2026-12-10 : séance du 09/12 avec Tim (D57)
+- Directement dans `main` (`7d2870d`), à la demande d’Alexis. Fiches 3-23 « Les positions sur scène » (avec schéma scène, orientations, étages) et 3-24 « Le lieu à deviner ».
+- Tests locaux : `check.cjs` OK, `integrity.cjs` OK (122 fiches), Playwright iPhone-Chromium 216/217 (échec « plein écran… paysage » de `features.spec.cjs:238`, vérifié identique sur `main` sans ces changements). WebKit non lancé : navigateur absent de cet environnement.
+- Vérifié à l’œil : captures iPhone 13 du schéma en clair, en sombre et en mode impression.
+- À valider par Alexis : durées, niveau de 3-24, nom de la variante, propositions de l’assistant, crédit de Tim.

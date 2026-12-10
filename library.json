@@ -5171,6 +5171,90 @@
       "principes_travailles": [
         "Le game dans le jeu : la méthode DRE"
       ]
+    },
+    {
+      "id": "3-23",
+      "titre": "Les positions sur scène",
+      "section": "Saison 3",
+      "numero_source": null,
+      "texte_original": "La position amène du jeu. Le public donne à chaque comédien une case (A à F) et une orientation (N, S, E, O). On trouve la plateforme à partir de ces positions, puis on peut changer de place et continuer.",
+      "regle_clarifiee": "À trois comédiens, puis à quatre. Le public donne à chaque comédien une case de la scène (de A à F) et une orientation (N, S, E ou O). On trouve la plateforme à partir de ces positions, puis on peut changer de place et continuer la scène.",
+      "statut": "clarifié",
+      "eligible_generateur": true,
+      "duree_minutes": 10,
+      "origine": "notes_personnelles",
+      "objectif_pedagogique": "Corps",
+      "niveau": "★★",
+      "effectif_conseille": "3 comédiens, puis 4",
+      "contact_physique": "aucun",
+      "qualite_fiche": "clarifiée",
+      "conseils_animation": {
+        "consigne_courte": "Chaque comédien reçoit du public une case (A à F) et une orientation (N, S, E, O) : on trouve la plateforme à partir de ces positions, puis on peut changer de place et continuer.",
+        "variante_facile": "Proposé par l’assistant, à relire : commencez à trois et laissez à chacun le temps de prendre sa case et son orientation avant la première réplique.",
+        "variante_difficile": "Même départ, puis le public donne une position à prendre et à justifier (par exemple s’accroupir, bras devant soi). Quand c’est réussi, Tim fait donner la suivante par un spectateur : prénom du comédien puis position, pendant un silence, sans couper la scène.",
+        "points_vigilance": "Proposé par l’assistant, à relire : aux étages −2 et −3 (assis par terre, allongé), vérifier que le sol est dégagé ; on prend la position sans se précipiter.",
+        "statut": "Proposition générique de l’assistant, à valider par Alexis : Alexis n’a pas encore rempli ces champs ; règle et notes originales conservées.",
+        "auteur_variantes": "Assistant d’Alexis"
+      },
+      "categories_secondaires": [
+        "Scène",
+        "Écoute"
+      ],
+      "accompagnement_pedagogique": {
+        "consigne": "Chaque comédien reçoit du public une case (A à F) et une orientation (N, S, E, O) : on trouve la plateforme à partir de ces positions, puis on peut changer de place et continuer.",
+        "variante": "Même départ, puis le public donne une position à prendre et à justifier (par exemple s’accroupir, bras devant soi). Quand c’est réussi, Tim fait donner la suivante par un spectateur : prénom du comédien puis position, pendant un silence, sans couper la scène.",
+        "objectif_prof": "Travailler l’observation, la précision corporelle et la lisibilité des intentions.",
+        "objectif_eleves": "J’apprends à faire comprendre une idée avec mon corps et à observer mon partenaire.",
+        "auteur": "assistant",
+        "statut": "Proposition générique de l’assistant, à valider par Alexis ; règle et notes originales du créateur conservées.",
+        "auteur_variante": "Assistant d’Alexis"
+      },
+      "auteur_consigne_courte": "Assistant d’Alexis",
+      "variantes": [
+        {
+          "nom": "Une position à justifier",
+          "texte_original": "Même départ, puis le public donne une position à prendre et à justifier (par exemple s’accroupir, bras devant soi). Quand c’est réussi, Tim fait donner la suivante par un spectateur : prénom du comédien puis position, pendant un silence, sans couper la scène.",
+          "origine": "notes_personnelles"
+        }
+      ]
+    },
+    {
+      "id": "3-24",
+      "titre": "Le lieu à deviner",
+      "section": "Saison 3",
+      "numero_source": null,
+      "texte_original": "Une personne sort. Les autres jouent un lieu (un marché par exemple). Elle revient et doit le trouver en décrivant ce que chacun fait.",
+      "regle_clarifiee": "Une personne sort. Les autres jouent un lieu (un marché par exemple). Elle revient et doit le trouver en décrivant ce que chacun fait.",
+      "statut": "clarifié",
+      "eligible_generateur": true,
+      "duree_minutes": 8,
+      "origine": "notes_personnelles",
+      "objectif_pedagogique": "Écoute",
+      "niveau": "★",
+      "effectif_conseille": "à évaluer",
+      "contact_physique": "aucun",
+      "qualite_fiche": "clarifiée",
+      "conseils_animation": {
+        "consigne_courte": "Une personne sort. Les autres jouent un lieu (un marché par exemple). Elle revient et doit le trouver en décrivant ce que chacun fait.",
+        "variante_facile": "Proposé par l’assistant, à relire : un lieu très connu, avec des actions bien visibles.",
+        "variante_difficile": "Proposé par l’assistant, à relire : un lieu moins évident, que chacun joue par des actions plus discrètes.",
+        "points_vigilance": "Proposé par l’assistant, à relire : on ne se moque pas d’une mauvaise réponse ; les joueurs ne disent pas le nom du lieu.",
+        "statut": "Proposition générique de l’assistant, à valider par Alexis : Alexis n’a pas encore rempli ces champs ; règle et notes originales conservées.",
+        "auteur_variantes": "Assistant d’Alexis"
+      },
+      "categories_secondaires": [
+        "Corps"
+      ],
+      "accompagnement_pedagogique": {
+        "consigne": "Une personne sort. Les autres jouent un lieu (un marché par exemple). Elle revient et doit le trouver en décrivant ce que chacun fait.",
+        "variante": "Proposé par l’assistant, à relire : un lieu moins évident, que chacun joue par des actions plus discrètes.",
+        "objectif_prof": "Travailler l’observation, la précision corporelle et la lisibilité des intentions.",
+        "objectif_eleves": "J’apprends à faire comprendre une idée avec mon corps et à observer mon partenaire.",
+        "auteur": "assistant",
+        "statut": "Proposition générique de l’assistant, à valider par Alexis ; règle et notes originales du créateur conservées.",
+        "auteur_variante": "Assistant d’Alexis"
+      },
+      "auteur_consigne_courte": "Assistant d’Alexis"
     }
   ],
   "regles_pedagogiques": [

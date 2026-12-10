@@ -53,6 +53,10 @@
     "2-9": {
       "type": "circle-direction",
       "caption": "Une énergie circule dans le cercle avec plusieurs règles de transmission."
+    },
+    "3-23": {
+      "type": "stage-grid-levels",
+      "caption": "Scène en six cases : A, B, C au fond, D, E, F devant, le public en bas. Orientation : N vers le fond, S vers le public, E à droite, O à gauche. Étages : 1 au-dessus de debout, 0 debout, −1 assis sur une chaise ou accroupi, −2 assis par terre, −3 allongé."
     }
   }
 }

@@ -127,6 +127,6 @@ test('contact physique : filtre de la bibliothèque et tous les jeux dans le gé
   await expect(page.locator('#games .card')).toHaveCount(5);
   await expect(page.locator('#games .card').first()).toContainText('Contact léger');
   await page.evaluate(() => { const d = document.querySelector('#filterFold'); if (d) d.open = true; }); await page.selectOption('#contactFilter', 'aucun');
-  // 98 avant la saison 3, plus 3-8 à 3-14 (18 nov.), plus 3-15 à 3-18 (pistes improwiki, 18 nov.), plus 3-19 et 3-20 (25 nov.), plus 3-21 et 3-22 (2 déc.) : toutes sans contact.
-  await expect(page.locator('#games .card')).toHaveCount(113);
+  // 98 avant la saison 3, plus 3-8 à 3-14 (18 nov.), plus 3-15 à 3-18 (pistes improwiki, 18 nov.), plus 3-19 et 3-20 (25 nov.), plus 3-21 et 3-22 (2 déc.), plus 3-23 et 3-24 (9 déc.) : toutes sans contact.
+  await expect(page.locator('#games .card')).toHaveCount(115);
 });

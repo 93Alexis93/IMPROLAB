@@ -305,6 +305,9 @@ nav[aria-label="Navigation principale"]>button[aria-current="page"]{background:v
 .exercise-schema figcaption span{display:block;font-size:.8rem;opacity:.78;margin-top:.3rem}
 @media(max-width:420px){.exercise-schema{grid-template-columns:105px minmax(0,1fr);gap:.7rem}.exercise-schema figcaption{font-size:.82rem}}
 @media print{.exercise-schema{border-color:#777}.exercise-schema figcaption span{opacity:1}}
+.exercise-schema.exercise-schema--wide{grid-template-columns:minmax(0,1fr);gap:.6rem}
+.exercise-schema.exercise-schema--wide svg{max-width:340px}
+@media print{.exercise-schema.exercise-schema--wide{grid-template-columns:minmax(0,1fr)!important;gap:3mm!important}.exercise-schema.exercise-schema--wide svg{max-width:85mm!important}}
 
 /* Les règles globales des labels ne doivent jamais annuler l’attribut hidden. */
 label[hidden], .guided-prep [hidden]{display:none}
