@@ -1,0 +1,25 @@
+/* Maquette « carnet de coach » (revue du 11/12/2026, lot 5). PROPOSITION : ce fichier n'est pas chargé par l'appli.
+   Il est injecté seulement pour les captures de la maquette. Une fois validé par Alexis, il sera intégré à styles.css.
+   Principes : fond papier uni, bordeaux comme seule couleur d'accent, plus de filets arc-en-ciel ni de dégradés,
+   titres en serif, emojis gardés seulement dans la barre du bas (retirés du texte par le script de capture). */
+:root:root{--paper:#f6f1e7;--paper-raised:#fffdf8;--line:#ddd3c4;--ink:#24211d;--ink-soft:#5c554b;--curtain:#8e2b36;
+  --il-surface:var(--paper-raised);--il-surface-bord:var(--line);--il-arc-en-ciel:var(--curtain);--ap-arc:var(--curtain)}
+html{background:var(--paper)!important}
+body::before{background:none!important}
+body>header{background:var(--paper)!important;border-bottom:1px solid var(--line)!important}
+body>header::before{height:2px!important;background:var(--curtain)!important}
+#welcomeScreen{background:var(--paper)!important}
+#welcomeScreen::before{height:3px!important;background:var(--curtain)!important}
+h2,h3{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.01em}
+h2::after{width:36px!important;height:2px!important;border-radius:0!important;background:var(--curtain)!important}
+.home-action{border-image:none!important;border-bottom:1px solid var(--line)!important}
+#cahier .coach-list-card{--il-accent:var(--curtain)!important}
+.dynamic-row{--slider-color:var(--curtain)!important}
+nav[aria-label="Navigation principale"]{background:var(--paper-raised)!important;-webkit-backdrop-filter:none;backdrop-filter:none;border-top:1px solid var(--line)}
+div.card,details.card,.home-principle,.home-action,label.dynamic-row{box-shadow:none!important}
+@media (prefers-color-scheme:dark){
+  :root:root:not([data-theme="light"]){--paper:#1a1815;--paper-raised:#24211d;--line:#3d3830;--ink:#efe8dc;--ink-soft:#c2b8a8;--curtain:#a63a46;--accent-text:#f0a9b1;--stage:#12100e;
+    --il-surface:var(--paper-raised);--il-surface-bord:var(--line)}
+  body::before{background:none!important}
+  .pill,.coach-chip,.coach-count{background:#302c26!important}
+}
