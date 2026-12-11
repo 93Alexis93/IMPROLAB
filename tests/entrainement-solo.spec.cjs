@@ -215,6 +215,11 @@ test('roulette : les mots défilent puis s’arrêtent sur le tirage, verbe puis
       if (v) window.__vus.verbe.push([Date.now() - window.__debut, v.textContent]);
       if (n) window.__vus.nom.push([Date.now() - window.__debut, n.textContent]);
     }, 30);
+    // L'instant d'arrêt est relevé dans la page, quand « aria-busy » disparaît : la mesure ne compte pas
+    // le temps que Playwright met à le constater (2,09 s mesurées ainsi sur la CI pour un tour de 1,2 s).
+    const solo = document.getElementById('solo');
+    window.__arret = null; let parti = false;
+    new MutationObserver((l, o) => { const occupe = !!solo.querySelector('.solo-tirage[aria-busy="true"]'); if (occupe) parti = true; else if (parti && window.__arret === null) { window.__arret = Date.now() - window.__debut; o.disconnect(); } }).observe(solo, { attributes: true, attributeFilter: ['aria-busy'], subtree: true, childList: true });
     document.querySelector('#solo .solo-tirer').click();
   });
   // Pendant le tour : occupé, boutons en attente, rien d'annoncé.
@@ -222,7 +227,8 @@ test('roulette : les mots défilent puis s’arrêtent sur le tirage, verbe puis
   await expect(tirer(page)).toBeDisabled();
   await expect(page.locator('#solo .solo-annonce')).toHaveText('');
   await fin(page);
-  const { vus, duree } = await page.evaluate(() => { clearInterval(window.__releve); return { vus: window.__vus, duree: Date.now() - window.__debut }; });
+  const { vus, duree } = await page.evaluate(() => { clearInterval(window.__releve); return { vus: window.__vus, duree: window.__arret }; });
+  expect(duree).not.toBeNull();
   expect(duree).toBeLessThan(2000);
   const v = (await verbe(page).textContent()).trim(), n = (await nom(page).textContent()).trim();
   // Plusieurs mots différents sont passés, tous tirés des bonnes listes.

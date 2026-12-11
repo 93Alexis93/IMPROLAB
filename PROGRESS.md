@@ -314,3 +314,4 @@ Branche `claude/sleepy-lovelace-8weied` depuis `main` (`424eedb`). Entretien ave
 - Écran solo et fiche 3-23 vérifiés sur iPhone SE et 13 : pas de débordement, 0 erreur JavaScript.
 - À valider par Alexis : listes de mots du solo, carte « enjeu ». À tester sur iPhone : lisibilité de loin, vitesse de la roulette.
 - Plus aucune branche n'a de contenu hors de `main`, sauf l'archive `backup-avant-audit`.
+- CI sur `b1c00e5` : contrôles statiques OK, déploiement GitHub Pages OK, 235 tests passés sur Chromium et sur WebKit (« plein écran… paysage » compris), mais « roulette… en moins de 2 s » en échec sur les deux (2,09 à 2,24 s). Cause : le test comptait aussi le temps que Playwright met à voir la fin du tour (le tour lui-même dure environ 1,2 à 1,45 s). Correction : l'instant d'arrêt est relevé dans la page (MutationObserver sur `aria-busy`), seuil de 2 s inchangé. `entrainement-solo.spec.cjs` 54/54 sur 3 passages en local.
