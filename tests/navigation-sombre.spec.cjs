@@ -38,8 +38,19 @@ for (const [name, width, height] of [['iPhone SE', 375, 667], ['iPhone 13', 390,
     const largeur = await page.evaluate(() => {
       const W = innerWidth;
       const qui = e => (e.id ? '#' + e.id : e.tagName.toLowerCase() + (e.classList.length ? '.' + [...e.classList].join('.') : '')) + (e.parentElement?.id ? ' dans #' + e.parentElement.id : '');
-      const depassent = [...document.querySelectorAll('body *')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.right > W + 1; }).slice(0, 12).map(e => qui(e) + ' → ' + Math.round(e.getBoundingClientRect().right) + ' px');
-      return { ok: document.documentElement.scrollWidth <= W + 1, scrollWidth: document.documentElement.scrollWidth, depassent };
+      const tous = [...document.querySelectorAll('body *')];
+      const depassent = tous.filter(e => { const r = e.getBoundingClientRect(); return (r.width || r.height) && r.right > W + 1; }).slice(0, 12).map(e => qui(e) + ' → ' + Math.round(e.getBoundingClientRect().right) + ' px');
+      // Texte qui sort de sa boîte (la boîte elle-même ne dépasse pas).
+      const textes = [];
+      const it = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let n; (n = it.nextNode()) && textes.length < 8;) {
+        if (!n.textContent.trim()) continue;
+        const rg = document.createRange(); rg.selectNodeContents(n);
+        const r = rg.getBoundingClientRect();
+        if (r.width && r.right > W + 1) textes.push(qui(n.parentElement) + ' « ' + n.textContent.trim().slice(0, 30) + ' » → ' + Math.round(r.right) + ' px');
+      }
+      const contenuTropLarge = tous.filter(e => e.clientWidth && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX === 'visible').slice(0, 8).map(e => qui(e) + ' ' + e.clientWidth + '/' + e.scrollWidth);
+      return { ok: document.documentElement.scrollWidth <= W + 1, scrollWidth: document.documentElement.scrollWidth, depassent, textes, contenuTropLarge };
     });
     expect(largeur.ok, JSON.stringify(largeur)).toBe(true);
   });
