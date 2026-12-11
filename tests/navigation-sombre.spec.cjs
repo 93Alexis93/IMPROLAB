@@ -34,7 +34,14 @@ for (const [name, width, height] of [['iPhone SE', 375, 667], ['iPhone 13', 390,
     await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
     const last = await page.locator('#seance button:visible').last().boundingBox();
     expect(last.y + last.height).toBeLessThanOrEqual(box.y + 1);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    // Pas de défilement horizontal. En cas d'échec, le message nomme les éléments qui dépassent à droite.
+    const largeur = await page.evaluate(() => {
+      const W = innerWidth;
+      const qui = e => (e.id ? '#' + e.id : e.tagName.toLowerCase() + (e.classList.length ? '.' + [...e.classList].join('.') : '')) + (e.parentElement?.id ? ' dans #' + e.parentElement.id : '');
+      const depassent = [...document.querySelectorAll('body *')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.right > W + 1; }).slice(0, 12).map(e => qui(e) + ' → ' + Math.round(e.getBoundingClientRect().right) + ' px');
+      return { ok: document.documentElement.scrollWidth <= W + 1, scrollWidth: document.documentElement.scrollWidth, depassent };
+    });
+    expect(largeur.ok, JSON.stringify(largeur)).toBe(true);
   });
 }
 
