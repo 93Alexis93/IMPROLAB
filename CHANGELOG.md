@@ -4,7 +4,7 @@ Les changements antérieurs sont décrits dans `DECISIONS.md` (D1 à D47) et `PR
 
 ## 2026-12-11 — Revue : navigation, Préparer, Régie (D60)
 ### Modifié
-- Barre du bas : Accueil · Préparer · Bibliothèque · Régie · Plus. « Exercice aléatoire » passe dans « Plus ».
+- Barre du bas : Accueil · Préparer · Bibliothèque · Régie · Plus. « Exercice aléatoire » passe dans « Plus ». Sur petit écran, l'onglet affiche « Biblio » ou se coupe en « Biblio-thèque » plutôt que de déborder.
 - Bibliothèque : bouton « 🎲 Au hasard » en tête (ouvre l'Exercice aléatoire avec un tirage).
 - Loupe : posée dans l'en-tête, elle défile avec lui et ne recouvre plus le texte.
 - Préparer : l'avertissement et l'introduction sont dans « À adapter à ton groupe · comment ça marche ». Groupe, durée et « Générer » visibles sans défiler sur iPhone SE. Fil rouge et réglages fins (installation et clôture comprises) sous « Générer », dans le repli « Groupe et durée ». Avec une séance prête, le repli devient « Préparer une autre séance » et se referme : la séance est en haut.

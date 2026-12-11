@@ -9,10 +9,11 @@ const ECRANS = ['home', 'seance', 'jeux', 'live', 'random', 'groupes', 'historiq
 test('barre du bas : Accueil, Préparer, Bibliothèque, Régie, Plus ; Exercice aléatoire dans « Plus »', async ({ page }) => {
   await openApp(page);
   const items = page.locator(`${NAV} > button, ${NAV} > details > summary`);
-  await expect(items).toHaveText(['Accueil', 'Préparer', 'Bibliothèque', 'Régie', 'Plus'].map(t => new RegExp(t)));
-  await page.locator(`${NAV} > button`, { hasText: 'Bibliothèque' }).click();
+  // « Biblio\u00adthèque » porte une césure conditionnelle : elle se coupe au lieu de déborder si la police est large.
+  await expect(items).toHaveText([/Accueil/, /Préparer/, /Biblio\u00ad?thèque/, /Régie/, /Plus/]);
+  await page.locator(`${NAV} > button[aria-label="Bibliothèque"]`).click();
   await expect(page.locator('#jeux')).toBeVisible();
-  await expect(page.locator(`${NAV} > button`, { hasText: 'Bibliothèque' })).toHaveAttribute('aria-current', 'page');
+  await expect(page.locator(`${NAV} > button[aria-label="Bibliothèque"]`)).toHaveAttribute('aria-current', 'page');
   await expect(page.locator(`${NAV} .more-navigation-menu button`, { hasText: 'Exercice aléatoire' })).toHaveCount(1);
   // Aucun libellé ne déborde de son onglet, même à 320 px de large (premier iPhone SE), où « Bibliothèque » s'affiche « Biblio ».
   for (const w of [320, 375, 390]) {
