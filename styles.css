@@ -1357,6 +1357,7 @@ body.rf-plan-vide #seance .journal-close{display:none!important}
 nav[aria-label="Navigation principale"] .nav-txt-court{display:none}
 /* Le libellé long peut se couper (« Biblio-thèque ») plutôt que déborder, quelle que soit la police. */
 nav[aria-label="Navigation principale"] .nav-txt-long{display:block;max-width:100%;overflow-wrap:anywhere;hyphens:manual}
-#seance .prep-fold .guided-basics>label{min-width:0}
-#seance .prep-fold .guided-basics select{min-width:0}
+/* WebKit donne au menu déroulant la largeur de sa plus longue option : la colonne est bornée pour qu'il s'y adapte. */
+#seance .prep-fold .guided-basics>label{min-width:0;grid-template-columns:minmax(0,1fr)}
+#seance .prep-fold .guided-basics select{min-width:0;max-width:100%}
 @media (max-width:340px){nav[aria-label="Navigation principale"] .nav-txt-long{display:none}nav[aria-label="Navigation principale"] .nav-txt-court{display:inline}}
