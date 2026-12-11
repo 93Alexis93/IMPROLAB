@@ -14,7 +14,7 @@ test('barre du bas : Accueil, Préparer, Bibliothèque, Régie, Plus ; Exercice 
   await expect(page.locator('#jeux')).toBeVisible();
   await expect(page.locator(`${NAV} > button`, { hasText: 'Bibliothèque' })).toHaveAttribute('aria-current', 'page');
   await expect(page.locator(`${NAV} .more-navigation-menu button`, { hasText: 'Exercice aléatoire' })).toHaveCount(1);
-  // Aucun libellé ne déborde de son onglet, même à 320 px de large (premier iPhone SE).
+  // Aucun libellé ne déborde de son onglet, même à 320 px de large (premier iPhone SE), où « Bibliothèque » s'affiche « Biblio ».
   for (const w of [320, 375, 390]) {
     await page.setViewportSize({ width: w, height: 667 });
     const deborde = await page.evaluate(nav => [...document.querySelectorAll(nav + ' > button, ' + nav + ' > details > summary')].filter(x => x.scrollWidth > x.clientWidth + 1).map(x => x.innerText), NAV);

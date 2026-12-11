@@ -1354,4 +1354,5 @@ body.rf-plan-vide #seance .journal-close{display:none!important}
 .live-note-fold>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}
 .live-note-fold .live-note-row{margin-top:4px}
 /* D60 : « Bibliothèque » dans la barre du bas tient dans son onglet jusqu'à 320 px de large. */
-@media (max-width:340px){body nav[aria-label="Navigation principale"]>button[onclick="tab('jeux')"]{font-size:10px!important;letter-spacing:-.3px;padding-left:0!important;padding-right:0!important}}
+nav[aria-label="Navigation principale"] .nav-txt-court{display:none}
+@media (max-width:340px){nav[aria-label="Navigation principale"] .nav-txt-long{display:none}nav[aria-label="Navigation principale"] .nav-txt-court{display:inline}}
