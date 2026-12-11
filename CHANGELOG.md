@@ -2,7 +2,12 @@
 
 Les changements antérieurs sont décrits dans `DECISIONS.md` (D1 à D47) et `PROGRESS.md`.
 
-## 2026-12-07 — Entraînement solo (branche `entrainement-solo`, non fusionnée, D57)
+## 2026-12-10 — Séance du 09/12 avec Tim (D58)
+### Ajouté
+- Fiche 3-23 « Les positions sur scène » (Corps, ★★), avec la variante « Une position à justifier » et un schéma : scène en six cases, orientations N S E O, étages de 1 à −3.
+- Fiche 3-24 « Le lieu à deviner » (Écoute, secondaire Corps).
+
+## 2026-12-07 — Entraînement solo (D57, fusionné dans `main` le 11/12)
 ### Ajouté
 - Écran « 🎯 Entraînement solo », ouvert depuis le menu « Plus » : deux roulettes tirent un verbe d’action et un nom commun (« Cacher + une baguette »), en grand.
 - Case « Ajouter un verbe d’émotion » (décochée par défaut) : seconde ligne sous le verbe.

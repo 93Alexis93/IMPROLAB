@@ -303,3 +303,14 @@ Branche `claude/sleepy-lovelace-8weied` depuis `main` (`424eedb`). Entretien ave
 - À valider par Alexis : les listes de mots. À tester sur iPhone : lisibilité de loin, tirages rapides, cases au doigt.
 - 7/12, roulette (D57-b) : `entrainement-solo.spec.cjs` 15/15 (45/45 sur 3 passages), suite complète iPhone-Chromium 227/228 (échec connu « paysage »). Captures en plein tour et à l’arrêt, 0 erreur JavaScript. À juger sur iPhone : vitesse et durée de la roulette.
 - 7/12, enjeu (D57-c) : carte « L’enjeu interne et l’enjeu externe » (à valider) et roulette « Enjeu » facultative. `check.cjs` OK, `integrity.cjs` OK (120 fiches, `library.json` inchangé), suite complète iPhone-Chromium 231/232 (échec connu « paysage »). Captures non faites (outil bloqué). À juger sur iPhone SE : place de « Tirer » avec l’enjeu coché.
+### 2026-12-10 : séance du 09/12 avec Tim (D58)
+- Directement dans `main` (`7d2870d`), à la demande d’Alexis. Fiches 3-23 « Les positions sur scène » (avec schéma scène, orientations, étages) et 3-24 « Le lieu à deviner ».
+- Tests locaux : `check.cjs` OK, `integrity.cjs` OK (122 fiches), Playwright iPhone-Chromium 216/217 (échec « plein écran… paysage » de `features.spec.cjs:238`, vérifié identique sur `main` sans ces changements). WebKit non lancé : navigateur absent de cet environnement.
+- Vérifié à l’œil : captures iPhone 13 du schéma en clair, en sombre et en mode impression.
+- À valider par Alexis : durées, niveau de 3-24, nom de la variante, propositions de l’assistant, crédit de Tim.
+
+### 2026-12-11 : fusion de l'entraînement solo dans `main` (D59)
+- `check.cjs` OK, `integrity.cjs` OK (122 fiches, `library.json` identique à `main`), suite complète iPhone-Chromium 235/236 (échec connu « plein écran… paysage », propre à Chromium 1.63 ici). WebKit non disponible ici.
+- Écran solo et fiche 3-23 vérifiés sur iPhone SE et 13 : pas de débordement, 0 erreur JavaScript.
+- À valider par Alexis : listes de mots du solo, carte « enjeu ». À tester sur iPhone : lisibilité de loin, vitesse de la roulette.
+- Plus aucune branche n'a de contenu hors de `main`, sauf l'archive `backup-avant-audit`.
