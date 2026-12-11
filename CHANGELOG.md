@@ -2,6 +2,13 @@
 
 Les changements antérieurs sont décrits dans `DECISIONS.md` (D1 à D47) et `PROGRESS.md`.
 
+## 2026-12-11 — « À relire » et passage d'un appareil à l'autre (D61)
+### Ajouté
+- Écran « À relire » (menu « Plus ») : les 22 points rédigés ou rangés par l'assistant et pas encore validés, avec « OK » ou « À corriger » et un champ de correction, un filtre, et « Envoyer mes retours ». Rien n'est modifié dans les données.
+- Sauvegarde : repli « 📲 Passer sur un autre appareil » avec « Envoyer ma sauvegarde ».
+### Modifié
+- Restaurer une sauvegarde montre d'abord ce que contient le fichier à côté de ce qu'il y a sur l'appareil, avec une alerte si l'appareil en a plus. Rien n'est remplacé avant « Remplacer par cette sauvegarde ».
+
 ## 2026-12-11 — Revue : navigation, Préparer, Régie (D60)
 ### Modifié
 - Barre du bas : Accueil · Préparer · Bibliothèque · Régie · Plus. « Exercice aléatoire » passe dans « Plus ». Sur petit écran, l'onglet affiche « Biblio » ou se coupe en « Biblio-thèque » plutôt que de déborder.

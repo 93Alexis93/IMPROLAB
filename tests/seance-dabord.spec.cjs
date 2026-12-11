@@ -1,7 +1,7 @@
 'use strict';
 
 const { test, expect } = require('@playwright/test');
-const { openApp, openSeance, openTab, reloadApp } = require('./helpers.cjs');
+const { openApp, openSeance, openTab, reloadApp, importBackup } = require('./helpers.cjs');
 
 // Chantier « La séance d'abord » (D37) : chrono en haut de la Régie, fiche courte partout,
 // tirage animé, Accueil sans tirage, enregistrement refusé signalé, restauration annulable.
@@ -200,7 +200,7 @@ test('restauration : les données d’avant sont gardées et la restauration s�
   await page.evaluate(() => localStorage.setItem('impro-show-v1', JSON.stringify({ title: 'Avant', items: [] })));
   const backup = { format: 'impro-lab-sauvegarde', version: 1, exportedAt: new Date().toISOString(), data: { 'impro-show-v1': JSON.stringify({ title: 'Restauré', items: [] }) } };
   const reloaded = page.waitForEvent('load');
-  await page.locator('#backupImport').setInputFiles({ name: 'sauvegarde.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(backup)) });
+  await importBackup(page, { name: 'sauvegarde.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(backup)) });
   await reloaded;
   await expect(page.locator('#libraryStatus')).toContainText('exercices', { timeout: 15000 });
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('impro-show-v1')).title)).toBe('Restauré');

@@ -2,7 +2,7 @@
 
 const fs = require('node:fs');
 const { test, expect } = require('@playwright/test');
-const { openApp, openSeance, openTab, waitForReady } = require('./helpers.cjs');
+const { openApp, openSeance, openTab, waitForReady, importBackup } = require('./helpers.cjs');
 
 // Journal des séances (D48) : « Clore la séance », présences, exercices joués ou non,
 // hors plan, Historique (modifier, supprimer), sauvegarde et restauration.
@@ -189,7 +189,7 @@ test('sauvegarde : le journal exporté puis réimporté est restitué à l’ide
 
   await openTab(page, 'Accueil');
   const reloaded = page.waitForEvent('load');
-  await page.locator('#backupImport').setInputFiles(path);
+  await importBackup(page, path);
   await reloaded;
   await waitForReady(page);
   expect(await page.evaluate(k => localStorage.getItem(k), KEY)).toBe(before);

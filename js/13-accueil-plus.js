@@ -36,6 +36,8 @@
     perso: { nom: 'Mes défis', couleur: '#74232d', titres: [] }
   };
   var ORDRE_FAMILLES = ['ecoute', 'corps', 'scene', 'audace', 'animer', 'perso'];
+  // D61 (lot 4) : lecture seule des familles, pour l'écran « À relire ».
+  window.defisFamillesARelire = function () { return ORDRE_FAMILLES.filter(function (k) { return k !== 'perso'; }).map(function (k) { return { cle: k, nom: FAMILLES[k].nom, titres: FAMILLES[k].titres.slice() }; }); };
 
   function lireEtat() {
     var e = null;

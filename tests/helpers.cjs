@@ -86,4 +86,10 @@ async function reloadApp(page, options = {}) {
   await waitForReady(page, options);
 }
 
-module.exports = { openTab, openSeance, openPrep, setDuration, openFineSettings, openApp, reloadApp, libraryCount, originCount, library, waitForReady };
+// D61 : importer une sauvegarde montre d'abord un aperçu ; on valide « Remplacer ».
+async function importBackup(page, files) {
+  await page.locator('#backupImport').setInputFiles(files);
+  await page.getByRole('button', { name: 'Remplacer par cette sauvegarde' }).click();
+}
+
+module.exports = { importBackup, openTab, openSeance, openPrep, setDuration, openFineSettings, openApp, reloadApp, libraryCount, originCount, library, waitForReady };

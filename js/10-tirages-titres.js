@@ -856,6 +856,8 @@ const DRAW_DEFAULTS={
   "Le journal acheté chez le buraliste"
  ]
 };
+// D61 (lot 4) : copie des listes du code avant leur fusion avec le cahier, pour repérer les entrées en double dans « À relire ».
+const DRAW_DEFAULTS_CODE=JSON.parse(JSON.stringify(DRAW_DEFAULTS));
 // Pistes improwiki (nov. 2026) : listes écrites pour IMPRO LAB, sans reprise de texte.
 // Les trois nouvelles catégories sont décochées au départ pour ne pas alourdir « Tout tirer ».
 const DRAW_NEW_OFF=["Genre","Métier","Activité","Routine"];

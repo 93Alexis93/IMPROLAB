@@ -2,7 +2,7 @@
 
 const fs = require('node:fs');
 const { test, expect } = require('@playwright/test');
-const { openApp, openSeance, openTab, waitForReady } = require('./helpers.cjs');
+const { openApp, openSeance, openTab, waitForReady, importBackup } = require('./helpers.cjs');
 
 // Sauvegarde complète, avis 👍/👎, présences, caucus, échauffement express, fiches élèves.
 
@@ -33,7 +33,7 @@ test('sauvegarde complète : un fichier avec toutes les données, puis restaurat
   await expect(page.locator('#backupStatus')).toContainText('Restauration impossible');
 
   const reloaded = page.waitForEvent('load');
-  await page.locator('#backupImport').setInputFiles(path);
+  await importBackup(page, path);
   await reloaded;
   await waitForReady(page);
   await openSeance(page);

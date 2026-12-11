@@ -2,7 +2,7 @@
 
 const fs = require('node:fs');
 const { test, expect } = require('@playwright/test');
-const { openApp, openSeance, openTab, setDuration, waitForReady, reloadApp, openFineSettings } = require('./helpers.cjs');
+const { openApp, openSeance, openTab, setDuration, waitForReady, reloadApp, openFineSettings, importBackup } = require('./helpers.cjs');
 
 // D49 : plans qui tiennent dans la durée réelle (installation, clôture verrouillée, « à sauter si retard »,
 // horaires), déroulé fidèle aux cartes, jeux récents sans doublon, titres sans espaces en trop.
@@ -235,7 +235,7 @@ test('sauvegarde : un aller-retour export/import conserve le plan, ses marques, 
   await waitForReady(page);
   await openTab(page, 'Accueil');
   const reloaded = page.waitForEvent('load');
-  await page.locator('#backupImport').setInputFiles(path);
+  await importBackup(page, path);
   await reloaded;
   await waitForReady(page);
   const after = await snapshot();

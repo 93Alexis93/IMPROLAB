@@ -322,3 +322,8 @@ Branche `claude/sleepy-lovelace-8weied` depuis `main` (`424eedb`). Entretien ave
 - CI : avec ses polices plus larges, « Bibliothèque » débordait de l'onglet à 375 px (Chromium) et élargissait la page (WebKit). Corrigé par une césure conditionnelle (« Biblio-thèque » sur deux lignes si besoin) et « Biblio » sous 340 px. Vérifié en local en forçant une police large : aucun débordement à 320, 375 et 390 px.
 - CI WebKit : la page Préparer dépassait de 3 à 20 px, parce que WebKit donnait au menu déroulant du groupe ou de la durée sa largeur naturelle (192 px) dans une colonne de 172 px. La colonne est maintenant bornée et coupe ce qui dépasse, le contour de focus passe à l'intérieur (cache v91). Le test de la barre du bas nomme désormais les éléments qui élargissent la page quand il échoue.
 - À tester sur iPhone : la barre du bas (place de « Bibliothèque »), Préparer avec et sans séance, la Régie qui se replie au ▶, la loupe en haut de page.
+
+### 2026-12-11 : revue, lots 4 et 6 (D61)
+- Dans `main` directement, à la demande d'Alexis. Écran « À relire » (22 points) et aperçu avant de restaurer une sauvegarde, guide « Passer sur un autre appareil ». Lot 5 : maquette d'abord, en attente de validation.
+- Tests locaux : `check.cjs` OK, `integrity.cjs` OK (122 fiches, `library.json` inchangé), suite iPhone-Chromium 245/246 (échec connu « plein écran… paysage »). Nouveau `lots-d61.spec.cjs` passé 6 fois de suite sans échec. Captures iPhone SE clair et sombre : « À relire », aperçu de restauration ; 0 erreur JavaScript, pas de débordement.
+- À faire par Alexis : remplir « À relire » puis « Envoyer mes retours » ; sur iPhone, tester l'envoi d'une sauvegarde par AirDrop ou Mail et sa restauration sur un autre appareil.
