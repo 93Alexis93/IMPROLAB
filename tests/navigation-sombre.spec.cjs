@@ -50,7 +50,8 @@ for (const [name, width, height] of [['iPhone SE', 375, 667], ['iPhone 13', 390,
         if (r.width && r.right > W + 1) textes.push(qui(n.parentElement) + ' « ' + n.textContent.trim().slice(0, 30) + ' » → ' + Math.round(r.right) + ' px');
       }
       const contenuTropLarge = tous.filter(e => e.clientWidth && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX === 'visible').slice(0, 20).map(e => qui(e) + ' ' + e.clientWidth + '/' + e.scrollWidth);
-      return { ok: document.documentElement.scrollWidth <= W + 1, scrollWidth: document.documentElement.scrollWidth, depassent, textes, contenuTropLarge };
+      const bloc = [...document.querySelectorAll('#seance .guided-basics *')].filter(e => e.offsetParent || e.getClientRects().length).map(e => qui(e) + ' l=' + Math.round(e.getBoundingClientRect().width) + ' s=' + e.scrollWidth);
+      return { ok: document.documentElement.scrollWidth <= W + 1, scrollWidth: document.documentElement.scrollWidth, depassent, textes, contenuTropLarge: [...new Set(contenuTropLarge)], bloc };
     });
     expect(largeur.ok, JSON.stringify(largeur)).toBe(true);
   });
