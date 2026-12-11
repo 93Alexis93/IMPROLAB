@@ -115,13 +115,13 @@
     var nbFaits = e.faits.filter(function (t) { return !!trouver(e, t); }).length;
     var s = serie(e);
     var html = '';
-    html += '<div class="ap-defi-tete"><span class="home-step">🎯 DÉFI DU JOUR</span>' + puce(d.famille) + '</div>';
+    html += '<div class="ap-defi-tete"><span class="home-step">DÉFI DU JOUR</span>' + puce(d.famille) + '</div>';
     html += '<h3>' + esc(d.titre) + '</h3><p>' + esc(d.texte) + '</p>';
     html += '<div class="ap-defi-actions">';
-    html += '<button type="button" class="ap-defi-autre" onclick="apDefiAutre()">🔄 Un autre défi</button>';
-    html += '<button type="button" class="ap-defi-fait' + (fait ? ' ap-fait' : '') + '" aria-pressed="' + fait + '" onclick="apDefiReleve()">' + (fait ? '✅ Relevé !' : '✓ Je l’ai relevé') + '</button>';
+    html += '<button type="button" class="ap-defi-autre" onclick="apDefiAutre()">Un autre défi</button>';
+    html += '<button type="button" class="ap-defi-fait' + (fait ? ' ap-fait' : '') + '" aria-pressed="' + fait + '" onclick="apDefiReleve()">' + (fait ? 'Relevé !' : '✓ Je l’ai relevé') + '</button>';
     html += '</div>';
-    html += '<div class="ap-defi-bilan">' + nbFaits + ' / ' + total + ' défis relevés' + (s > 0 ? ' · <b>🔥 ' + s + ' jour' + (s > 1 ? 's' : '') + ' de suite</b>' : '') +
+    html += '<div class="ap-defi-bilan">' + nbFaits + ' / ' + total + ' défis relevés' + (s > 0 ? ' · <b>' + s + ' jour' + (s > 1 ? 's' : '') + ' de suite</b>' : '') +
       (cur.choisi ? ' · <button type="button" class="ap-lien" onclick="apDefiRetour()">revenir au défi de la date</button>' : '') + '</div>';
     // Réglages repliés : famille, partager, mes défis.
     html += '<details class="ap-defi-plus"' + (box.dataset.apOuvert === '1' ? ' open' : '') + '><summary>Choisir une famille, écrire mon défi</summary>';
@@ -141,7 +141,7 @@
         return '<li><button type="button" class="ap-lien" onclick="apDefiChoisir(' + i + ')">' + esc(p[0]) + '</button><button type="button" class="ap-suppr" aria-label="Retirer le défi ' + esc(p[0]) + '" onclick="apDefiRetirer(' + i + ')">✕</button></li>';
       }).join('') + '</ul>';
     }
-    if (navigator.share) html += '<button type="button" class="ap-partager" onclick="apDefiPartager()">📤 Partager ce défi avec la troupe</button>';
+    if (navigator.share) html += '<button type="button" class="ap-partager" onclick="apDefiPartager()">Partager ce défi avec la troupe</button>';
     html += '</details>';
     box.innerHTML = html;
     box.hidden = false;
@@ -184,7 +184,7 @@
       vibre([12, 40, 18]);
       confettis($('#homeChallenge .ap-defi-fait'));
       if (complet) {
-        var msg = el('div', 'ap-defi-tour', '🎉 Tour complet : tous les défis' + (e.famille ? ' de cette famille' : '') + ' sont relevés ! Le compteur repart à zéro demain.');
+        var msg = el('div', 'ap-defi-tour', 'Tour complet : tous les défis' + (e.famille ? ' de cette famille' : '') + ' sont relevés ! Le compteur repart à zéro demain.');
         var box = doc.getElementById('homeChallenge'); if (box) box.appendChild(msg);
         e.faits = e.faits.filter(function (t) { return !r.some(function (x) { return x.titre === t; }); });
         ecrireEtat(e);
@@ -221,7 +221,7 @@
   };
   window.apDefiPartager = function () {
     var d = defiCourant(lireEtat()).defi; if (!d || !navigator.share) return;
-    navigator.share({ title: 'Défi du jour IMPRO LAB', text: '🎯 Défi du jour : ' + d.titre + '\n' + d.texte }).catch(function () {});
+    navigator.share({ title: 'Défi du jour IMPRO LAB', text: 'Défi du jour : ' + d.titre + '\n' + d.texte }).catch(function () {});
   };
 
   function el(tag, cls, text) { var n = doc.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
@@ -270,15 +270,15 @@
     var html = '<span class="ap-bonjour-date">' + esc(salutation()) + ' · ' + esc(date) + '</span>';
     if (nb > 0) {
       html += '<h3>Ta séance est prête</h3><p>' + nb + ' exercice' + (nb > 1 ? 's' : '') + ' t’attendent. La Régie enchaîne le chrono et les consignes.</p>' +
-        '<div class="ap-bonjour-actions"><button type="button" class="btn-primary" onclick="tab(\'live\')">🎬 Lancer la Régie</button><button type="button" onclick="tab(\'seance\')">🗓 Revoir la séance</button></div>';
+        '<div class="ap-bonjour-actions"><button type="button" class="btn-primary" onclick="tab(\'live\')">Lancer la Régie</button><button type="button" onclick="tab(\'seance\')">Revoir la séance</button></div>';
     } else if (hist.length) {
       var der = hist[0], quand = sur(function () { return new Date(der.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }); }) || '';
       var groupe = typeof der.groupe === 'string' && der.groupe ? ' avec ' + esc(der.groupe) : '';
       html += '<h3>On remet ça ?</h3><p>Dernière séance le ' + esc(quand) + groupe + '. Prépare la suivante en trois étapes.</p>' +
-        '<div class="ap-bonjour-actions"><button type="button" class="btn-primary" onclick="tab(\'seance\')">🗓 Préparer la séance suivante</button><button type="button" onclick="tab(\'historique\')">📜 Historique</button></div>';
+        '<div class="ap-bonjour-actions"><button type="button" class="btn-primary" onclick="tab(\'seance\')">Préparer la séance suivante</button><button type="button" onclick="tab(\'historique\')">Historique</button></div>';
     } else {
       html += '<h3>Par où commencer ?</h3><p>Choisis ton groupe et une durée : IMPRO LAB te propose une séance complète, à adapter.</p>' +
-        '<div class="ap-bonjour-actions"><button type="button" class="btn-primary" onclick="tab(\'seance\')">🗓 Créer ma première séance</button><button type="button" onclick="apVisite()">🧭 Visite guidée</button></div>';
+        '<div class="ap-bonjour-actions"><button type="button" class="btn-primary" onclick="tab(\'seance\')">Créer ma première séance</button><button type="button" onclick="apVisite()">Visite guidée</button></div>';
     }
     box.innerHTML = html;
   }
@@ -303,9 +303,9 @@
      ====================================================================== */
   var ETAPES = [
     { cible: '#apBonjour', titre: 'Ton point de départ', texte: 'Chaque jour, l’Accueil te dit quoi faire : créer, reprendre ou lancer ta séance.' },
-    { cible: '#homeChallenge', titre: 'Un défi par jour', texte: 'Il ne te plaît pas ? « Un autre défi ». Tu l’as fait ? Coche-le et tiens ta série 🔥.' },
+    { cible: '#homeChallenge', titre: 'Un défi par jour', texte: 'Il ne te plaît pas ? « Un autre défi ». Tu l’as fait ? Coche-le et tiens ta série .' },
     { cible: 'nav[aria-label="Navigation principale"] button[onclick="tab(\'seance\')"]', titre: 'Préparer', texte: 'Groupe, durée, envie du jour : une séance complète en trois étapes.' },
-    { cible: 'nav[aria-label="Navigation principale"] button[onclick="tab(\'jeux\')"]', titre: 'Bibliothèque', texte: 'Toutes les fiches : cherche, filtre, ajoute un exercice à ta séance. Pas le temps ? « 🎲 Au hasard ».' },
+    { cible: 'nav[aria-label="Navigation principale"] button[onclick="tab(\'jeux\')"]', titre: 'Bibliothèque', texte: 'Toutes les fiches : cherche, filtre, ajoute un exercice à ta séance. Pas le temps ? « Au hasard ».' },
     { cible: 'nav[aria-label="Navigation principale"] button[onclick="tab(\'live\')"]', titre: 'Régie', texte: 'Pendant la séance : chrono, consignes en grand, tirages au sort.' },
     { cible: '.ap-loupe', titre: 'Tout chercher', texte: 'Un exercice, un principe, un défi : tape un mot, IMPRO LAB trouve.' },
     { cible: 'nav[aria-label="Navigation principale"] .more-navigation > summary', titre: 'Et le reste', texte: 'Exercice aléatoire, joueurs, historique, spectacle, cahier de coach… et cette visite, à revoir quand tu veux.' }
@@ -392,7 +392,7 @@
     var out = doc.getElementById('historyResult'); if (!out) return;
     if (out.querySelector('.card') || out.querySelector('.ap-vide')) return;
     if (!/Aucune séance enregistrée/.test(out.textContent)) return;
-    out.innerHTML = '<div class="ap-vide"><span aria-hidden="true">📜</span><p><b>Aucune séance enregistrée.</b> Après une séance, « Enregistrer » la range ici avec ton carnet : ce qui a marché, ce qu’il faut changer.</p><button type="button" class="btn-primary" onclick="tab(\'seance\')">🗓 Préparer une séance</button></div>';
+    out.innerHTML = '<div class="ap-vide"><p><b>Aucune séance enregistrée.</b> Après une séance, « Enregistrer » la range ici avec ton carnet : ce qui a marché, ce qu’il faut changer.</p><button type="button" class="btn-primary" onclick="tab(\'seance\')">Préparer une séance</button></div>';
   }
   function videJoueurs() {
     // L'aide se place juste après la liste (et non dedans : refonte.js compte les joueurs de #rosterList).
@@ -400,7 +400,7 @@
     var aide = doc.getElementById('apRosterVide');
     if (!aide) {
       aide = el('p', 'ap-vide ap-vide-court'); aide.id = 'apRosterVide';
-      aide.innerHTML = '<span aria-hidden="true">👥</span> Personne pour l’instant. Ajoute tes joueurs un par un, ou colle toute une liste d’un coup : les équipes et les tirages de la Régie s’en serviront.';
+      aide.innerHTML = 'Personne pour l’instant. Ajoute tes joueurs un par un, ou colle toute une liste d’un coup : les équipes et les tirages de la Régie s’en serviront.';
       list.parentNode.insertBefore(aide, list.nextSibling);
     }
     aide.hidden = list.children.length > 0;
@@ -465,16 +465,16 @@
     var jeux = (typeof data !== 'undefined' && Array.isArray(data)) ? data : [];
     var ex = jeux.filter(function (g) { return correspond(mots, (g[0] || '') + ' ' + (g[1] || '') + ' ' + (g[2] || '')); })
       .sort(function (a, b) { return (correspond(mots, b[0]) ? 1 : 0) - (correspond(mots, a[0]) ? 1 : 0); }).slice(0, 8);
-    if (ex.length) groupes.push({ nom: '📚 Exercices', items: ex.map(function (g) { return { titre: typeof displayTitle === 'function' ? displayTitle(g[0]) : g[0], sous: g[1] || '', action: function () { allerExercice(g[0]); }, titreFiche: g[0] }; }) });
+    if (ex.length) groupes.push({ nom: 'Exercices', items: ex.map(function (g) { return { titre: typeof displayTitle === 'function' ? displayTitle(g[0]) : g[0], sous: g[1] || '', action: function () { allerExercice(g[0]); }, titreFiche: g[0] }; }) });
     var pr = (principes || []).filter(function (p) { return correspond(mots, (p.titre || '') + ' ' + (p.formulation_originale || '') + ' ' + (p.principe || '')); }).slice(0, 5);
-    if (pr.length) groupes.push({ nom: '🧭 Principes', items: pr.map(function (p) { return { titre: p.titre, sous: 'Principe', action: function () { allerPrincipe(p.titre); } }; }) });
+    if (pr.length) groupes.push({ nom: 'Principes', items: pr.map(function (p) { return { titre: p.titre, sous: 'Principe', action: function () { allerPrincipe(p.titre); } }; }) });
     var conseils = (typeof IMPRO_ADVICE !== 'undefined' && Array.isArray(IMPRO_ADVICE)) ? IMPRO_ADVICE : [];
     var co = conseils.filter(function (a) { return correspond(mots, (a.title || '') + ' ' + (a.body || '')); }).slice(0, 5);
-    if (co.length) groupes.push({ nom: '💡 Conseils', items: co.map(function (a) { return { titre: a.title, sous: a.level || 'Conseil', action: function () { allerPrincipe(a.title); } }; }) });
+    if (co.length) groupes.push({ nom: 'Conseils', items: co.map(function (a) { return { titre: a.title, sous: a.level || 'Conseil', action: function () { allerPrincipe(a.title); } }; }) });
     var e = lireEtat();
     var df = tousLesDefis(e).filter(function (d) { return correspond(mots, d.titre + ' ' + d.texte); })
       .sort(function (a, b) { return (correspond(mots, b.titre) ? 1 : 0) - (correspond(mots, a.titre) ? 1 : 0); }).slice(0, 5);
-    if (df.length) groupes.push({ nom: '🎯 Défis', items: df.map(function (d) { return { titre: d.titre, sous: (FAMILLES[d.famille] || {}).nom || 'Défi', action: function () { var s = lireEtat(); s.jour = jourLocal(); s.choix = d.titre; ecrireEtat(s); fermerRecherche(); tab('home'); rendreDefi(true); if (window.homeCardOpen) homeCardOpen('homeChallenge'); var b = doc.getElementById('homeChallenge'); if (b) b.scrollIntoView({ block: 'center' }); } }; }) });
+    if (df.length) groupes.push({ nom: 'Défis', items: df.map(function (d) { return { titre: d.titre, sous: (FAMILLES[d.famille] || {}).nom || 'Défi', action: function () { var s = lireEtat(); s.jour = jourLocal(); s.choix = d.titre; ecrireEtat(s); fermerRecherche(); tab('home'); rendreDefi(true); if (window.homeCardOpen) homeCardOpen('homeChallenge'); var b = doc.getElementById('homeChallenge'); if (b) b.scrollIntoView({ block: 'center' }); } }; }) });
     if (!groupes.length) { out.innerHTML = '<p class="ap-cherche-aide">Rien trouvé pour « ' + esc(q.trim()) + ' ». Essaie un mot plus court.</p>'; return; }
     out.innerHTML = '<p id="apChercheAjout" class="ap-cherche-msg" aria-live="polite"></p>';
     groupes.forEach(function (g) {

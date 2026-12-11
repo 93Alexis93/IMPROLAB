@@ -32,7 +32,7 @@ test('générateur, édition, historique et mode animateur',async ({page})=>{
  const moved=await page.locator('#plan>.card:not(.plan-closing) h3').allTextContents();
  expect(moved[1]).toBe(before[0]);
  const beforeReplace=await page.locator('#plan>.card:not(.plan-closing) h3').nth(0).textContent();
- await page.locator('#plan>.card:not(.session-objective):not(.plan-closing)').first().getByRole('button',{name:'🔄 Remplacer'}).click();
+ await page.locator('#plan>.card:not(.session-objective):not(.plan-closing)').first().getByRole('button',{name:'Remplacer'}).click();
  const afterReplace=await page.locator('#plan>.card:not(.plan-closing) h3').nth(0).textContent();
  expect(afterReplace).not.toBe(beforeReplace);
  await page.getByRole('button',{name:'Enregistrer'}).click();

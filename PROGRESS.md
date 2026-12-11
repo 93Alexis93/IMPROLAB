@@ -327,3 +327,9 @@ Branche `claude/sleepy-lovelace-8weied` depuis `main` (`424eedb`). Entretien ave
 - Dans `main` directement, à la demande d'Alexis. Écran « À relire » (22 points) et aperçu avant de restaurer une sauvegarde, guide « Passer sur un autre appareil ». Lot 5 : maquette d'abord, en attente de validation.
 - Tests locaux : `check.cjs` OK, `integrity.cjs` OK (122 fiches, `library.json` inchangé), suite iPhone-Chromium 245/246 (échec connu « plein écran… paysage »). Nouveau `lots-d61.spec.cjs` passé 6 fois de suite sans échec. Captures iPhone SE clair et sombre : « À relire », aperçu de restauration ; 0 erreur JavaScript, pas de débordement.
 - À faire par Alexis : remplir « À relire » puis « Envoyer mes retours » ; sur iPhone, tester l'envoi d'une sauvegarde par AirDrop ou Mail et sa restauration sur un autre appareil.
+
+### 2026-12-11 : identité « carnet de coach » (D62)
+- Dans `main` directement, après validation de la maquette par Alexis. Couche « carnet » en fin de `styles.css`, emojis décoratifs retirés du texte (barre du bas et menu « Plus » gardés).
+- Tests locaux : `check.cjs` OK, `integrity.cjs` OK (`library.json` inchangé), suite iPhone-Chromium 245/246 (échec connu « plein écran… paysage », propre à l'environnement local). Tour des 13 écrans sur iPhone SE, clair et sombre : 0 erreur JavaScript, aucun débordement, aucun bouton vide.
+- CI de `277acdc` (lots 4 et 6) : tout vert (246/246 Chromium et WebKit). Test « plein écran » fiabilisé après un échec aléatoire sur `c2d3601`.
+- À voir sur iPhone : le rendu général en clair et en sombre, la lisibilité des boutons sans emojis.

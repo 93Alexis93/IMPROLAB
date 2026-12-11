@@ -56,7 +56,7 @@ test('fiche courte en séance : titre, durée, aussi appelé ; le reste se déro
   expect((await more.boundingBox()).height).toBeLessThan(60);
   expect((await more.locator(':scope>summary').boundingBox()).height).toBeGreaterThanOrEqual(44);
   await more.locator(':scope>summary').click();
-  for (const label of ['🎓 Consigne', '🔀 Variante', '🎯 Objectif du prof', '📝 Mes notes']) await expect(more.locator('summary', { hasText: label })).toBeVisible();
+  for (const label of ['Consigne', 'Variante', 'Objectif du prof', 'Mes notes']) await expect(more.locator('summary', { hasText: label })).toBeVisible();
   // Changer d'écran referme tout.
   await openTab(page, 'Accueil');
   await openTab(page, 'Préparer');
@@ -69,7 +69,7 @@ test('remplacer un exercice garde une seule fiche repliée, sans ancien schéma'
   await generated(page);
   const card = page.locator('#plan>.card[data-stage-index]').first();
   const before = (await card.locator(':scope>h3').textContent()).trim();
-  await card.getByRole('button', { name: '🔄 Remplacer' }).click();
+  await card.getByRole('button', { name: 'Remplacer' }).click();
   await expect(card.locator(':scope>h3')).not.toHaveText(before);
   await expect(card.locator('details.fiche-more')).toHaveCount(1);
   expect(await card.locator('figure.exercise-schema').count()).toBeLessThanOrEqual(1);
@@ -98,7 +98,7 @@ test('régie : la consigne courte reste visible, le reste dans « Voir la fiche 
   await expect(page.locator('#liveCoachPanel .fiche-consigne')).toBeVisible();
   await expect(page.locator('#liveCoachPanel .fiche-consigne')).toContainText('Consigne :');
   await expect(page.locator('#liveCoachPanel details.fiche-more')).not.toHaveAttribute('open', '');
-  await expect(page.locator('#liveCoachPanel details.fiche-more summary', { hasText: '🎓 Consigne' })).toHaveCount(0);
+  await expect(page.locator('#liveCoachPanel details.fiche-more summary', { hasText: 'Consigne' })).toHaveCount(0);
 });
 
 test('bibliothèque : fiches courtes, 20 à la fois, « Voir plus », la recherche repart de 20', async ({ page }) => {
@@ -120,7 +120,7 @@ test('bibliothèque : fiches courtes, 20 à la fois, « Voir plus », la recherc
 test('exercice aléatoire : les titres défilent puis s’arrêtent sur le jeu tiré', async ({ page }) => {
   await openApp(page);
   await openTab(page, 'Exercice aléatoire');
-  await page.getByRole('button', { name: '🎲 Tirer un exercice' }).click();
+  await page.getByRole('button', { name: 'Tirer un exercice' }).click();
   await expect(page.locator('#randomExerciseResult .reel-window')).toBeVisible();
   await expect(page.locator('#randomExerciseUse')).toBeHidden();
   const picked = await page.evaluate(() => displayTitle(randomExerciseCurrent[0]));

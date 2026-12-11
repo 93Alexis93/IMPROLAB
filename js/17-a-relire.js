@@ -91,7 +91,7 @@
       }).join('') + '</section>';
     });
     if (!vus) html += '<p class="empty-state">' + (filtre === 'corriger' ? 'Rien marqué « À corriger ».' : 'Tout est relu. Envoie-moi tes retours.') + '</p>';
-    html += '<div class="relire-envoi"><button type="button" class="btn-primary" data-envoyer>📤 Envoyer mes retours</button><p id="relireStatut" class="muted" aria-live="polite"></p><textarea id="relireTexte" class="relire-texte" rows="8" readonly hidden aria-label="Tes retours, à copier"></textarea></div>';
+    html += '<div class="relire-envoi"><button type="button" class="btn-primary" data-envoyer>Envoyer mes retours</button><p id="relireStatut" class="muted" aria-live="polite"></p><textarea id="relireTexte" class="relire-texte" rows="8" readonly hidden aria-label="Tes retours, à copier"></textarea></div>';
     root.innerHTML = html;
   }
 

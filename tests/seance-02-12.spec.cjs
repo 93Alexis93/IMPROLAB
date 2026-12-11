@@ -77,13 +77,13 @@ test('Bibliothèque et séance : 2-6 montre la variante « Avec du game »', asy
   await openTab(page, 'Bibliothèque');
   await page.locator('#search').fill('Qu’est-ce que tu fais');
   const card = page.locator('#games .card', { hasText: MIME }).first();
-  await expect(card.locator('.exercise-variant-names')).toHaveText('🔀 Variante : Avec du game');
+  await expect(card.locator('.exercise-variant-names')).toHaveText('Variante : Avec du game');
   await card.locator('details.fiche-more > summary').click();
   await expect(card.locator('.exercise-variant')).toContainText('Variante « Avec du game » :');
   await expect(card.locator('.exercise-variant')).toContainText('cirer ses échasses');
   await openSeance(page);
   const html = await page.evaluate(t => coachDetailsHtml(t), MIME);
-  expect(html).toContain('🔀 Variante « Avec du game »');
+  expect(html).toContain('Variante « Avec du game »');
   expect(html).toContain('cirer ses échasses');
 });
 
@@ -116,9 +116,9 @@ test('astuces : visibles dans la fiche de 3-21 (Bibliothèque et séance), absen
   await expect(other.locator('.exercise-tips')).toHaveCount(0);
   await openSeance(page);
   const html = await page.evaluate(() => coachDetailsHtml('L’un joue tous les personnages'));
-  expect(html).toContain('💡 Astuces');
+  expect(html).toContain('Astuces');
   expect(html).toContain('une voix particulière');
-  expect(await page.evaluate(() => coachDetailsHtml('Du game dans une impro'))).not.toContain('💡 Astuces');
+  expect(await page.evaluate(() => coachDetailsHtml('Du game dans une impro'))).not.toContain('Astuces');
 });
 
 test('principe : 3-22 apparaît sous la méthode DRE et dans le filtre « Principe »', async ({ page }) => {

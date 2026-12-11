@@ -5,7 +5,7 @@ const { openApp, openSeance, reloadApp } = require('./helpers.cjs');
 
 // Phase autonome de novembre : tirage repliable, échauffement, jeu seul en Régie, soirée, mes notes, fiche élève.
 
-test('échauffement : ↺ garde le jeu, 🔄 en tire un autre, jamais « Impro libre »', async ({ page }) => {
+test('échauffement : ↺ garde le jeu, en tire un autre, jamais « Impro libre »', async ({ page }) => {
   await openApp(page);
   await page.getByRole('button', { name: /J’ai 5 minutes/ }).click();
   await expect(page.locator('#stageView')).toBeVisible();

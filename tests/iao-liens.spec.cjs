@@ -43,7 +43,7 @@ test('séance : la fiche complète de 2-9 propose la variante « Avec du game »
   await openApp(page);
   await openSeance(page);
   const html = await page.evaluate(t => coachDetailsHtml(t), IAO);
-  expect(html).toContain('🔀 Variante « Avec du game »');
+  expect(html).toContain('Variante « Avec du game »');
   expect(html).toContain('canne à pêche');
   const none = await page.evaluate(() => coachDetailsHtml('Le jeu des chaises'));
   expect(none).not.toContain('Variante « ');

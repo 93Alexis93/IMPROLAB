@@ -20,10 +20,10 @@ test('mode Coach accessible dans chaque exercice de la séance',async({page})=>{
  for(let i=0;i<5;i++){
   const card=cards.nth(i);
   // Depuis le 22/10 (259c718), le mode Coach est affiché en volets repliables.
-  for(const label of ['🎓 Consigne','🔀 Variante','🎯 Objectif du prof','🌱 Objectif des élèves','📖 Explication complète du jeu'])await expect(card.locator('details.coach-quick > summary').filter({hasText:new RegExp('^\\s*'+label+'\\s*$')})).toHaveCount(1); // libellé exact : la variante nommée de 2-9 (D47) a son propre volet
+  for(const label of ['Consigne','Variante','Objectif du prof','Objectif des élèves','Explication complète du jeu'])await expect(card.locator('details.coach-quick > summary').filter({hasText:new RegExp('^\\s*'+label+'\\s*$')})).toHaveCount(1); // libellé exact : la variante nommée de 2-9 (D47) a son propre volet
   // Depuis D36, tout le détail est dans le repli « Voir la fiche complète ».
   await card.locator('details.fiche-more>summary').click();
-  const consigne=card.locator('details.coach-quick',{has:page.locator('summary',{hasText:'🎓 Consigne'})});
+  const consigne=card.locator('details.coach-quick',{has:page.locator('summary',{hasText:'Consigne'})});
   await consigne.locator('summary').click();
   await expect(consigne).toHaveAttribute('open','');
  }
@@ -209,7 +209,7 @@ test('remplacement : admissibilité, catégorie, étape et anti-doublon',async({
    const before=await card.locator('h3').textContent();
    const stage=await card.getAttribute('data-stage-index');
    const category=await card.getAttribute('data-category');
-   await card.getByRole('button',{name:'🔄 Remplacer'}).click();
+   await card.getByRole('button',{name:'Remplacer'}).click();
    const title=(await card.locator('h3').textContent()).trim();
    expect(title).not.toBe(before);
    await expect(card.locator('.coach-attribution')).toHaveCount(1);
@@ -239,25 +239,25 @@ test('remplacement : admissibilité, catégorie, étape et anti-doublon',async({
  await page.getByRole('button',{name:/Ajouter/}).click();
  const manualCard=page.locator('#plan>.card:not(.session-objective):not(.plan-closing)').last();
  const manualTitle=await manualCard.locator('h3').textContent();
- await manualCard.getByRole('button',{name:'🔄 Remplacer'}).click();
+ await manualCard.getByRole('button',{name:'Remplacer'}).click();
  expect((await manualCard.locator('h3').textContent()).trim()).not.toBe(manualTitle.trim());
  await reloadApp(page);
  await openSeance(page);
- await page.locator('#plan>.card:not(.session-objective):not(.plan-closing)').first().getByRole('button',{name:'🔄 Remplacer'}).click();
+ await page.locator('#plan>.card:not(.session-objective):not(.plan-closing)').first().getByRole('button',{name:'Remplacer'}).click();
  page.once('dialog',dialog=>dialog.accept());
  await page.getByRole('button',{name:'Enregistrer la séance',exact:true}).click();
  await openTab(page,'Historique');
  await page.getByRole('button',{name:'Réutiliser'}).click();
- await page.locator('#plan>.card:not(.session-objective):not(.plan-closing)').first().getByRole('button',{name:'🔄 Remplacer'}).click();
+ await page.locator('#plan>.card:not(.session-objective):not(.plan-closing)').first().getByRole('button',{name:'Remplacer'}).click();
  await expect(page.locator('#plan>.card:not(.plan-closing) h3').first()).toBeVisible();
  const legacyHtml='<div class="card"><small>8 min</small><h3>Exercice ancien</h3><p>Ancienne règle de test suffisamment longue pour l’import.</p></div>';
  const legacyPayload=JSON.stringify({format:'impro-lab-session',version:1,html:legacyHtml});
  await page.locator('#importSession').setInputFiles({name:'legacy.json',mimeType:'application/json',buffer:Buffer.from(legacyPayload)});
  await expect(page.locator('#plan>.card:not(.plan-closing) h3')).toHaveText('Exercice ancien');
- await page.locator('#plan>.card:not(.session-objective):not(.plan-closing)').first().getByRole('button',{name:'🔄 Remplacer'}).click();
+ await page.locator('#plan>.card:not(.session-objective):not(.plan-closing)').first().getByRole('button',{name:'Remplacer'}).click();
  await expect(page.locator('#plan>.card:not(.plan-closing) h3').first()).not.toHaveText('Exercice ancien');
  await page.evaluate(()=>{for(const g of data)g[6]=false});
- await page.locator('#plan>.card:not(.session-objective):not(.plan-closing)').first().getByRole('button',{name:'🔄 Remplacer'}).click();
+ await page.locator('#plan>.card:not(.session-objective):not(.plan-closing)').first().getByRole('button',{name:'Remplacer'}).click();
  await expect(page.locator('#planSummary')).toContainText('Aucun autre jeu admissible disponible');
  expect(runtimeErrors,'aucune erreur console ni exception JavaScript pendant les remplacements, imports et historique').toEqual([]);
 });

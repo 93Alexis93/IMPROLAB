@@ -22,7 +22,7 @@ test('barre du bas : Accueil, Préparer, Bibliothèque, Régie, Plus ; Exercice 
     expect(deborde, w + ' px').toEqual([]);
   }
   // « Au hasard » en tête de la Bibliothèque : ouvre l'Exercice aléatoire avec un tirage fait.
-  const hasard = page.getByRole('button', { name: '🎲 Au hasard' });
+  const hasard = page.getByRole('button', { name: 'Au hasard' });
   expect((await hasard.boundingBox()).height).toBeGreaterThanOrEqual(44);
   await hasard.click();
   await expect(page.locator('#random')).toBeVisible();

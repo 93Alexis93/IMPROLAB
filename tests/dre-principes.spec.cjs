@@ -49,7 +49,7 @@ test('Principes : le bouton du haut ouvre les notes personnelles, les plus réce
   await openPrinciples(page);
   const n = library.principes_improvisation.length;
   const button = page.locator('#principesContent .principes-notes-jump');
-  await expect(button).toHaveText(`📝 Mes notes personnelles (${n})`);
+  await expect(button).toHaveText(`Mes notes personnelles (${n})`);
   const box = await button.boundingBox();
   expect(box.height).toBeGreaterThanOrEqual(44);
   const firstCard = await page.locator('#principesContent .principle-card').first().boundingBox();
@@ -64,14 +64,14 @@ test('Principes : le bouton du haut ouvre les notes personnelles, les plus réce
   await expect(first).toHaveAttribute('data-note-principe', String(n - 1));
 });
 
-test('Bibliothèque : la carte IAO montre « 🔀 Variante : Avec du game » sans ouvrir la fiche', async ({ page }) => {
+test('Bibliothèque : la carte IAO montre « Variante : Avec du game » sans ouvrir la fiche', async ({ page }) => {
   await openApp(page);
   await openTab(page, 'Bibliothèque');
   await page.locator('#search').fill('IAO');
   const card = page.locator('#games .card', { hasText: IAO }).first();
   const badge = card.locator('.exercise-variant-names');
   await expect(badge).toBeVisible();
-  await expect(badge).toHaveText('🔀 Variante : Avec du game');
+  await expect(badge).toHaveText('Variante : Avec du game');
   await page.locator('#search').fill('Le jeu des chaises');
   await expect(page.locator('#games .card', { hasText: 'Le jeu des chaises' }).first().locator('.exercise-variant-names')).toHaveCount(0);
   await page.locator('#search').fill('');

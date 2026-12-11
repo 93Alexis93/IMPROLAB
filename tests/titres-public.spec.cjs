@@ -26,7 +26,7 @@ async function sayWord2(page, word) {
 
 test('question : on coche Lieu, Relation ou Mot, les autres sont repliées, le choix reste', async ({ page }) => {
   await openAudience(page);
-  // Plus de bouton 🔄 : la question se coche.
+  // Plus de bouton : la question se coche.
   await expect(page.getByRole('button', { name: 'Autre question à poser au public' })).toHaveCount(0);
   const main = page.locator('#audienceChoices input[type=radio]');
   await expect(main).toHaveCount(3);
@@ -78,12 +78,12 @@ test('deux mots du public deviennent des titres, à choisir, corriger et noter d
   await picks.nth(1).click();
   await expect(page.locator('#liveAudience strong')).toHaveText(first[1]);
   await expect(page.locator('#audienceResult .audience-chosen')).toHaveText('« ' + first[1] + ' »');
-  // 🔄 propose quatre autres titres.
+  // propose quatre autres titres.
   await page.getByRole('button', { name: /Autres titres/ }).click();
   const second = await picks.allTextContents();
   expect(second).toHaveLength(4);
   expect(second.some(t => first.includes(t))).toBe(false);
-  // ✏️ corrige le titre à la main.
+  // corrige le titre à la main.
   await page.getByRole('button', { name: /Corriger/ }).click();
   const edit = page.getByLabel('Corriger le titre');
   await edit.fill('Le chalutier des étoiles filantes');

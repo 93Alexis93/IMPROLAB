@@ -72,7 +72,7 @@ test('À relire : OK, À corriger avec une note, gardés après rechargement, fi
 
   // « Envoyer mes retours » : sans partage ni presse-papiers, le texte s'affiche à copier.
   await page.evaluate(() => { navigator.share = undefined; Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true }); });
-  await app.getByRole('button', { name: '📤 Envoyer mes retours' }).click();
+  await app.getByRole('button', { name: 'Envoyer mes retours' }).click();
   const texte = app.locator('#relireTexte');
   await expect(texte).toBeVisible();
   await expect(texte).toHaveValue(/À corriger :\n- \[defis-audace\] Audace \(5 défis\) : « Un petit risque » va plutôt dans Écoute\./);
@@ -123,6 +123,6 @@ test('passer sur un autre appareil : le guide et « Envoyer ma sauvegarde » qui
   await guide.locator('summary').click();
   await expect(guide).toContainText('Rien n’est remplacé avant que tu valides');
   const download = page.waitForEvent('download');
-  await guide.getByRole('button', { name: '📲 Envoyer ma sauvegarde' }).click();
+  await guide.getByRole('button', { name: 'Envoyer ma sauvegarde' }).click();
   expect((await download).suggestedFilename()).toMatch(/^impro-lab-sauvegarde-\d{4}-\d{2}-\d{2}\.json$/);
 });

@@ -2,6 +2,11 @@
 
 Les changements antérieurs sont décrits dans `DECISIONS.md` (D1 à D47) et `PROGRESS.md`.
 
+## 2026-12-11 — Identité « carnet de coach » (D62)
+### Modifié
+- Fond papier uni en clair comme en sombre, bordeaux comme seule couleur d'accent, plus de filets arc-en-ciel ni de dégradés, titres en serif.
+- Emojis retirés des textes et des boutons ; la barre du bas et le menu « Plus » gardent leurs icônes, les symboles utiles (★, ✓, ✕, chrono, 👍 / 👎) restent.
+
 ## 2026-12-11 — « À relire » et passage d'un appareil à l'autre (D61)
 ### Ajouté
 - Écran « À relire » (menu « Plus ») : les 22 points rédigés ou rangés par l'assistant et pas encore validés, avec « OK » ou « À corriger » et un champ de correction, un filtre, et « Envoyer mes retours ». Rien n'est modifié dans les données.

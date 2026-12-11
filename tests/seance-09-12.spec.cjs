@@ -52,7 +52,7 @@ test('Bibliothèque : le schéma de 3-23 montre les six cases, les orientations 
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   const card = await openPositions(page);
-  await expect(card.locator('.exercise-variant-names')).toHaveText('🔀 Variante : Une position à justifier');
+  await expect(card.locator('.exercise-variant-names')).toHaveText('Variante : Une position à justifier');
   const figure = card.locator('figure.exercise-schema.exercise-schema--wide');
   await expect(figure).toBeVisible();
   const svg = figure.locator('svg');
@@ -103,6 +103,6 @@ test('3-24 s’affiche, sans schéma ; les deux fiches s’ajoutent à une séan
   }
   const html = await page.evaluate(t => coachDetailsHtml(t), POSITIONS);
   expect(html).toContain('exercise-schema--wide');
-  expect(html).toContain('🔀 Variante « Une position à justifier »');
+  expect(html).toContain('Variante « Une position à justifier »');
   expect(errors).toEqual([]);
 });

@@ -145,7 +145,7 @@
     box.innerHTML =
       '<div class="card solo-tirage">' + htmlTirage() + '<p class="solo-annonce" aria-live="polite">' + esc(texteTirage()) + '</p></div>' +
       '<p id="soloMessage" class="solo-message" role="alert"' + (problemes.length ? '' : ' hidden') + '>' + esc(problemes[0] || '') + '</p>' +
-      '<button type="button" class="btn-primary solo-tirer" data-solo="tirer"' + (problemes.length ? ' disabled' : '') + '>🎲 Tirer</button>' +
+      '<button type="button" class="btn-primary solo-tirer" data-solo="tirer"' + (problemes.length ? ' disabled' : '') + '>Tirer</button>' +
       '<details class="card solo-reglages"' + (reglagesOuverts ? ' open' : '') + '><summary>Réglages des roulettes</summary>' + htmlReglages() + '</details>';
     if (anime && anime.length) tourner(box, anime);
   }

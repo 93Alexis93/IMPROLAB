@@ -137,7 +137,7 @@ test('noms de groupes : renommer garde les séances, les avis et le fil rouge du
   await openSeance(page);
   await page.getByRole('button', { name: 'Générer ma séance' }).click();
   await page.getByRole('button', { name: 'Enregistrer la séance', exact: true }).click();
-  await page.getByRole('button', { name: '✏️ Renommer ce groupe' }).click();
+  await page.getByRole('button', { name: 'Renommer ce groupe' }).click();
   await expect(page.locator('#groupProfile option[value="college"]')).toHaveText('Impro 5e');
   await expect(page.locator('#groupProfileStatus')).toContainText('Impro 5e');
   await page.getByRole('button', { name: 'Enregistrer la séance', exact: true }).click();
@@ -151,10 +151,10 @@ test('noms de groupes : renommer garde les séances, les avis et le fil rouge du
   // Un nom déjà pris par un autre groupe est refusé ; un nom vide rend le nom d'origine.
   await openSeance(page);
   answer = 'Copains';
-  await page.getByRole('button', { name: '✏️ Renommer ce groupe' }).click();
+  await page.getByRole('button', { name: 'Renommer ce groupe' }).click();
   await expect(page.locator('#groupProfileStatus')).toContainText('déjà celui d’un autre groupe');
   answer = '';
-  await page.getByRole('button', { name: '✏️ Renommer ce groupe' }).click();
+  await page.getByRole('button', { name: 'Renommer ce groupe' }).click();
   await expect(page.locator('#groupProfile option[value="college"]')).toHaveText('Club collège');
 });
 
@@ -174,7 +174,7 @@ test('exercice aléatoire : choix du groupe synchronisé avec Préparer, jeux é
   });
   await openTab(page, 'Exercice aléatoire');
   for (let i = 0; i < 3; i++) {
-    await page.getByRole('button', { name: '🎲 Tirer un exercice' }).click();
+    await page.getByRole('button', { name: 'Tirer un exercice' }).click();
     await expect(page.locator('#randomExerciseResult b').first()).toHaveText(keep);
   }
 });

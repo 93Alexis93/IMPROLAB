@@ -18,7 +18,7 @@ function liveRosterRefresh(){const select=document.getElementById('liveRosterTyp
 function liveRosterPresence(i,present){liveRosterTypeChange();rosterPresence(i,present)}
 function rosterRender(){try{const a=rosterState[rosterKey()];document.getElementById('rosterList').innerHTML=a.map((p,i)=>'<div class="roster-person"><label><input type="checkbox" '+(p.present?'checked':'')+' onchange="rosterPresence('+i+',this.checked)"> '+escapeText(p.name)+'</label><button aria-label="Retirer '+escapeText(p.name)+'" onclick="rosterRemove('+i+')">✕</button></div>').join('');document.getElementById('rosterCount').textContent=a.filter(p=>p.present).length+' présents / '+a.length+' inscrits';document.getElementById('groupsResult').innerHTML='';document.getElementById('rosterNote').textContent='';liveRosterRefresh();rosterSavedRender();renderBadges();soireeRender();attendanceRender()}finally{declencher('joueurs')}}
 // Badges de compétences : par effectif et par prénom, sans note ni classement.
-const PLAYER_BADGES=[['ecoute','👂 Écoute'],['accepter','🤝 Accepter'],['construire','🧱 Construire'],['oser','🚀 Oser']];
+const PLAYER_BADGES=[['ecoute','Écoute'],['accepter','Accepter'],['construire','Construire'],['oser','Oser']];
 const PLAYER_BADGES_KEY='impro-player-badges-v1';
 function readBadges(){try{const v=JSON.parse(localStorage.getItem(PLAYER_BADGES_KEY)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch{return{}}}
 function playerBadges(store,k,name){const list=store?.[k]?.[name];return Array.isArray(list)?list.filter(b=>PLAYER_BADGES.some(([id])=>id===b)):[]}

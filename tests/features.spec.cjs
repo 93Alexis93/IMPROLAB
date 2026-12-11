@@ -253,10 +253,12 @@ test('plein écran de séance : consigne en grand, chrono synchronisé, navigati
   await expect(page.locator('#stageRole')).toBeHidden();
   for (const b of await stage.getByRole('button').all()) expect((await b.boundingBox()).height).toBeGreaterThanOrEqual(44);
 
+  const depart = (await page.locator('#stageClock').textContent()).trim();
   await stage.getByRole('button', { name: /Démarrer/ }).click();
   await expect(page.locator('#stageStart')).not.toHaveText(/Démarrer/);
-  await expect(page.locator('#stageClock')).not.toHaveText('05:00', { timeout: 4000 });
-  await expect(page.locator('#stageClock')).toHaveText(await page.locator('#liveClock').textContent());
+  // Le chrono tourne (quelle que soit la durée du premier jeu), et les deux chronos sont lus au même instant.
+  await expect(page.locator('#stageClock')).not.toHaveText(depart, { timeout: 4000 });
+  await expect.poll(() => page.evaluate(() => document.getElementById('stageClock').textContent.trim() === document.getElementById('liveClock').textContent.trim())).toBe(true);
 
   await stage.getByRole('button', { name: 'Exercice suivant' }).click();
   await expect(page.locator('#stageProgress')).toHaveText('Exercice 2 / 6');
@@ -484,7 +486,7 @@ test('niveaux : en mode élève animateur, un jeu au-delà de ★ est signalé',
   if (level > 1) await expect(note).toHaveText('Jeu ' + '★'.repeat(level) + ' : plus délicat à mener. Pour un élève animateur, privilégie les jeux ★.');
   else await expect(note).toBeHidden();
   await page.locator('#stageClose').click();
-  await page.getByRole('button', { name: '📺 Plein écran' }).click();
+  await page.getByRole('button', { name: 'Plein écran' }).click();
   await expect(note).toBeHidden();
 });
 

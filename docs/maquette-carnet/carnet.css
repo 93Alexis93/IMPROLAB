@@ -1,8 +1,8 @@
-/* Maquette « carnet de coach » (revue du 11/12/2026, lot 5). PROPOSITION : ce fichier n'est pas chargé par l'appli.
-   Il est injecté seulement pour les captures de la maquette. Une fois validé par Alexis, il sera intégré à styles.css.
+/* Maquette « carnet de coach » (revue du 11/12/2026, lot 5). Maquette validée par Alexis le 11/12/2026 et intégrée en fin de styles.css (D62).
+   Ce fichier reste comme trace de la maquette ; il n'est pas chargé par l'appli.
    Principes : fond papier uni, bordeaux comme seule couleur d'accent, plus de filets arc-en-ciel ni de dégradés,
    titres en serif, emojis gardés seulement dans la barre du bas (retirés du texte par le script de capture). */
-:root:root{--paper:#f6f1e7;--paper-raised:#fffdf8;--line:#ddd3c4;--ink:#24211d;--ink-soft:#5c554b;--curtain:#8e2b36;
+:root:root{--paper:#f7f1e7;--paper-raised:#fffdf8;--line:#ddd3c4;--ink:#24211d;--ink-soft:#5c554b;--curtain:#8e2b36;
   --il-surface:var(--paper-raised);--il-surface-bord:var(--line);--il-arc-en-ciel:var(--curtain);--ap-arc:var(--curtain)}
 html{background:var(--paper)!important}
 body::before{background:none!important}

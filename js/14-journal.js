@@ -295,7 +295,7 @@
       (e.absents.length ? '<p><b>Absents :</b> ' + esc(e.absents.join(', ')) + '</p>' : '') +
       ex +
       (e.commentaire ? '<p class="journal-comment"><b>Commentaire :</b> ' + esc(e.commentaire) + '</p>' : '') +
-      '<div class="journal-actions-line"><button type="button" onclick="journalEdit(\'' + esc(e.id) + '\')">✏️ Modifier</button><button type="button" class="journal-delete" onclick="journalDelete(\'' + esc(e.id) + '\')">🗑 Supprimer</button></div>' +
+      '<div class="journal-actions-line"><button type="button" onclick="journalEdit(\'' + esc(e.id) + '\')">Modifier</button><button type="button" class="journal-delete" onclick="journalDelete(\'' + esc(e.id) + '\')">Supprimer</button></div>' +
       '</div></details>';
   }
 
@@ -304,8 +304,8 @@
     var list = triees(lire());
     var corps = list.length ? list.map(htmlEntree).join('') :
       '<p class="journal-vide">Aucune séance close pour l’instant. Sur une séance préparée, « Clore la séance » range ici la date, les présents, les exercices joués et tes commentaires.</p>' +
-      '<button type="button" onclick="tab(\'seance\')">🗓 Aller à la séance</button>';
-    root.innerHTML = '<h3>📓 Journal des séances' + (list.length ? ' <small>(' + list.length + ')</small>' : '') + '</h3>' +
+      '<button type="button" onclick="tab(\'seance\')">Aller à la séance</button>';
+    root.innerHTML = '<h3>Journal des séances' + (list.length ? ' <small>(' + list.length + ')</small>' : '') + '</h3>' +
       '<p id="journalHistoryStatus" class="journal-status" role="status" aria-live="polite">' + esc(messageApres) + '</p>' + corps;
     messageApres = '';
     if (ouvertApres) {

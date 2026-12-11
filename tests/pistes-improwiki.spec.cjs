@@ -19,7 +19,7 @@ test('régie : la suggestion du public se tape, s’affiche sous le chrono et va
   const underClock = page.locator('#liveAudience');
   await expect(result).toBeHidden();
   await expect(underClock).toBeHidden();
-  // La question se coche (plus de bouton 🔄).
+  // La question se coche (plus de bouton ).
   await expect(page.getByRole('button', { name: 'Autre question à poser au public' })).toHaveCount(0);
   await page.getByRole('radio', { name: 'Relation' }).check();
   const previous = (await question.textContent()).trim();
