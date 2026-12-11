@@ -212,3 +212,35 @@
   // La bibliothèque a pu charger avant ce fichier.
   if (Array.isArray(window.data) || (typeof data !== 'undefined' && Array.isArray(data) && data.length)) { try { window.manualFilter(); } catch (e) {} }
 })();
+
+/* D60 (lot 2) : Préparer raccourci. Le groupe, la durée et les réglages sont dans un repli placé au-dessus de
+   « Générer ma séance ». Il s'ouvre seul quand le groupe n'a pas de séance en cours, et se referme quand on
+   arrive sur Préparer avec une séance déjà prête : l'écran s'ouvre alors directement sur elle. Son titre rappelle
+   le groupe et la durée choisis. */
+(function () {
+  'use strict';
+  var doc = document;
+  function infoPrep() {
+    var out = doc.getElementById('prepFoldInfo'); if (!out) return;
+    var d = doc.getElementById('duration');
+    out.textContent = '· ' + profileName(activeProfileId()) + (d && d.value ? ' · ' + d.value + ' min' : '');
+    var t = doc.querySelector('#prepFold .prep-fold-titre');
+    if (t) t.textContent = planCards().length ? 'Préparer une autre séance' : 'Groupe et durée';
+  }
+  function ouvrirSelonSeance() {
+    var f = doc.getElementById('prepFold'); if (!f) return;
+    f.open = !planCards().length;
+    infoPrep();
+  }
+  window.prepFoldSync = ouvrirSelonSeance;
+  crochet('onglet', function (id) { if (id === 'seance') ouvrirSelonSeance(); });
+  // Séance générée : le repli reste ouvert (on peut régénérer ou changer un réglage), l'écran descend jusqu'à la séance.
+  crochet('seanceGeneree', function () {
+    infoPrep();
+    var r = doc.getElementById('planSummary'); if (!r || doc.body.dataset.tab !== 'seance') return;
+    var calme = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try { r.scrollIntoView({ block: 'start', behavior: calme ? 'auto' : 'smooth' }); } catch (e) { r.scrollIntoView(); }
+  });
+  doc.addEventListener('change', function (e) { if (e.target && e.target.closest && e.target.closest('#seance')) setTimeout(infoPrep, 0); });
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', infoPrep); else infoPrep();
+})();

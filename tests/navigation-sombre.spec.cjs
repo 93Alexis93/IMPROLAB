@@ -50,8 +50,9 @@ test('menu « Plus » : s’ouvre au-dessus de la barre, se ferme d’un toucher
   for (const b of await menu.locator('button').all()) expect((await b.boundingBox()).height).toBeGreaterThanOrEqual(44);
   await page.locator('#homePrinciple h3').click();
   await expect(more).not.toHaveAttribute('open', '');
-  await openTab(page, 'Bibliothèque');
-  await expect(page.locator('#jeux')).toBeVisible();
+  // D60 : la Bibliothèque est dans la barre ; Groupes reste dans « Plus ».
+  await openTab(page, 'Groupes');
+  await expect(page.locator('#groupes')).toBeVisible();
   await expect(more).not.toHaveAttribute('open', '');
   // L'onglet « Plus » est en couleur quand l'écran ouvert est dans son menu.
   const bg = await more.locator('summary').evaluate(el => getComputedStyle(el).backgroundColor);

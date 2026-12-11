@@ -21,6 +21,9 @@ test('préparer : actions de séance masquées tant que la séance est vide, int
   await expect(exporter).toBeHidden();
   await expect(page.locator('#seance button[onclick="saveSession()"]')).toBeHidden();
   // D41 : plus de bouton « ? », le texte d'introduction reste affiché.
+  // D60 : l'introduction est dans le repli « À adapter à ton groupe · comment ça marche ».
+  await expect(page.locator('#seance .prep-note > summary')).toBeVisible();
+  await page.locator('#seance .prep-note > summary').click();
   await expect(page.locator('#seance .guided-heading > p')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Afficher ou cacher l’aide de cette page' })).toHaveCount(0);
   await page.evaluate(() => generate());

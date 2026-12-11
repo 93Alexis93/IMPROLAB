@@ -98,7 +98,7 @@ test('loupe : un appui sur la méthode DRE ouvre Principes avec 1 résultat', as
   await expect(page.locator('#principesSearchResults .search-match', { hasText: DRE })).toHaveCount(1);
 });
 
-test('loupe : reste visible et atteignable après une recherche et un défilement', async ({ page }) => {
+test('loupe : atteignable après une recherche et un défilement, dans l’en-tête (D60)', async ({ page }) => {
   await openApp(page);
   await page.locator('.ap-loupe').click();
   await page.locator('#apChercheChamp').fill('chaises');
@@ -107,6 +107,8 @@ test('loupe : reste visible et atteignable après une recherche et un défilemen
   expect(await page.evaluate(() => document.body.classList.contains('ap-cherche-ouverte'))).toBe(false);
   expect(await page.evaluate(() => document.activeElement && document.activeElement.id)).not.toBe('apChercheChamp');
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  // D60 : la loupe est posée dans l'en-tête et défile avec lui ; on la retrouve en remontant.
+  await page.evaluate(() => window.scrollTo(0, 0));
   const loupe = page.locator('.ap-loupe');
   await expect(loupe).toBeInViewport();
   const box = await loupe.boundingBox();

@@ -37,7 +37,7 @@ function liveNotesForPlan(){const s=liveNotesRead();const titles=planCards().map
 function liveModeChange(){document.querySelectorAll('#live .session-only').forEach(el=>el.hidden=liveIsFree());liveReset()}
 function liveChangeClockMode(){liveDisplay()}
 function liveSetDuration(){const n=Number(document.getElementById('liveMinutes').value);if(!Number.isFinite(n)||n<=0||n>180){alert('Choisis une durée entre 1 et 180 minutes.');return}liveTargetMs=n*60000;liveAlerted=liveElapsed()>=liveTargetMs;liveDisplay()}
-function liveToggle(){if(liveRunning){liveStop();document.getElementById('liveStart').textContent='▶ Reprendre';liveDisplay();return}if(!liveIsFree()&&!liveItems().length){liveReset();return}if(!liveAudio){try{const Audio=window.AudioContext||window.webkitAudioContext;if(Audio)liveAudio=new Audio()}catch(e){}}if(liveAudio?.state==='suspended')liveAudio.resume().catch(()=>{});liveAnchor=Date.now();liveRunning=true;if(!liveIsFree())livePlayedMark(liveCurrentTitle());liveWakeOn();document.getElementById('liveStart').textContent='⏸ Pause';liveInterval=setInterval(liveDisplay,200);liveDisplay()}
+function liveToggle(){if(liveRunning){liveStop();document.getElementById('liveStart').textContent='▶ Reprendre';liveDisplay();return}if(!liveIsFree()&&!liveItems().length){liveReset();return}regieReplier();if(!liveAudio){try{const Audio=window.AudioContext||window.webkitAudioContext;if(Audio)liveAudio=new Audio()}catch(e){}}if(liveAudio?.state==='suspended')liveAudio.resume().catch(()=>{});liveAnchor=Date.now();liveRunning=true;if(!liveIsFree())livePlayedMark(liveCurrentTitle());liveWakeOn();document.getElementById('liveStart').textContent='⏸ Pause';liveInterval=setInterval(liveDisplay,200);liveDisplay()}
 function liveExtend(){const n=Number(document.getElementById('liveExtendMinutes').value);if(!Number.isFinite(n)||n<=0||n>180){alert('Choisis une prolongation positive de 180 minutes maximum.');return}liveTargetMs+=n*60000;document.getElementById('liveMinutes').value=+(liveTargetMs/60000).toFixed(2);liveAlerted=liveElapsed()>=liveTargetMs;liveDisplay()}
 function liveNext(){if(liveIsFree())return;const n=liveItems().length;if(!n)return;liveIndex=(liveIndex+1)%n;liveReset()}
 function livePrevious(){if(liveIsFree())return;const n=liveItems().length;if(!n)return;liveIndex=(liveIndex-1+n)%n;liveReset()}
@@ -51,3 +51,8 @@ document.addEventListener('keydown',e=>{if(document.getElementById('live').hidde
 document.getElementById('manualGame').innerHTML=data.map((g,i)=>'<option value="'+i+'" style="color:'+categoryColor(g[1])+'">'+escapeText(displayTitle(g[0]))+(g[13]?' '+levelStars(g):'')+'</option>').join('');
 
 
+
+// D60 (lot 3) : quand le chrono démarre, la Régie ne garde ouverts que le chrono et l'exercice en cours.
+// Les volets ouverts avant (mode, tirages, match, soirée, joueurs, prolongation, fiche complète, note) se replient ;
+// ils se rouvrent d'un toucher. Le plein écran et la scène ne sont pas concernés.
+function regieReplier(){const live=document.getElementById('live');if(!live)return;const garde=document.getElementById('liveTitle')?.closest('details');live.querySelectorAll('details[open]').forEach(d=>{if(d!==garde)d.open=false});if(garde)garde.open=true}

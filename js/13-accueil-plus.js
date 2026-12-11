@@ -303,10 +303,10 @@
     { cible: '#apBonjour', titre: 'Ton point de départ', texte: 'Chaque jour, l’Accueil te dit quoi faire : créer, reprendre ou lancer ta séance.' },
     { cible: '#homeChallenge', titre: 'Un défi par jour', texte: 'Il ne te plaît pas ? « Un autre défi ». Tu l’as fait ? Coche-le et tiens ta série 🔥.' },
     { cible: 'nav[aria-label="Navigation principale"] button[onclick="tab(\'seance\')"]', titre: 'Préparer', texte: 'Groupe, durée, envie du jour : une séance complète en trois étapes.' },
-    { cible: 'nav[aria-label="Navigation principale"] button[onclick="tab(\'random\')"]', titre: 'Exercice aléatoire', texte: 'Pas le temps de préparer ? Tire un exercice adapté à ton groupe.' },
+    { cible: 'nav[aria-label="Navigation principale"] button[onclick="tab(\'jeux\')"]', titre: 'Bibliothèque', texte: 'Toutes les fiches : cherche, filtre, ajoute un exercice à ta séance. Pas le temps ? « 🎲 Au hasard ».' },
     { cible: 'nav[aria-label="Navigation principale"] button[onclick="tab(\'live\')"]', titre: 'Régie', texte: 'Pendant la séance : chrono, consignes en grand, tirages au sort.' },
     { cible: '.ap-loupe', titre: 'Tout chercher', texte: 'Un exercice, un principe, un défi : tape un mot, IMPRO LAB trouve.' },
-    { cible: 'nav[aria-label="Navigation principale"] .more-navigation > summary', titre: 'Et le reste', texte: 'Bibliothèque, joueurs, historique, spectacle, cahier de coach… et cette visite, à revoir quand tu veux.' }
+    { cible: 'nav[aria-label="Navigation principale"] .more-navigation > summary', titre: 'Et le reste', texte: 'Exercice aléatoire, joueurs, historique, spectacle, cahier de coach… et cette visite, à revoir quand tu veux.' }
   ];
   var visite = null;
   function finVisite() {

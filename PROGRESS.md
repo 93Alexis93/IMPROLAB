@@ -315,3 +315,8 @@ Branche `claude/sleepy-lovelace-8weied` depuis `main` (`424eedb`). Entretien ave
 - À valider par Alexis : listes de mots du solo, carte « enjeu ». À tester sur iPhone : lisibilité de loin, vitesse de la roulette.
 - Plus aucune branche n'a de contenu hors de `main`, sauf l'archive `backup-avant-audit`.
 - CI sur `b1c00e5` : contrôles statiques OK, déploiement GitHub Pages OK, 235 tests passés sur Chromium et sur WebKit (« plein écran… paysage » compris), mais « roulette… en moins de 2 s » en échec sur les deux (2,09 à 2,24 s). Cause : le test comptait aussi le temps que Playwright met à voir la fin du tour (le tour lui-même dure environ 1,2 à 1,45 s). Correction : l'instant d'arrêt est relevé dans la page (MutationObserver sur `aria-busy`), seuil de 2 s inchangé. `entrainement-solo.spec.cjs` 54/54 sur 3 passages en local.
+
+### 2026-12-11 : revue, lots 1 à 3 (D60)
+- Dans `main` directement, à la demande d'Alexis. Barre du bas avec la Bibliothèque, loupe dans l'en-tête, Préparer raccourci, Régie qui se replie au lancement du chrono.
+- Tests locaux : `check.cjs` OK, `integrity.cjs` OK (122 fiches, `library.json` inchangé), suite iPhone-Chromium 241/242 (échec connu « plein écran… paysage », qui passe sur la CI). Captures iPhone SE (320 px) clair et sombre : Préparer, séance prête, Bibliothèque, Régie en jeu ; 0 erreur JavaScript, pas de débordement.
+- À tester sur iPhone : la barre du bas (place de « Bibliothèque »), Préparer avec et sans séance, la Régie qui se replie au ▶, la loupe en haut de page.

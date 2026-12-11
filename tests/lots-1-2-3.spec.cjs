@@ -74,6 +74,8 @@ test('Régie : 👍 et note rapide pendant le jeu, versés dans le carnet de bor
   expect((await up.boundingBox()).height).toBeGreaterThanOrEqual(44);
   await up.click();
   await expect(up).toHaveAttribute('aria-pressed', 'true');
+  // D60 : la note rapide est dans un repli, pour garder la Régie courte pendant le jeu.
+  await page.locator('#live .live-note-fold > summary').click();
   await page.locator('#liveNoteInput').fill('Très belle écoute');
   await page.getByRole('button', { name: '＋ Noter' }).click();
   await expect(page.locator('#liveFeedbackStatus')).toContainText('Note ajoutée');

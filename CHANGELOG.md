@@ -2,6 +2,14 @@
 
 Les changements antérieurs sont décrits dans `DECISIONS.md` (D1 à D47) et `PROGRESS.md`.
 
+## 2026-12-11 — Revue : navigation, Préparer, Régie (D60)
+### Modifié
+- Barre du bas : Accueil · Préparer · Bibliothèque · Régie · Plus. « Exercice aléatoire » passe dans « Plus ».
+- Bibliothèque : bouton « 🎲 Au hasard » en tête (ouvre l'Exercice aléatoire avec un tirage).
+- Loupe : posée dans l'en-tête, elle défile avec lui et ne recouvre plus le texte.
+- Préparer : l'avertissement et l'introduction sont dans « À adapter à ton groupe · comment ça marche ». Groupe, durée et « Générer » visibles sans défiler sur iPhone SE. Fil rouge et réglages fins (installation et clôture comprises) sous « Générer », dans le repli « Groupe et durée ». Avec une séance prête, le repli devient « Préparer une autre séance » et se referme : la séance est en haut.
+- Régie : « ↺ Reset » devient « ↺ Zéro ». Au lancement du chrono, tous les volets se replient sauf « Exercice en cours ». La note rapide est dans un repli ; 👍 / 👎 restent visibles.
+
 ## 2026-12-10 — Séance du 09/12 avec Tim (D58)
 ### Ajouté
 - Fiche 3-23 « Les positions sur scène » (Corps, ★★), avec la variante « Une position à justifier » et un schéma : scène en six cases, orientations N S E O, étages de 1 à −3.

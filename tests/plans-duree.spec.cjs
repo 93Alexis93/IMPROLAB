@@ -2,7 +2,7 @@
 
 const fs = require('node:fs');
 const { test, expect } = require('@playwright/test');
-const { openApp, openSeance, openTab, setDuration, waitForReady, reloadApp } = require('./helpers.cjs');
+const { openApp, openSeance, openTab, setDuration, waitForReady, reloadApp, openFineSettings } = require('./helpers.cjs');
 
 // D49 : plans qui tiennent dans la durée réelle (installation, clôture verrouillée, « à sauter si retard »,
 // horaires), déroulé fidèle aux cartes, jeux récents sans doublon, titres sans espaces en trop.
@@ -41,6 +41,7 @@ test('un plan de 55 min a toujours une installation, une clôture et un total é
   await expect(page.locator('#planSummary')).toContainText('50 min de jeu + 5 min d’installation et rangement = 55 minutes / 55 minutes ✓');
 
   // Réglages : 8 min d'installation, 4 min de clôture. La clôture garde sa durée, le jeu se resserre.
+  await openFineSettings(page); // D60 : installation et clôture sont dans « Réglages fins »
   await page.locator('#planSetup').fill('8');
   await page.locator('#planSetup').dispatchEvent('change');
   await page.locator('#planClosing').fill('4');
@@ -84,6 +85,7 @@ test('la clôture reste en dernier, et un dépassement est signalé au lieu d’
   await expect(page.locator('#planSummary')).toContainText('= 55 minutes / 55 minutes ✓');
   await expect(page.locator('#planSummary')).not.toHaveClass(/plan-overflow/);
   // Durée trop courte pour l'installation et la clôture : rien n'est produit.
+  await openFineSettings(page); // D60 : installation et clôture sont dans « Réglages fins »
   await page.locator('#planSetup').fill('30');
   await page.locator('#planSetup').dispatchEvent('change');
   await setDuration(page, '35');
@@ -208,6 +210,7 @@ test('sauvegarde : un aller-retour export/import conserve le plan, ses marques, 
   page.on('dialog', d => d.accept());
   await openApp(page);
   await openSeance(page);
+  await openFineSettings(page); // D60 : installation et clôture sont dans « Réglages fins »
   await page.locator('#planSetup').fill('7');
   await page.locator('#planSetup').dispatchEvent('change');
   await generate(page);

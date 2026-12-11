@@ -36,8 +36,8 @@ async function openApp(page, options = {}) {
   await waitForReady(page, options);
 }
 
-// Ouvre un onglet par son libellé : Accueil, Préparer, Exercice aléatoire et
-// Régie sont visibles ; les autres sont rangés dans le menu « Plus ».
+// Ouvre un onglet par son libellé : Accueil, Préparer, Bibliothèque et
+// Régie sont visibles ; les autres sont rangés dans le menu « Plus » (D60).
 async function openTab(page, name) {
   const nav = page.getByRole('navigation', { name: 'Navigation principale' });
   const button = nav.getByRole('button', { name, exact: true });
@@ -46,15 +46,23 @@ async function openTab(page, name) {
 }
 
 // Le générateur de séance (durée, curseurs, bouton) est dans l'onglet Préparer.
+// D60 : groupe, durée, « Générer » et réglages sont dans le repli « Groupe et durée »,
+// refermé quand le groupe a déjà une séance. Comme un coach qui vient préparer, on le déplie.
 async function openSeance(page) {
   await openTab(page, 'Préparer');
   await expect(page.locator('#seance')).toBeVisible();
+  await openPrep(page);
+}
+async function openPrep(page) {
+  const fold = page.locator('#prepFold');
+  if (!(await fold.evaluate(el => el.open))) await fold.locator(':scope > summary').click();
 }
 
 // La préparation guidée propose quelques durées ; les autres passent par
 // « Autre durée (réglage fin) », qui affiche la liste complète #duration.
 async function setDuration(page, minutes) {
   const value = String(minutes);
+  await openPrep(page);
   const guided = page.locator('#guidedDuration');
   const offered = await guided.locator('option').evaluateAll(options => options.map(o => o.value));
   if (offered.includes(value)) {
@@ -68,6 +76,7 @@ async function setDuration(page, minutes) {
 
 // Les dix curseurs de catégories sont repliés dans « Réglages fins ».
 async function openFineSettings(page) {
+  await openPrep(page);
   const details = page.locator('#seance details.advanced-dynamics');
   if (!(await details.evaluate(el => el.open))) await details.locator(':scope > summary').click();
 }
@@ -77,4 +86,4 @@ async function reloadApp(page, options = {}) {
   await waitForReady(page, options);
 }
 
-module.exports = { openTab, openSeance, setDuration, openFineSettings, openApp, reloadApp, libraryCount, originCount, library, waitForReady };
+module.exports = { openTab, openSeance, openPrep, setDuration, openFineSettings, openApp, reloadApp, libraryCount, originCount, library, waitForReady };
